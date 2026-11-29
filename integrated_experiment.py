@@ -15,6 +15,7 @@ import random
 import statistics
 import zlib
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 from oat_reconstruct import reconstruct_dataset
@@ -323,6 +324,48 @@ class PlacementSolver:
         obs = tuple((a, b, state) for (a, b), state in observations.items())
         return self.best(obs)[0], inspections, obs
 
+    def inspect_exactly(self, true_states: dict, inspection_cost: float):
+        """Optimal adaptive inspection for the finite nested posterior objective.
+
+        The belief is the set of observed categorical link states.  At each
+        belief, stop value is the best posterior placement score; inspecting an
+        edge costs inspection_cost and branches according to its conditional
+        prior state distribution.  This is exact for expected inspection cost
+        plus terminal posterior score (not global CVaR over policy outcomes).
+        """
+        edges = tuple(self.edges)
+
+        @lru_cache(maxsize=None)
+        def value(obs):
+            stop = self.best(obs)[1]
+            observed = {(a, b): s for a, b, s in obs}
+            best_value, best_edge = stop, None
+            scenarios = list(state_scenarios(self.topology, obs))
+            mass = sum(p for _, p in scenarios)
+            for edge in edges:
+                if edge in observed:
+                    continue
+                state_prob = [0.0, 0.0, 0.0]
+                for state_tuple, p in scenarios:
+                    state_prob[dict(state_tuple)[edge]] += p / mass
+                candidate = inspection_cost
+                for state, p in enumerate(state_prob):
+                    if p:
+                        child = tuple(sorted((*obs, (*edge, state))))
+                        candidate += p * value(child)[0]
+                if candidate < best_value - 1e-12:
+                    best_value, best_edge = candidate, edge
+            return best_value, best_edge
+
+        obs, inspected = (), []
+        while True:
+            _, edge = value(obs)
+            if edge is None:
+                break
+            inspected.append(edge)
+            obs = tuple(sorted((*obs, (*edge, true_states[edge]))))
+        return self.best(obs)[0], inspected, obs
+
     def score_actual(self, mapping: tuple[int, ...], true_states: dict):
         state_tuple = tuple((edge, true_states[edge]) for edge in self.edges)
         return self._scenario(mapping, state_tuple)
@@ -350,11 +393,17 @@ def evaluate_workflow(workflow: dict, seed: int, risk_weight: float, inspection_
         deterministic_slo = solver.best(initial_obs, "deterministic_slo")
         single_site = solver.best(initial_obs, "single_site")
         adaptive, inspected, adaptive_obs = solver.inspect_greedily(true_states, inspection_cost)
+        exact_adaptive, exact_inspected, exact_obs = solver.inspect_exactly(true_states, inspection_cost)
         random_edges = list(TOPOLOGIES[topology])
         rng.shuffle(random_edges)
         random_edges = random_edges[:len(inspected)]
         random_obs = tuple((a, b, true_states[(a, b)]) for a, b in random_edges)
         random_choice = solver.best(random_obs)
+        random_exact_edges = list(TOPOLOGIES[topology])
+        random.Random(seed ^ zlib.crc32((workflow["run_id"] + topology + "exact").encode("utf-8"))).shuffle(random_exact_edges)
+        random_exact_edges = random_exact_edges[:len(exact_inspected)]
+        random_exact_obs = tuple((a, b, true_states[(a, b)]) for a, b in random_exact_edges)
+        random_exact_choice = solver.best(random_exact_obs)
         all_obs = tuple((a, b, true_states[(a, b)]) for a, b in TOPOLOGIES[topology])
         inspect_all = solver.best(all_obs)
         perfect_information = solver.best(all_obs)
@@ -368,6 +417,9 @@ def evaluate_workflow(workflow: dict, seed: int, risk_weight: float, inspection_
             "single_site": (single_site[0], (), 0, initial_obs),
             "random_matched": (random_choice[0], random_edges, len(random_edges), random_obs),
             "adaptive_voi": (adaptive, inspected, len(inspected), adaptive_obs),
+            "exact_adaptive": (exact_adaptive, exact_inspected, len(exact_inspected), exact_obs),
+            "random_exact_matched": (random_exact_choice[0], random_exact_edges,
+                                     len(random_exact_edges), random_exact_obs),
             "inspect_all": (inspect_all[0], list(TOPOLOGIES[topology]), len(TOPOLOGIES[topology]), all_obs),
             # Counterfactual: reveals every current link state for free.
             "perfect_information_bound": (perfect_information[0], (), 0, all_obs),
@@ -444,7 +496,8 @@ def paired_topology_comparisons(rows: list[dict], bootstrap_samples: int = 1000)
     for pattern in ("sequential", "supervisor", "parallel"):
         policies = (
             "no_inspection", "cheapest_feasible", "greedy_taskwise", "mean_variance_cost", "latency_first", "deterministic_slo",
-            "single_site", "random_matched", "adaptive_voi", "inspect_all",
+            "single_site", "random_matched", "adaptive_voi", "exact_adaptive",
+            "random_exact_matched", "inspect_all",
             "perfect_information_bound",
         )
         for policy in policies:
@@ -457,6 +510,8 @@ def paired_topology_comparisons(rows: list[dict], bootstrap_samples: int = 1000)
                 latency_deltas = [float(by_key[(pattern, policy, domain, run, comparison)]["latency_ms"])
                                   - float(by_key[(pattern, policy, domain, run, "full_mesh")]["latency_ms"])
                                   for domain, run in runs]
+                if not deltas:
+                    continue
                 rng = random.Random(941 + len(runs) + sum(map(ord, pattern + policy + comparison)))
                 boot = [statistics.mean(deltas[rng.randrange(len(deltas))] for _ in deltas)
                         for _ in range(bootstrap_samples)]
@@ -492,6 +547,8 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("results/integrated_oat_baselines"))
     parser.add_argument("--seed", type=int, default=6111)
     parser.add_argument("--limit", type=int, default=None, help="Limit workflow count for a quick pilot run.")
+    parser.add_argument("--per-pattern-limit", type=int, default=None,
+                        help="Select up to N workflows from each pattern for balanced pilot runs.")
     parser.add_argument("--risk-weight", type=float, default=.5)
     parser.add_argument("--inspection-cost", type=float, default=.0005)
     parser.add_argument("--alpha", type=float, default=.90)
@@ -502,6 +559,13 @@ def main() -> None:
     args = parser.parse_args()
 
     workflows, audit = load_workflows(args.data_dir, args.limit)
+    if args.per_pattern_limit is not None:
+        if args.limit is not None:
+            parser.error("Use either --limit or --per-pattern-limit, not both.")
+        selected = []
+        for pattern in ("sequential", "supervisor", "parallel"):
+            selected.extend([w for w in workflows if w["pattern"] == pattern][:args.per_pattern_limit])
+        workflows = selected
     site_speed = load_cloudsim_profile(args.cloudsim_profile)
     rows = []
     for i, workflow in enumerate(workflows):
@@ -543,6 +607,8 @@ def main() -> None:
             "single_site": "Best risk-adjusted placement constrained to one site for all tasks.",
             "perfect_information_bound": "All current link states revealed at zero cost; non-deployable counterfactual, not a realized-cost guarantee.",
             "adaptive_voi": "Greedy, placement-coupled paid link inspection.",
+            "exact_adaptive": "Exact finite-state dynamic program for expected inspection charges plus terminal posterior risk-adjusted score.",
+            "random_exact_matched": "Random links inspected with the exact adaptive policy's realized measurement count.",
             "random_matched": "Random links inspected with the adaptive policy's measurement count.",
             "inspect_all": "All configured links inspected at the stated per-link cost."
         },

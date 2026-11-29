@@ -2,7 +2,7 @@
 
 ## Primary experiment: OAT trace-driven hybrid-cloud placement
 
-The current primary results are produced by `oat_reconstruct.py` and `integrated_experiment.py`, not by the earlier toy experiment. The input is Open Agent Traces revision `dff8ed6331f5abf9ec8ad825088eeb4caa6715a`. It contains 17,019 generated events across 500 workflows. The pipeline excludes 97 runs marked as deviant and retains 403 conformant workflows: 170 sequential, 113 supervisor, and 120 parallel. All 403 are evaluated under three topologies and eleven placement/information policies, giving 13,299 episode rows.
+The current primary results are produced by `oat_reconstruct.py` and `integrated_experiment.py`, not by the earlier toy experiment. The input is Open Agent Traces revision `dff8ed6331f5abf9ec8ad825088eeb4caa6715a`. It contains 17,019 generated events across 500 workflows. The pipeline excludes 97 runs marked as deviant and retains 403 conformant workflows: 170 sequential, 113 supervisor, and 120 parallel. All 403 are evaluated under three topologies and thirteen placement/information policies, giving 15,717 episode rows.
 
 Run from the repository root:
 
@@ -60,9 +60,20 @@ OAT supplies workflow/task fields. Site prices, site availability, link bandwidt
 
 The confidence intervals for mean cost are normal intervals across workflows; violation-rate intervals use Wilson intervals; topology differences use 1,000-resample paired bootstrap intervals. Because OAT itself is generated and infrastructure inputs are assumed, the intervals should not be interpreted as population-level or provider-level guarantees.
 
+### Exact adaptive inspection extension
+
+`integrated_experiment.py` now includes a Bellman-optimal adaptive inspection policy and a random policy matched to its inspection count. Seeds 6111 and 6112 each produce 15,717 policy/topology/workflow rows. Aggregate comparisons can be regenerated with:
+
+```bash
+python3 analyze_adaptive.py results/exact_adaptive results/exact_adaptive_seed6112 \
+  --output results/exact_adaptive/comparison.csv
+```
+
+Across 806 paired workflow-state observations, exact adaptive mean total costs were $0.019748 (full mesh), $0.019694 (hub-and-spoke), and $0.019720 (selective peering). Workflow-cluster bootstrap 95% intervals for paired mean differences versus no inspection were +$0.000013 (95% bootstrap CI [-$0.000166, $0.000228]), -$0.000229 ([-$0.000457, $0.000031]), and -$0.000203 ([-$0.000399, $0.000039]); all intervals include zero. The exact policy is optimal for expected inspection charges plus terminal posterior score under the finite simulator assumptions. This theoretical result does not establish lower realized cost: the observed SLO violation rates for exact adaptive were 1.24%, 1.24%, and 1.12%, above no-inspection rates of 0.87%, 0.74%, and 0.74%. Two seeds and assumed infrastructure parameters are insufficient for a broad superiority claim.
+
 ## Separate legacy experiment: nine-state Pandora’s Box baseline
 
-`experiment.py` retains the earlier synthetic three-stage chain with nine independent agent-resource good/bad states. Its result files and claims are not pooled with the OAT experiment above. In its 30-seed, 3,000-episode setting, the exact adaptive dynamic program outperformed greedy inspection for that finite nested-risk objective. That result motivates the importance of inspection complementarity but does not describe the trace-driven hybrid-cloud result, which currently has no exact adaptive DP benchmark.
+`experiment.py` retains the earlier synthetic three-stage chain with nine independent agent-resource good/bad states. Its result files and claims are not pooled with the OAT experiment above. In its 30-seed, 3,000-episode setting, the exact adaptive dynamic program outperformed greedy inspection for that finite nested-risk objective. That result motivates the importance of inspection complementarity but does not describe the trace-driven hybrid-cloud result, which now includes an exact adaptive DP benchmark.
 
 ## Separate Java prototype
 
