@@ -6,24 +6,25 @@
 <title>Cost-Aware Agent Placement in Hybrid Clouds — Arch E Poster</title>
 <style>
   @page { size: 36in 48in; margin: 0; }
-  :root { --navy:#122443; --blue:#2464a5; --cyan:#58c4d8; --ink:#17243a; --muted:#52627a; --pale:#eef5fb; --line:#d7e2ed; --orange:#ed9b37; --red:#c95f55; --green:#39846f; }
+  :root { --navy:#142e4f; --blue:#347e9a; --cyan:#62b7cc; --ink:#17243a; --muted:#52627a; --pale:#e8f1f7; --line:#b7c9d8; --orange:#ed9b37; --red:#c95f55; --green:#39846f; }
   * { box-sizing:border-box; }
-  html,body { margin:0; padding:0; width:36in; min-height:48in; background:#fff; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+  html,body { margin:0; padding:0; width:36in; min-height:48in; background:#dce8f1; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
   body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .poster { width:36in; min-height:48in; padding:.62in .72in .55in; display:flex; flex-direction:column; gap:.30in; }
-  header { background:var(--navy); color:#fff; border-left:.14in solid var(--cyan); padding:.48in .62in .42in; border-radius:.08in; }
-  .eyebrow { text-transform:uppercase; letter-spacing:.12em; color:#9bddea; font-weight:700; font-size:16pt; margin:0 0 .12in; }
-  h1 { font-size:43pt; line-height:1.04; margin:0; max-width:31in; }
-  .subtitle { font-size:24pt; line-height:1.1; font-weight:600; color:#cde7f4; margin:.12in 0 .18in; }
-  .authors { font-size:17pt; color:#e4edf5; }
-  .message { background:#e5f6fa; border:2pt solid #8ed4e1; border-radius:.08in; padding:.20in .34in; color:#12384d; font-size:23pt; line-height:1.12; font-weight:700; }
-  .columns { display:grid; grid-template-columns:1fr 1fr; gap:.30in; align-items:start; }
-  .column { display:flex; flex-direction:column; gap:.24in; }
-  section { border:1.4pt solid var(--line); border-radius:.08in; padding:.22in .27in .24in; background:#fff; }
-  section h2 { font-size:23pt; color:var(--navy); margin:0 0 .13in; line-height:1.05; text-transform:uppercase; letter-spacing:.035em; }
-  section p, section li { font-size:16.5pt; line-height:1.24; margin:.06in 0; }
+  .poster { width:36in; height:48in; padding:.62in .72in .55in; display:flex; flex-direction:column; justify-content:space-between; gap:.30in; }
+  header { background:#bfd3e3; color:var(--navy); border:.06in solid #7ca6bd; padding:.38in .62in .34in; text-align:center; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.12em; color:#376c83; font-weight:700; font-size:16pt; margin:0 0 .12in; }
+  h1 { font-size:54pt; line-height:1.04; margin:0 auto; max-width:31in; }
+  .subtitle { font-size:28pt; line-height:1.1; font-weight:600; color:#294d68; margin:.12in 0 .18in; }
+  .authors { font-size:18pt; color:#29415b; }
+  .message { background:var(--navy); border:2pt solid var(--navy); color:#fff; padding:.18in .34in; text-align:center; font-size:22pt; line-height:1.12; font-weight:700; }
+  .columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.22in; align-items:start; }
+  .column { display:flex; flex-direction:column; justify-content:flex-start; gap:.20in; min-height:0; }
+  .column > section { flex:none; display:flex; flex-direction:column; justify-content:flex-start; }
+  section { border:1.3pt solid var(--line); border-radius:.035in; padding:0 .18in .18in; background:#edf3f7; }
+  section h2 { font-size:23pt; color:#fff; background:#4d8ba3; margin:0 -.18in .16in; padding:.14in .18in; line-height:1.05; text-transform:uppercase; letter-spacing:.035em; }
+  section p, section li { font-size:20pt; line-height:1.24; margin:.06in 0; }
   ul { padding-left:.27in; margin:.06in 0; }
-  .small { font-size:13.5pt; color:var(--muted); line-height:1.22; }
+  .small { font-size:16pt; color:var(--muted); line-height:1.22; }
   .callout { background:var(--pale); border-left:.08in solid var(--blue); padding:.14in .18in; margin-top:.12in; }
   .workflow { display:flex; align-items:center; justify-content:center; gap:.10in; margin:.16in 0 .14in; }
   .node { border:2pt solid var(--blue); border-radius:.10in; padding:.10in .15in; background:#f6fbff; font-weight:700; font-size:15pt; text-align:center; }
@@ -37,20 +38,25 @@
   .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:.08in; align-items:stretch; margin:.17in 0 .12in; }
   .step { background:#edf4fb; border:1pt solid #cad9e8; border-radius:.06in; padding:.11in .08in; text-align:center; font-size:12.5pt; font-weight:700; line-height:1.13; }
   .step b { display:block; color:var(--blue); font-size:15pt; margin-bottom:.05in; }
-  .result-table { width:100%; border-collapse:collapse; margin:.10in 0 .08in; font-size:12.8pt; }
-  .result-table th { background:var(--navy); color:#fff; text-align:left; padding:.11in .10in; font-size:12pt; }
-  .result-table td { border-bottom:1pt solid var(--line); padding:.105in .10in; vertical-align:top; }
+  .result-table { width:calc(100% + .18in); margin:.10in -.09in .08in; border-collapse:collapse; font-size:15pt; }
+  .result-table th { background:#d2e2ed; color:var(--navy); text-align:left; padding:.12in .08in; font-size:14pt; }
+  .result-table td { border-bottom:1pt solid var(--line); padding:.12in .08in; vertical-align:top; }
   .result-table tr:nth-child(even) td { background:#f5f8fb; }
   .num { text-align:right; white-space:nowrap; }
   .chart { margin:.12in 0 .04in; width:100%; height:auto; }
+  .results-wide { margin-top:.08in; }
+  .results-wide .result-table { font-size:17pt; margin:.16in 0 .12in; }
+  .results-wide .result-table th { font-size:16pt; padding:.16in .14in; }
+  .results-wide .result-table td { padding:.16in .14in; }
+  .results-wide .chart { margin:.16in 0 .12in; }
   .result-callout { border-left:.08in solid var(--red); background:#fff3f0; padding:.12in .17in; font-size:14pt; line-height:1.2; font-weight:700; }
   .warning { background:#fff8e8; border-left:.08in solid var(--orange); padding:.14in .17in; font-size:13.4pt; line-height:1.2; }
-  .bottom { display:grid; grid-template-columns:1.12fr .88fr; gap:.30in; }
+  .bottom { display:grid; grid-template-columns:1fr 1fr; gap:.22in; }
   .bottom section { height:100%; }
   .takeaways { background:#eff8f5; border-color:#cce5dc; }
-  .refs { border-top:1.4pt solid var(--line); padding:.12in .06in 0; font-size:11.5pt; color:var(--muted); line-height:1.2; }
+  .refs { background:#bfd3e3; padding:.16in .24in; font-size:12.5pt; color:#29415b; line-height:1.2; }
   .footer { display:flex; justify-content:space-between; color:var(--muted); font-size:10.5pt; }
-  @media screen { body { width:100%; min-height:100%; background:#dfe6ed; } .poster { margin:24px auto; transform-origin:top center; box-shadow:0 5px 30px #64748b55; background:#fff; } }
+  @media screen { body { width:100%; min-height:100%; background:#dfe6ed; } .poster { margin:24px auto; transform-origin:top center; box-shadow:0 5px 30px #64748b55; background:#dce8f1; } }
 </style>
 </head>
 <body>
@@ -67,37 +73,36 @@
   <main class="columns">
     <div class="column">
       <section>
-        <h2>Motivation &amp; problem</h2>
-        <p>AI agents form workflows: tasks delegate, run in parallel, and exchange data. A hybrid-cloud placement can lower compute cost, but cross-cloud handoffs and uncertain links may raise transfer expense, latency, or SLO risk.</p>
+        <h2>Abstract</h2>
+        <p>Placing interdependent AI agents across hybrid clouds requires balancing compute, communication, and service risk. When link conditions are uncertain, operators can inspect them before placement—but inspection has a cost. We study when this information is worth buying.</p>
         <div class="workflow"><div class="node">Planner</div><div class="arrow">→</div><div class="node">Workers<br><span class="small">parallel tasks</span></div><div class="arrow">→</div><div class="node">Aggregator</div></div>
         <div class="sites"><span class="site">OnPrem</span><i class="link"></i><span class="site">Cloud A</span><i class="link"></i><span class="site">Cloud B</span></div>
-        <p><strong>Decision:</strong> which uncertain links should be inspected, and where should each agent run after observations?</p>
-        <div class="callout"><p><strong>Total cost</strong> = API + compute + transfer + SLO-failure penalty + inspection.</p><p class="small">Minimize modeled cost subject to predicted SLO failure probability ≤ 10%.</p></div>
+        <div class="callout"><p><strong>Total cost</strong> = API + compute + transfer + SLO-failure penalty + inspection.</p><p class="small">Placement must satisfy a predicted SLO-failure probability ≤ 10%.</p></div>
       </section>
-
       <section>
-        <h2>Why placement is difficult</h2>
+        <h2>Introduction</h2>
         <ul>
-          <li>Workflow dependencies determine which network links matter.</li>
-          <li>Good, degraded, or failed links can change routes and completion time.</li>
+          <li>Workflow edges determine which cloud links matter.</li>
+          <li>Good, degraded, or failed links change routes and makespan.</li>
           <li>Three sites and five tasks already create up to 243 mappings.</li>
-          <li>Expected cost, tail risk, latency, and reliability can favor different placements.</li>
-          <li>Inspections improve information but add cost.</li>
+          <li>Low expected cost can conflict with tail risk and reliability.</li>
         </ul>
+        <p><strong>Research question:</strong> Which links should we inspect, and when should we stop?</p>
       </section>
-
       <section>
         <h2>Pandora’s Box intuition</h2>
-        <p>Think of every uncertain link as a closed box. Opening it reveals the current state—but costs money.</p>
+        <p>Each uncertain link is a closed box. Opening it reveals the current state—but costs money.</p>
         <div class="boxrow"><div class="box">?</div><div class="box">?</div><div class="box">?</div></div>
-        <p class="small" style="text-align:center;margin-top:.31in">A paid peek is worthwhile only if it can change the placement decision enough to repay its price.</p>
-        <p><strong>Value of information</strong> = current best score − expected best score after observing.</p>
+        <p class="small" style="text-align:center;margin-top:.31in">A paid peek is worthwhile only when it can improve the placement decision enough to repay its price.</p>
+        <p><strong>VOI</strong> = current best score − expected best score after observing.</p>
       </section>
+    </div>
 
+    <div class="column">
       <section>
-        <h2>Proposed two-stage framework</h2>
-        <p><strong>Stage 1 · Acquire information selectively</strong></p>
-        <p><strong>Stage 2 · Place agents using the updated beliefs</strong></p>
+        <h2>Methods</h2>
+        <p><strong>Stage 1 · Information acquisition</strong></p>
+        <p><strong>Stage 2 · Agent placement</strong></p>
         <div class="flow">
           <div class="step"><b>1</b>Optimize<br>current belief</div>
           <div class="step"><b>2</b>Estimate<br>inspection value</div>
@@ -105,61 +110,70 @@
           <div class="step"><b>4</b>Update and<br>re-optimize</div>
           <div class="step"><b>5</b>Stop and<br>deploy</div>
         </div>
-        <p class="small"><strong>Greedy adaptive VOI:</strong> buys the best immediate positive-net-value inspection. An exact finite dynamic program is also implemented as an optimal benchmark for expected inspection cost plus terminal posterior score. No approximation guarantee is claimed for greedy VOI.</p>
+        <p><strong>Greedy adaptive VOI</strong> buys the best immediate positive-net-value inspection and repeats until no inspection pays.</p>
+        <div class="callout"><p><strong>Exact finite DP:</strong> compare stopping with each possible next inspection and its continuation value.</p><p class="small">Optimal for expected inspection charges + terminal posterior score under this finite model. No approximation guarantee for greedy VOI.</p></div>
+      </section>
+      <section>
+        <h2>Experimental setup</h2>
+        <ul>
+          <li><strong>403</strong> conformant generated OAT workflows: 170 sequential, 113 supervisor, 120 parallel.</li>
+          <li>OnPrem, CloudA, CloudB; full mesh, hub-and-spoke, selective peering.</li>
+          <li>Independent good/degraded/failed states; perfect inspections.</li>
+          <li>Two network-state seeds; 806 workflow-state observations.</li>
+          <li>CVaR₉₀ premium (λ = 0.5); 10% predicted SLO chance constraint.</li>
+        </ul>
+        <p class="small"><strong>Assumptions:</strong> prices, link profiles, availability, and failure penalty are modeled—not measured. OAT is not production telemetry.</p>
       </section>
     </div>
 
     <div class="column">
       <section>
-        <h2>Experimental setup</h2>
+        <h2>Research contribution</h2>
         <ul>
-          <li><strong>403</strong> conformant Open Agent Traces workflows (generated): 170 sequential, 113 supervisor, 120 parallel.</li>
-          <li><strong>Three sites:</strong> OnPrem, CloudA, CloudB.</li>
-          <li><strong>Three topologies:</strong> full mesh, hub and spoke, selective peering.</li>
-          <li>Independent good/degraded/failed link states; perfect inspections.</li>
-          <li>Two network-state seeds: 806 paired workflow-state observations.</li>
-          <li>CVaR₉₀ risk premium (λ = 0.5), 10% predicted SLO chance constraint.</li>
+          <li>Connect paid link inspection with workflow-aware placement.</li>
+          <li>Define VOI through re-optimization of the whole agent graph.</li>
+          <li>Use exact dynamic programming as a small-instance decision benchmark.</li>
+          <li>State explicitly why classical Pandora’s Box index guarantees do not transfer automatically.</li>
         </ul>
-        <p class="small"><strong>Assumptions:</strong> provider prices, link profiles, availability, and failure penalty are modeled, not measured. OAT supplies workload traces but is not production telemetry.</p>
+        <div class="callout"><p><strong>Exact DP scope:</strong> optimal for expected inspection charges plus terminal posterior score with the finite prior and perfect observations.</p><p class="small">It is not a guarantee for global policy CVaR, noisy or correlated observations, or realized outcomes.</p></div>
       </section>
-
-      <section>
-        <h2>Compare four policies · full mesh</h2>
-        <p class="small">Two network-state seeds; 403 workflows per seed. Costs include deployment, failure, and paid inspection costs.</p>
-        <table class="result-table">
-          <thead><tr><th>Policy</th><th class="num">Mean cost</th><th class="num">Inspections<br>/ workflow</th><th class="num">SLO<br>violations</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1 · No inspection<br>cheapest feasible</strong></td><td class="num"><strong>$0.018844</strong><br><span class="small">baseline</span></td><td class="num">0</td><td class="num">2.11%</td></tr>
-            <tr><td>2 · Random inspection<br>matched budget</td><td class="num">$0.019700<br><span class="small">+$0.000857<br>[+$0.000459, +$0.001215]</span></td><td class="num">0.143</td><td class="num">0.87%</td></tr>
-            <tr><td>3 · Inspect every option</td><td class="num">$0.020852<br><span class="small">+$0.002008<br>[+$0.001694, +$0.002289]</span></td><td class="num">3.000</td><td class="num">1.36%</td></tr>
-            <tr><td>4 · Proposed adaptive VOI</td><td class="num">$0.019760<br><span class="small">+$0.000916<br>[+$0.000557, +$0.001220]</span></td><td class="num">0.143</td><td class="num">1.24%</td></tr>
-          </tbody>
-        </table>
-        <svg class="chart" viewBox="0 0 920 270" role="img" aria-label="Additional realized total cost versus no-inspection cheapest-feasible baseline, in millidollars per workflow">
-          <rect width="920" height="270" fill="#ffffff"/>
-          <text x="350" y="24" font-size="20" fill="#52627a">Additional realized total cost vs. baseline (mUSD/workflow)</text>
-          <line x1="330" y1="42" x2="330" y2="220" stroke="#8b9aab" stroke-width="2"/>
-          <g stroke="#dbe4ed" stroke-width="1"><line x1="330" y1="220" x2="870" y2="220"/><line x1="465" y1="42" x2="465" y2="220"/><line x1="600" y1="42" x2="600" y2="220"/><line x1="735" y1="42" x2="735" y2="220"/><line x1="870" y1="42" x2="870" y2="220"/></g>
-          <g font-size="17" fill="#17243a"><text x="20" y="77">No inspection</text><text x="20" y="119">Random matched budget</text><text x="20" y="161">Inspect every option</text><text x="20" y="203">Adaptive VOI</text></g>
-          <g fill="#2464a5"><rect x="330" y="58" width="0" height="22"/><rect x="330" y="100" width="185" height="22"/><rect x="330" y="142" width="434" height="22"/><rect x="330" y="184" width="198" height="22"/></g>
-          <g stroke="#17243a" stroke-width="3"><line x1="330" y1="52" x2="330" y2="85"/><line x1="429" y1="111" x2="592" y2="111"/><line x1="696" y1="153" x2="824" y2="153"/><line x1="450" y1="195" x2="593" y2="195"/></g>
-          <g fill="#17243a"><text x="322" y="244" font-size="16">0</text><text x="430" y="244" font-size="16">0.5</text><text x="538" y="244" font-size="16">1.0</text><text x="646" y="244" font-size="16">1.5</text><text x="754" y="244" font-size="16">2.0</text><text x="862" y="244" font-size="16">2.5</text></g>
-        </svg>
-        <div class="result-callout">Preliminary finding: in full mesh, adaptive VOI cost more on average than the no-inspection baseline. The confidence interval for the cost difference excludes zero in this sampled comparison; do not interpret this as a universal result.</div>
-        <p class="warning"><strong>Fairness caveat:</strong> the no-inspection baseline is cost-first; information policies use a CVaR-weighted placement objective (λ = 0.5). All share cost accounting and SLO simulation, but this is not a criterion-matched information-only ablation.</p>
-      </section>
-
       <section class="takeaways">
-        <h2>What we learn so far</h2>
+        <h2>Discussion</h2>
         <ul>
-          <li>Information value depends on whether observations can change coupled placement decisions.</li>
-          <li>Greedy VOI is not the classical Pandora’s Box index; link states affect shared routes and workflow choices.</li>
-          <li>The exact finite DP is optimal for its nested model objective, not for every realized outcome.</li>
-          <li>Current experiments do not demonstrate a cost or SLO advantage for adaptive inspection.</li>
+          <li>Information value depends on whether an observation changes a coupled placement.</li>
+          <li>Greedy VOI is not the classical Pandora’s Box index.</li>
+          <li>Exact DP optimality is for the modeled expectation, not each realized run.</li>
+          <li>Current evidence does not demonstrate a cost or SLO advantage for adaptive inspection.</li>
         </ul>
       </section>
     </div>
   </main>
+
+  <section class="results-wide">
+    <h2>Results · Four-policy comparison</h2>
+    <p class="small"><strong>Full mesh</strong> · Two network-state seeds · 403 workflows per seed. Costs include compute, transfer, failure, and inspection costs. Intervals are workflow-cluster bootstrap 95% CIs for cost differences vs. the baseline.</p>
+    <table class="result-table">
+      <thead><tr><th>Policy</th><th class="num">Mean total cost / workflow</th><th class="num">Cost difference vs. baseline (95% CI)</th><th class="num">Inspections / workflow</th><th class="num">SLO violations</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · No inspection + cheapest feasible</strong></td><td class="num"><strong>$0.018844</strong></td><td class="num">Baseline</td><td class="num">0</td><td class="num">2.11%</td></tr>
+        <tr><td>2 · Random inspection, matched budget</td><td class="num">$0.019700</td><td class="num">+$0.000857 [$0.000459, $0.001215]</td><td class="num">0.143</td><td class="num">0.87%</td></tr>
+        <tr><td>3 · Inspect every option (all 3 links)</td><td class="num">$0.020852</td><td class="num">+$0.002008 [$0.001694, $0.002289]</td><td class="num">3.000</td><td class="num">1.36%</td></tr>
+        <tr><td>4 · Proposed adaptive VOI</td><td class="num">$0.019760</td><td class="num">+$0.000916 [$0.000557, $0.001220]</td><td class="num">0.143</td><td class="num">1.24%</td></tr>
+      </tbody>
+    </table>
+    <svg class="chart" viewBox="0 0 920 270" role="img" aria-label="Incremental realized total cost versus no-inspection cheapest-feasible baseline, in millidollars per workflow">
+      <rect width="920" height="270" fill="#edf3f7"/>
+      <text x="350" y="24" font-size="20" fill="#52627a">Incremental cost vs. baseline (mUSD/workflow)</text>
+      <line x1="330" y1="42" x2="330" y2="220" stroke="#8b9aab" stroke-width="2"/>
+      <g stroke="#cad7e1" stroke-width="1"><line x1="330" y1="220" x2="330" y2="42"/><line x1="465" y1="42" x2="465" y2="220"/><line x1="600" y1="42" x2="600" y2="220"/><line x1="735" y1="42" x2="735" y2="220"/><line x1="870" y1="42" x2="870" y2="220"/></g>
+      <g font-size="17" fill="#17243a"><text x="20" y="77">No inspection</text><text x="20" y="119">Random matched budget</text><text x="20" y="161">Inspect all 3 links</text><text x="20" y="203">Adaptive VOI</text></g>
+      <g fill="#347e9a"><rect x="330" y="58" width="0" height="22"/><rect x="330" y="100" width="185" height="22"/><rect x="330" y="142" width="434" height="22"/><rect x="330" y="184" width="198" height="22"/></g>
+      <g stroke="#17243a" stroke-width="3"><line x1="330" y1="52" x2="330" y2="85"/><line x1="429" y1="111" x2="592" y2="111"/><line x1="696" y1="153" x2="824" y2="153"/><line x1="450" y1="195" x2="593" y2="195"/></g>
+      <g fill="#17243a"><text x="322" y="244" font-size="16">0</text><text x="430" y="244" font-size="16">0.5</text><text x="538" y="244" font-size="16">1.0</text><text x="646" y="244" font-size="16">1.5</text><text x="754" y="244" font-size="16">2.0</text><text x="862" y="244" font-size="16">2.5</text></g>
+    </svg>
+    <p class="result-callout"><strong>Preliminary finding:</strong> adaptive VOI did not beat the no-inspection baseline on mean realized cost in this full-mesh sample. Its paired cost interval is above zero; results are conditional on the simulation assumptions.</p>
+    <p class="warning"><strong>Comparison caveat:</strong> the baseline is cost-first; inspection policies use a CVaR-weighted placement objective (λ = 0.5). This is the requested implemented comparison, not a criterion-matched information-only ablation.</p>
+  </section>
 
   <div class="bottom">
     <section>
@@ -181,7 +195,7 @@
       </ul>
     </section>
   </div>
-  <div class="refs">Weitzman (1979), “Optimal Search for the Best Alternative”; Rockafellar &amp; Uryasev (2000), CVaR; Open Agent Traces dataset; CloudSim Plus 8.0.0. · Research prototype · Assumptions and preliminary results are reported explicitly.</div>
+  <div class="refs"><strong>Selected references:</strong> Weitzman (1979), “Optimal Search for the Best Alternative”; Rockafellar &amp; Uryasev (2000), CVaR; Open Agent Traces dataset; CloudSim Plus 8.0.0. &nbsp; · &nbsp; <strong>Contact:</strong> Boyang Yan · CS 6111 Cloud Computing</div>
   <div class="footer"><span>Arch E · Portrait · 36 × 48 in</span><span>Print at 100% scale · Disable browser headers and footers</span></div>
 </article>
 </body>

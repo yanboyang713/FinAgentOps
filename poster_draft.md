@@ -1,6 +1,8 @@
 # Cost-Aware Agent Placement in Hybrid Clouds
 ## Pandora’s Box-Inspired Information Acquisition
 
+**Poster format:** Arch E, portrait, 36 × 48 inches.
+
 **Boyang Yan · Yusen Wu**  
 CS 6111 — Cloud Computing
 
