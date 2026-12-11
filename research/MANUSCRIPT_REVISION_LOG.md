@@ -51,3 +51,8 @@
 
 - Removed internal repository-file references from the manuscript body, replacing the roadmap pointer with a self-contained future-work statement and the CSV path with a description of the audited cohort. Academic source citations remain.
 - Rebuilt the PDF successfully; page count and evidence are unchanged. The final manuscript can be read without opening another repository document.
+
+## 2026-12-11 — Revision 7: integrate and polish placement schematic
+
+- Adapted the presentation's task-to-site mapping and combinatorial-size concept into the existing scope figure, redrawing it as a vector diagram. The figure labels $M^N$ as the number of unconstrained assignments for $N$ tasks and $M$ sites; it does not imply all assignments are feasible or report an experiment.
+- Clarified in the paper that the three-site environment is the historical reference, while the separate site-count evaluation covers 3 through 50 sites. The schematic and paper build were visually checked; no presentation cost/savings charts were imported because those figures are not evidence in the frozen evaluation.
