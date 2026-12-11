@@ -86,3 +86,10 @@ Develop FinAgentOps as a mathematically rigorous framework for cost-efficient AI
 ### Integration of independent Antigravity review (2026-12-11)
 
 The complete review and Codex disposition are in `research/collaboration/reviews/`. Static findings verified from code/data include the dominant-site prefixes, non-informative coordinate-descent starts, three-domain held-out cohort, rare-event blindness of 32 worlds, and a risk-score EVPI decomposition. Further simulator edge cases are queued as SIM-01/02/03; no major method/code redesign was made before the review was captured. The review's manuscript equation claim is qualified because the equation describes the legacy simulator; the paper must distinguish it from the scalable model instead of retroactively changing historical semantics.
+
+### Inference iteration update (2026-12-11)
+
+- MODEL-01 provides a formal, unit-tested API/GPU billing split, model-revision/precision/memory/context checks, queue/latency primitives, exact Bayesian noisy-signal expected-cost VOI/EVPI, and a validity-block amortization benchmark. These are components, not an integrated agent/GPU placement simulator.
+- A 388-workflow development-only reserved-L4/API cost arithmetic screen excludes the 15 held-out `(domain, run_id)` pairs. It finds a 58.4/66.2 workflows-per-hour mean/median bill crossing point for one published L4 VM rate, but it does not evaluate quality, throughput, queues, capacity or SLOs. It cannot be used as a deployment or savings claim.
+- No substantive compute-side EVPI is measured yet. The first theorem gate is that if compute state leaves every action cost/feasible set invariant, EVPI and VOI are exactly zero. Next gate: pin one open model revision and obtain a same-model GPU serving profile, then connect state to capacity/SLO/availability outcomes before evaluating compute-only EVPI.
+- Antigravity review was requested but blocked by its authenticated CLI's per-account quota (`Individual quota reached`, reset reported in four hours). The captured artifact is a blocker, not a review. Manual Codex check and tests do not replace independent review; request it in a later iteration after quota reset.

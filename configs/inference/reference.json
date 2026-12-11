@@ -1,0 +1,31 @@
+{
+  "model": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_revision": "not_pinned",
+    "quality_class": "llama-3.1-8b-instruct",
+    "precision": "fp8",
+    "minimum_vram_gb": 8,
+    "recommended_vram_gb": 16,
+    "max_context_tokens": 8192,
+    "memory_source": "https://build.nvidia.com/meta/llama-3_1-8b-instruct/systemcard"
+  },
+  "reference_endpoint": {
+    "endpoint_id": "gcp-g2-standard-4-l4",
+    "mode": "self_hosted",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_gb": 24,
+    "hourly_instance_usd": 0.706832276,
+    "billing_mode": "instance_hour",
+    "price_scope": "Published Google Cloud g2-standard-4 base price; region/consumption mode vary; disk and network charges excluded.",
+    "price_source": "https://cloud.google.com/products/compute/pricing/accelerator-optimized"
+  },
+  "api_reference": {
+    "source": "results/open_agent_traces/workflows.jsonl",
+    "cost_field": "observed per-node API charges",
+    "models": ["gpt-4o", "claude-3-5-sonnet"],
+    "quality_equivalence_to_local_model": false
+  },
+  "workload_frequency_per_hour": [1, 10, 25, 50, 100, 500, 1000],
+  "planning_horizon_executions": [1, 10, 25, 50, 100, 500, 1000],
+  "interpretation": "Cost-only reserved-GPU break-even sensitivity. No throughput, queue, availability, SLO, model quality parity, or performance uncertainty is inferred by this configuration."
+}

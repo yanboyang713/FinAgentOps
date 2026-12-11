@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — Self-hosted inference economics prototype
+
+- Added a separate model/billing/latency utility layer, exact noisy-signal expected-cost VOI/EVPI calculation, M/D/1 queue baseline, and finite information-validity amortization utility.
+- Added a development-only 388-workflow cost screen that excludes the 15 locked held-out `(domain, run_id)` pairs, alongside a reproducible SVG price-amortization chart. The ~58.4/66.2 workflows/hour break-even values are explicitly cost-only; model quality and GPU capacity are not established.
+- Added a date-stamped source/assumption register for NVIDIA model memory guidance, Google Cloud L4 pricing, and serving-benchmark definitions. The model revision is unpinned and throughput/queue/availability remain uncalibrated; no realistic compute EVPI is claimed.
+- Requested independent AGY mathematical/protocol review; the authenticated CLI was blocked by its account quota before processing tokens. The blocker is preserved, and Codex’s derivation checks/tests are not represented as independent validation.
+
 ## 2026-12-11 — Independent correctness review and solver-accounting repair
 
 - Captured a second Antigravity review of the current dirty simulator/EVPI working tree; explicitly retained the first empty-body CLI response as a failed attempt, not an approval.

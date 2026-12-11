@@ -1,0 +1,3 @@
+# API reference versus reserved-GPU cost sensitivity
+
+This development-only descriptive calculation uses 388 OAT workflows and excludes the 15 locked site-scaling held-out workflows by (domain, run_id). It compares the observed trace API bill with one GCP L4 instance-hour amortized over a declared arrival frequency. The models are not quality-equivalent, and GPU capacity is not tested. Do not interpret the break-even frequency as a deployment recommendation. The analysis intentionally omits throughput, queueing, cold starts, availability, SLO penalties, networking, disk, and taxes; those need calibrated measurements before computing a substantive compute EVPI. Full input assumptions and provenance are in `metadata.json`.

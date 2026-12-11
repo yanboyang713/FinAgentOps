@@ -14,6 +14,8 @@ The main research questions are: when does an inspection change an economically 
 
 Validated repository evidence is narrower than the framework direction: the current simulator models synthetic trace-derived agent DAGs, a placement-independent external API charge, heterogeneous site compute prices/speeds, uncertain network links, and paid link-state inspection. The corrected 3–50-site study and exact small-instance EVPI audit are documented below. An independent review found that the synthetic catalog has a fastest/lowest-effective-compute-cost site in each prefix and no finite capacity/queueing, structurally favoring co-location. The zero network-VOI result is therefore conditional on this catalog and workload, not evidence that site count or API charges alone explain the result. This negative result is retained as the baseline.
 
+The initial self-hosted inference iteration now has a separate billing/latency utility module and a development-only reserved-GPU cost screen. It does **not** yet implement calibrated inference serving, GPU capacity, compute-side EVPI, or a local-vs-API quality comparison. The OAT traces include GPT-4o and Claude API work, so their observed costs remain a non-equivalent reference for the Llama 3.1 8B FP8 profile.
+
 Proposed, not yet validated, extensions include quality-constrained API/self-hosted/hybrid inference, heterogeneous CPU/GPU capacity and queueing, placement-dependent inference costs, compute/inference/network inspections, information validity over recurring executions, and scalable optimization with explicit optimality-gap reporting. See the [research plan](research/RESEARCH_PLAN.md) for staged hypotheses and evaluation gates.
 
 ## Existing mathematical formulation and results
@@ -28,9 +30,9 @@ The historical core empirical setting has 403 conformant generated traces, three
 
 ```text
 src/finagentops/
-  simulation/       Integrated workflow placement and network simulator
+  simulation/       Integrated workflow placement, network simulation, and inference economics
   workloads/        Pinned OAT download and DAG reconstruction
-  evaluation/       Paired summaries and bootstrap analysis
+  evaluation/       Paired summaries, exact EVPI audits, and inference cost screens
   visualization/    Adaptive and poster figure generation
   baselines/        Legacy synthetic Pandora-style experiment
 simulation/cloudsim/ CloudSim Plus project and committed compute profile
@@ -144,6 +146,21 @@ python3 audit_scalable_model.py --workflows-per-pattern 5 --workflow-offset 10 \
 
 `audit_scalable_model.py` enumerates every link/site-availability state and every placement for the three-site model, then reports one-link VOI and network/full-state EVPI. It is exact for the finite synthetic prior and small workload instances. Each corrected scaling run writes per-candidate gross/net VOI and placement-switch diagnostics alongside episode rows. The corrected 50-site Full Mesh contains 1,225 edges; exhaustive VOI evaluation over all such edges is not included in the primary run.
 
+### Initial inference cost and compute-information model
+
+`research/INFERENCE_PARAMETER_REGISTER.md` records the current source evidence and its limits. `src/finagentops/simulation/inference_economics.py` defines GPU/model eligibility, TTFT/prefill/decode/cold-start latency components, an M/D/1 queue approximation, mutually exclusive API-token versus self-hosted-instance/GPU-second billing, exact noisy-observation Bayesian VOI/EVPI, and a finite validity-block amortization benchmark. These are model primitives, not evidence of calibrated GPU performance. The expected-cost information utility enforces `0 <= noisy VOI <= EVPI`; posterior risk-score EVPI remains a separate objective.
+
+The development-only screen compares OAT observed API charges with one published GCP `g2-standard-4` L4 instance-hour, without claiming equal model quality or verifying workload capacity. It excludes the 15 workflows listed in the held-out site-scaling metadata and reports only cost break-even sensitivity:
+
+```bash
+PYTHONPATH=src python3 -m finagentops.evaluation.analyze_inference_reference \
+  --output-dir results/inference_economics_development_20261211
+PYTHONPATH=src python3 -m finagentops.visualization.plot_inference_reference \
+  results/inference_economics_development_20261211/summary.csv
+```
+
+The result files include `per_workflow_sensitivity.csv`, frequency/horizon `summary.csv`, `cost_break_even.svg`, and provenance/assumptions in `metadata.json`. In the 388-workflow development set, the cost-only break-even is about 58.4 workflows/hour at mean trace API cost, or 66.2/hour at median cost, for this one listed instance-hour price. This ignores throughput, queues, cold starts, outages, SLO penalties, disks, network, and quality. It is a price-amortization threshold, not a self-hosting recommendation. No compute-side economic EVPI is claimed until uncertain performance is linked to measured feasibility or cost outcomes.
+
 Additional checked-in scenario configurations include `configs/payload_stress.json` and `configs/inspection_cost_low.json`. Their default output paths correspond to historical experiments; override `--output-dir` before rerunning to protect those results.
 
 ## CloudSim compute profile
@@ -192,7 +209,7 @@ The corrected run reproduces the small paired placement-cost decrease at 15–50
 
 An independent review found that the saved corrected-scale cost and SLO outcomes are unaffected by cross-policy optimizer-cache reuse, but historical `policy_search_seconds` and `optimizer_score_calls` are contaminated and must not be used for runtime comparisons. The cache isolation fix and a regression test are in the current checkpoint. New exact-audit output separates cost savings for risk-neutral and risk-score-optimal mappings and records dirty-tree provenance. See [the review disposition](research/collaboration/reviews/VALIDATION-01_DISPOSITION.md) and [checkpoint smoke output](results/checkpoint_validation_20261211/).
 
-The highest-value next work is to audit the scalable model's link availability, rare-event handling, and failure/transfer edge cases, then add a non-dominated resource frontier, finite capacity/queueing, and diverse held-out workloads. The existing exact three-site all-link null is structurally explained by a dominant co-location site; hash-screen quality and nontrivial solver gaps remain untested. After restoring decision sensitivity, specify the quality-constrained API/self-hosted/hybrid economic model and revisit compute/network information. The current evidence does not support provider-performance or general cost-saving claims.
+The immediate inference research gate is a reproducible same-model local benchmark that logs model revision/precision, GPU SKU/memory, serving stack/version, input/output shape, arrival trace, TTFT/TPOT percentiles, queue delay, utilization, startup, and failures. The current trace API models remain a separate reference until capability parity can be supported. Then connect measured compute state to SLA/capacity feasibility and evaluate compute-only exact EVPI before joint or scalable inspection. For recurrent workloads, compare state validity/expiration and switching costs against horizons 1/10/25/50/100/500/1000. In parallel, SIM-01/02/03 and EVAL-02 remain necessary before stronger network-side claims. Existing evidence does not establish provider-performance gains or general cost savings.
 
 ## Multi-agent research collaboration
 
