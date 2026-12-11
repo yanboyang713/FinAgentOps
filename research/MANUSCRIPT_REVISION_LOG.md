@@ -40,3 +40,9 @@
 
 - Removed the generative-AI disclosure paragraph from the active manuscript at the author's request. No other manuscript or research content was changed.
 - Rebuilt the PDF successfully; the references still begin on page 11, so the non-reference submission remains 10 pages with appendices included. Confirmed the disclosure text is absent from the generated PDF and recorded updated hashes in `VERIFICATION_REPORT.md`.
+
+## 2026-12-11 — Revision 5: appendix removal and site-count clarification
+
+- Removed the appendix sections “Proof detail and auxiliary finite-model results” and “Reproducibility and artifact map” from the active manuscript. Their supporting records remain in the research repository and verification report.
+- Clarified that three sites are retained only for historical comparability; Section 5.3 reports the separate nested site-count experiment at 3, 5, 8, 10, 15, 20, and 50 sites.
+- Rebuilt the PDF to 11 pages. The main text still spans 10 pages through the conclusion; references begin on page 10 and continue on page 11. No experiments or research implementation changed.
