@@ -62,3 +62,10 @@
 - Replaced the scope-only diagram with a vector redraw combining the presentation's sequential/supervisor/parallel workflow visuals and task-to-site mapping formula. Cross-checked counts against the frozen OAT audit: 403 conformant runs from 500 generated traces (170 sequential, 113 supervisor, 120 parallel); audited task counts are 3, 5, and 5 respectively. Corrected the presentation's parallel-task label from six to five.
 - Kept the general $M^N$ count explicitly labeled as unconstrained mappings and identified the historical $M=3$ case alongside the 3–50-site scaling set. Excluded the presentation's old cost/savings plots because those are not the validated evidence reported in the manuscript.
 - Recompiled the single PDF to 11 pages and visually inspected the revised figure in context. No experiments, algorithm changes, or new results were introduced.
+
+## 2026-12-11 — Revision 9: add VOI decision-flow figure
+
+- Added a publication-style vector schematic showing the no-inspection and inspection-contingent decision paths, with gross/net risk-neutral VOI definitions and a note distinguishing the shared chance-constrained comparison. The figure is conceptual and contains no empirical values.
+- Kept the workflow/site-search schematic and frozen penalty-sensitivity plot. Presentation charts with unsupported cost or savings values remain excluded.
+- Rebuilt the sole active manuscript successfully as a 12-page PDF. The main narrative and conclusion occupy pages 1–10; references begin on page 10 and end on page 12. No appendix is present. The new figure was inspected in the compiled paper.
+- No experiments, algorithms, parameters, or research claims changed. The current PDF is self-contained and contains no links to repository documents.

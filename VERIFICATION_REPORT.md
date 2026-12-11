@@ -1,5 +1,14 @@
 # Repository restructure verification report
 
+## Current standalone PDF status (2026-12-11; latest build)
+
+- The active manuscript remains `manuscripts/extended/extended-paper.tex`; the sole submission artifact is `manuscripts/extended/extended-paper.pdf`.
+- Added a vector VOI decision-flow schematic to clarify the no-signal versus signal-contingent decision and the distinction between gross and net value. It contains no empirical numbers. The paper also retains the workflow/site-search schematic and frozen failure-penalty sensitivity figure. Selected presentation cost/savings charts were excluded because they are not supported by the frozen evidence.
+- **Page count:** 12 pages total. Main narrative and conclusion occupy pages 1–10; references begin on page 10 and continue through page 12. There is no appendix. The reference list overlaps the final body page, so the body count excluding references is 10 pages.
+- **Build:** `cd manuscripts/extended && latexmk -g -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/finagentops-course-final extended-paper.tex`; successful, letter-size PDF, 12 pages. The new VOI figure was inspected in the compiled context. `git diff --check` passes.
+- **SHA-256:** TeX `c94db0c284cd822c9d1765532fbde791fae28abcc6a97753779cbc9e2329deb6`; PDF `fee3be6b57438bb6bee1c88df60707ecb051164cb1bdd365fd15ebb07923c82f`; VOI figure `5671070990536024b79fcb15d513d7a795ad9095b053b9607bb6152dbb09a167`.
+- No experiments, algorithms, parameters, or research claims changed. The PDF is self-contained; it does not direct the reader to repository documents or artifacts.
+
 ## Course submission final preparation (2026-12-11; authoritative manuscript status)
 
 - **Research/evidence freeze:** `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`; this pass changed manuscript wording/layout only. No experiments, source algorithms, simulation parameters, or research claims were added.

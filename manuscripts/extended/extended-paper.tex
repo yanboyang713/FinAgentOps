@@ -100,6 +100,13 @@ An inspection action $s$ has price $d_s$ and produces observation $Y_s$ with lik
 \end{align}
 Here $\chi\in\{D,R\}$ denotes deterministic or randomized policies; $\Pi_0^\chi$ is the corresponding no-signal policy class and $\Pi_s^\chi$ permits dependence on the observation. Gross value is $G_s^{\epsilon,\chi}=V_0^{\epsilon,\chi}-V_s^{\epsilon,\chi}$ and net value is $N_s^{\epsilon,\chi}=G_s^{\epsilon,\chi}-d_s$. The shared chance budget applies once across all observation outcomes. Reapplying $\epsilon$ independently within each posterior branch defines a different policy class. For the unconstrained risk-neutral problem, use $C_0=\min_a\E[c(a,Z)]$ and $C_{\mathrm{PI}}=\E[\min_a c(a,Z)]$, so $\EVPI^{\mathrm{RN}}=C_0-C_{\mathrm{PI}}$; these quantities are not the $V$ values above.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/voi_decision_diagram.pdf}
+\caption{One-shot risk-neutral value-of-information flow. $C_s$ is the minimum expected operating expenditure for the signal-contingent policy, excluding fee $d_s$. Under the chance-constrained objectives, compare $V_0^{\epsilon,\chi}$ and $V_s^{\epsilon,\chi}$ under the same shared ex-ante constraint. This schematic contains no empirical values.}
+\label{fig:voi-flow}
+\end{figure}
+
 \subsection{Evaluated network-placement reference}
 For historical comparability, the reference environment retains three sites: one private site and two public-cloud sites. Section~5.3 separately evaluates nested catalogs with 3, 5, 8, 10, 15, 20, and 50 sites. In each catalog, workflow tasks are assigned to sites, and handoffs traverse the Full Mesh, Hub-and-Spoke, or Selective Peering network. The site price/speed profiles, link bandwidth/latency and categorical state probabilities, transfer prices, deadline multiplier, failure charge, and inspection fee are declared synthetic scenario inputs, not current cloud quotations. Per-task compute cost and workflow-level API expenditure are modeled separately; the trace API charge is placement-independent in this reference. Link states are independent good/degraded/failed outcomes, with a perfect observation for an inspected link.
 
