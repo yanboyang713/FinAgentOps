@@ -1,0 +1,12 @@
+{
+  "data_dir": "data/raw/open-agent-traces",
+  "cloudsim_profile": "simulation/cloudsim/compute_profile.csv",
+  "output_dir": "results/integrated_oat_baselines",
+  "seed": 6111,
+  "risk_weight": 0.5,
+  "inspection_cost": 0.0005,
+  "alpha": 0.9,
+  "max_violation": 0.1,
+  "deadline_factor": 1.15,
+  "payload_scale": 1.0
+}

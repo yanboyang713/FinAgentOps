@@ -1,0 +1,13 @@
+{
+  "data_dir": "data/raw/open-agent-traces",
+  "cloudsim_profile": "simulation/cloudsim/compute_profile.csv",
+  "output_dir": "results/inspection_cost_balanced_00001",
+  "seed": 6111,
+  "per_pattern_limit": 10,
+  "risk_weight": 0.5,
+  "inspection_cost": 0.0001,
+  "alpha": 0.9,
+  "max_violation": 0.1,
+  "deadline_factor": 1.15,
+  "payload_scale": 1.0
+}

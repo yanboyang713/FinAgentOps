@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 590" role="img" aria-labelledby="title desc">
+<title id="title">Paired cost change for hub-and-spoke and selective peering relative to full mesh</title>
+<desc id="desc">Dots show mean total-cost differences in millidollars per workflow; horizontal whiskers are paired bootstrap 95 percent confidence intervals over 403 workflow clusters with two state seeds each.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="250" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#243458">Topology effect vs. full mesh</text>
+<text x="250" y="66" font-family="Arial,sans-serif" font-size="16" fill="#52627a">Paired Δ mean realized total cost · mUSD / workflow · 95% cluster-bootstrap CI</text>
+<line x1="955" y1="82" x2="955" y2="470" stroke="#d9e0e8" stroke-width="2"/>
+<text x="985" y="38" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#243458">Full-mesh results</text>
+<text x="985" y="66" font-family="Arial,sans-serif" font-size="18" fill="#52627a">Mean cost (mUSD/workflow) · SLO violations</text>
+<rect x="980" y="88" width="475" height="36" rx="4" fill="#243458"/>
+<text x="995" y="112" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">Placement policy</text>
+<text x="1300" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">Cost</text>
+<text x="1405" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">SLO</text>
+<line x1="320.0" y1="78" x2="320.0" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="320.0" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">-0.2</text>
+<line x1="416.7" y1="78" x2="416.7" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="416.7" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">-0.1</text>
+<line x1="513.3" y1="78" x2="513.3" y2="455" stroke="#243458" stroke-width="2.5"/>
+<text x="513.3" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">0.0</text>
+<line x1="610.0" y1="78" x2="610.0" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="610.0" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">0.1</text>
+<line x1="706.7" y1="78" x2="706.7" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="706.7" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">0.2</text>
+<line x1="803.3" y1="78" x2="803.3" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="803.3" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">0.3</text>
+<line x1="900.0" y1="78" x2="900.0" y2="455" stroke="#d9e0e8" stroke-width="1.1"/>
+<text x="900.0" y="482" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#45536a">0.4</text>
+<text x="10" y="129" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#243458">Risk-aware · no inspection</text>
+<line x1="320" y1="190" x2="900" y2="190" stroke="#e6ebf0" stroke-width="1"/>
+<text x="10" y="259" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#1889a8">Greedy adaptive VOI</text>
+<line x1="320" y1="320" x2="900" y2="320" stroke="#e6ebf0" stroke-width="1"/>
+<text x="10" y="389" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#e87916">Exact adaptive DP</text>
+<text x="165" y="110" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Hub-and-spoke</text>
+<line x1="549.7" y1="105" x2="824.1" y2="105" stroke="#243458" stroke-width="5" stroke-linecap="round"/>
+<line x1="549.7" y1="97" x2="549.7" y2="113" stroke="#243458" stroke-width="2"/>
+<line x1="824.1" y1="97" x2="824.1" y2="113" stroke="#243458" stroke-width="2"/>
+<circle cx="695.0" cy="105" r="8" fill="#243458" stroke="#fff" stroke-width="2"/>
+<text x="834.1" y="110" font-family="Arial,sans-serif" font-size="13" fill="#344054">+0.188</text>
+<text x="165" y="150" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Selective peering</text>
+<line x1="546.5" y1="145" x2="820.2" y2="145" stroke="#243458" stroke-width="5" stroke-linecap="round"/>
+<line x1="546.5" y1="137" x2="546.5" y2="153" stroke="#243458" stroke-width="2"/>
+<line x1="820.2" y1="137" x2="820.2" y2="153" stroke="#243458" stroke-width="2"/>
+<path d="M 695.0 136 L 704.0 145 L 695.0 154 L 686.0 145 Z" fill="#243458" stroke="#fff" stroke-width="2"/>
+<text x="830.2" y="150" font-family="Arial,sans-serif" font-size="13" fill="#344054">+0.188</text>
+<text x="165" y="240" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Hub-and-spoke</text>
+<line x1="410.0" y1="235" x2="484.0" y2="235" stroke="#1889a8" stroke-width="5" stroke-linecap="round"/>
+<line x1="410.0" y1="227" x2="410.0" y2="243" stroke="#1889a8" stroke-width="2"/>
+<line x1="484.0" y1="227" x2="484.0" y2="243" stroke="#1889a8" stroke-width="2"/>
+<circle cx="449.1" cy="235" r="8" fill="#1889a8" stroke="#fff" stroke-width="2"/>
+<text x="494.0" y="240" font-family="Arial,sans-serif" font-size="13" fill="#344054">-0.066</text>
+<text x="165" y="280" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Selective peering</text>
+<line x1="359.5" y1="275" x2="561.8" y2="275" stroke="#1889a8" stroke-width="5" stroke-linecap="round"/>
+<line x1="359.5" y1="267" x2="359.5" y2="283" stroke="#1889a8" stroke-width="2"/>
+<line x1="561.8" y1="267" x2="561.8" y2="283" stroke="#1889a8" stroke-width="2"/>
+<path d="M 486.9 266 L 495.9 275 L 486.9 284 L 477.9 275 Z" fill="#1889a8" stroke="#fff" stroke-width="2"/>
+<text x="571.8" y="280" font-family="Arial,sans-serif" font-size="13" fill="#344054">-0.027</text>
+<text x="165" y="370" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Hub-and-spoke</text>
+<line x1="422.5" y1="365" x2="496.1" y2="365" stroke="#e87916" stroke-width="5" stroke-linecap="round"/>
+<line x1="422.5" y1="357" x2="422.5" y2="373" stroke="#e87916" stroke-width="2"/>
+<line x1="496.1" y1="357" x2="496.1" y2="373" stroke="#e87916" stroke-width="2"/>
+<circle cx="461.2" cy="365" r="8" fill="#e87916" stroke="#fff" stroke-width="2"/>
+<text x="506.1" y="370" font-family="Arial,sans-serif" font-size="13" fill="#344054">-0.054</text>
+<text x="165" y="410" font-family="Arial,sans-serif" font-size="13" fill="#52627a">Selective peering</text>
+<line x1="362.6" y1="405" x2="559.9" y2="405" stroke="#e87916" stroke-width="5" stroke-linecap="round"/>
+<line x1="362.6" y1="397" x2="362.6" y2="413" stroke="#e87916" stroke-width="2"/>
+<line x1="559.9" y1="397" x2="559.9" y2="413" stroke="#e87916" stroke-width="2"/>
+<path d="M 486.2 396 L 495.2 405 L 486.2 414 L 477.2 405 Z" fill="#e87916" stroke="#fff" stroke-width="2"/>
+<text x="569.9" y="410" font-family="Arial,sans-serif" font-size="13" fill="#344054">-0.028</text>
+<text x="610.0" y="515" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#243458">Lower cost  ←  Δ cost (alternative − full mesh)  →  Higher cost</text>
+<g font-family="Arial,sans-serif" font-size="14" fill="#52627a"><circle cx="355" cy="555" r="7" fill="#52627a"/><text x="370" y="560">Hub-and-spoke</text><path d="M 550 548 L 557 555 L 550 562 L 543 555 Z" fill="#52627a"/><text x="565" y="560">Selective peering</text><line x1="770" y1="555" x2="815" y2="555" stroke="#52627a" stroke-width="4"/><text x="825" y="560">Paired 95% interval</text></g>
+<text x="995" y="163" font-family="Arial,sans-serif" font-size="17" fill="#243458">Cheapest feasible</text>
+<text x="1300" y="163" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">18.844</text>
+<text x="1405" y="163" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">2.11%</text>
+<rect x="980" y="187" width="475" height="48" fill="#f2f5f8"/>
+<text x="995" y="217" font-family="Arial,sans-serif" font-size="17" fill="#243458">Risk-aware, no inspection</text>
+<text x="1300" y="217" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">19.736</text>
+<text x="1405" y="217" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">0.87%</text>
+<text x="995" y="271" font-family="Arial,sans-serif" font-size="17" fill="#243458">Greedy adaptive VOI</text>
+<text x="1300" y="271" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">19.760</text>
+<text x="1405" y="271" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">1.24%</text>
+<rect x="980" y="295" width="475" height="48" fill="#f2f5f8"/>
+<text x="995" y="325" font-family="Arial,sans-serif" font-size="17" fill="#243458">Exact adaptive DP</text>
+<text x="1300" y="325" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">19.748</text>
+<text x="1405" y="325" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">1.24%</text>
+<text x="995" y="379" font-family="Arial,sans-serif" font-size="17" fill="#243458">Random, exact-count</text>
+<text x="1300" y="379" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">19.731</text>
+<text x="1405" y="379" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">0.87%</text>
+<rect x="980" y="403" width="475" height="48" fill="#f2f5f8"/>
+<text x="995" y="433" font-family="Arial,sans-serif" font-size="17" fill="#243458">Inspect all links</text>
+<text x="1300" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#243458">20.852</text>
+<text x="1405" y="433" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#45536a">1.36%</text>
+</svg>

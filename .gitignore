@@ -1,2 +1,42 @@
-data/open-agent-traces/
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version.local
+
+# Test, lint, and notebook caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local secrets and editor/OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+
+# Generated LaTeX auxiliaries (PDFs are retained as research deliverables)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.log
+
+# Java/Maven build products
+simulation/cloudsim/target/
 cloudsim-fullmesh/target/
+
+# Downloaded raw OAT files; the pinned revision and license metadata are retained
+# in the repository and the dataset can be reconstructed with the documented command.
+data/raw/open-agent-traces/ocel/

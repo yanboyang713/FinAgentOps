@@ -1,0 +1,7 @@
+policy,topology,baseline,workflow_clusters,state_seeds_per_cluster,mean_cost_delta_usd,paired_bootstrap_ci95_low_usd,paired_bootstrap_ci95_high_usd,bootstrap_replicates
+adaptive_voi,full_mesh,no_inspection,403,2,2.4393436080732968e-05,-0.00014742663302639975,0.00023852184779367627,2000
+adaptive_voi,hub_and_spoke,no_inspection,403,2,-0.00022996331574060716,-0.00044281668662492636,2.0554184314594173e-05,2000
+adaptive_voi,selective_peering,no_inspection,403,2,-0.00019089566663041296,-0.0003929792686749411,3.976250105750161e-05,2000
+exact_adaptive,full_mesh,no_inspection,403,2,1.2728196100836877e-05,-0.00016025490126394005,0.00023019361507784777,2000
+exact_adaptive,hub_and_spoke,no_inspection,403,2,-0.0002290891775633877,-0.00044441139984319715,2.0616719216646387e-05,2000
+exact_adaptive,selective_peering,no_inspection,403,2,-0.00020323099238676339,-0.0003969811726336945,2.1360249523909397e-05,2000

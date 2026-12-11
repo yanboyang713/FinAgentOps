@@ -1,0 +1,20 @@
+{
+  "site_catalog": "configs/site_catalog.csv",
+  "data_file": "results/open_agent_traces/workflows.jsonl",
+  "output_dir": "results/site_scaling_confirmatory",
+  "site_counts": "3,5,8,10,15,20,50",
+  "topologies": "full_mesh,hub_and_spoke,selective_peering",
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "seeds": "6111,6112",
+  "scenario_samples": 32,
+  "inspection_candidates": 3,
+  "inspection_cost": 0.0005,
+  "max_inspections": 2,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "optimization_rounds": 1,
+  "service_scale": 1.0,
+  "payload_scale": 1.0
+}

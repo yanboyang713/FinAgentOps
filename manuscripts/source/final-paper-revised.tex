@@ -1,0 +1,400 @@
+% CS 6501 final project -- FIRST DRAFT for author review and Codex continuation.
+% Sources: Pandora's Box.pdf (presentation), original project proposal, and verified related-work metadata.
+% Compile twice with pdflatex final-paper-revised.tex. No external figures or .bib required.
+% CODEX: Read the repository before editing. Verify every empirical number, assumption,
+% algorithm, and reference against source code, logs and original publications.
+% Do not tune on test results or invent significant improvements. Preserve null findings.
+% The equations below reconstruct a model consistent with the slides; verify the
+% cost model, scheduling assumptions, belief update, risk functional and DP objective.
+% Author: independently check and explain the mathematical analysis; revise and disclose
+% substantive AI assistance according to the course syllabus before submission.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\setlist{nosep}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\CVaR}{\operatorname{CVaR}}
+\newcommand{\VOI}{\operatorname{VOI}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{\textbf{Cost-Aware AI Agents Placement in Hybrid Clouds:}\\[3pt]
+\large A Pandora's Box Approach to Costly Information Acquisition}
+\author{Boyang Yan\\Department of Computer Science, University of Virginia\\CS 6501: Economics of Distributed Systems}
+\date{December 2026}
+\hypersetup{pdftitle={Cost-Aware AI Agents Placement in Hybrid Clouds: A Pandora's Box Approach to Costly Information Acquisition},pdfauthor={Boyang Yan}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deploying interdependent AI agents across heterogeneous private and public clouds requires balancing monetary execution costs against uncertain computing and network performance. While additional performance measurements may improve placement decisions, benchmarking and network inspection consume resources and introduce overhead. This paper studies agent placement as a sequential decision problem with costly information acquisition, inspired by the classical Pandora's Box problem. We formulate placement as a risk-adjusted stochastic optimization problem subject to a probabilistic workflow deadline constraint, and use a one-step value-of-information criterion to select network links for inspection and determine when to stop. The evaluation uses 403 synthetic agent workflows reconstructed from Open Agent Traces across three hybrid-cloud topologies, comparing the proposed policy with five alternatives, including an exact dynamic programming benchmark for the modeled inspection problem. Value-guided inspection achieves costs comparable to the dynamic programming benchmark and inspects substantially fewer links than exhaustive inspection. A finite-model analysis establishes a one-step improvement property and illustrates how complementary link observations can invalidate myopic stopping. However, its estimated monetary savings relative to the no-inspection baseline are not distinguishable from zero at the reported confidence level. Inspection is more frequent for parallel workflows than for sequential or supervisor workflows. These findings motivate an analysis of when information changes the feasible placement set, when such changes justify measurement costs, and which assumptions limit the practical value of inspection.
+\end{abstract}
+
+\section{Introduction}
+Agentic AI services execute interdependent tasks such as retrieval, reasoning, code generation, and aggregation. Placing these tasks across private and public clouds creates opportunities to exploit heterogeneous resource prices, but also introduces communication costs and uncertain completion times. A provider must determine both where to execute each task and whether additional infrastructure measurements are worth purchasing before deployment. These decisions are coupled: measuring a shared network link can alter the feasibility and cost ranking of many different placements.
+
+Existing workflow scheduling methods optimize task assignments and execution order given resource and network estimates \cite{topcuoglu2002,bittencourt2011,abrishami2013}. Cloud configuration search instead treats performance measurements as costly observations \cite{alipourfard2017}. Neither perspective alone captures the decision considered here: acquiring information about a component shared by multiple combinatorial deployments, then choosing a placement subject to a probabilistic deadline. With $N$ tasks and $M$ sites, the number of unconstrained placements is $M^N$, but the number of physical links can be much smaller. It is therefore natural to inspect infrastructure components rather than benchmark each candidate configuration separately.
+
+We investigate this problem through the economics of Pandora's Box \cite{weitzman1979}, in which search terminates when the value of further information no longer justifies its cost. The classical independent-alternative model does not directly apply: placements share physical resources, observations may be complementary, and a placement need not have been inspected as a complete configuration before it can be selected. We instead formulate sequential search over infrastructure measurements with an inner stochastic placement optimization problem.
+
+\textbf{Contributions.} (1) We formulate component-level costly information acquisition for dependency-aware hybrid-cloud placement, combining monetary cost, uncertain performance, and a probabilistic deadline. (2) We develop a one-step value-guided inspection policy and a finite-horizon dynamic programming benchmark. We characterize the distinction between myopic and globally optimal inspection, including a structural counterexample to myopic stopping. (3) We evaluate the approach on 403 reconstructed synthetic agent workflows across three network topologies and six policies. The evaluation distinguishes monetary cost, deadline violations, and inspection frequency, and identifies the limitations of the current simulation regime.
+
+\section{Related Work}
+\paragraph{Workflow scheduling and hybrid clouds.} HEFT and CPOP are classical heuristics for scheduling dependency-constrained tasks on heterogeneous processors \cite{topcuoglu2002}. HCOC exploits private and public cloud resources to reduce workflow cost while accounting for execution-time requirements \cite{bittencourt2011}. Deadline-constrained IaaS workflow scheduling also explicitly balances monetary expenditure against precedence and deadline constraints \cite{abrishami2013}. Our problem retains dependency-aware placement but treats the acquisition of infrastructure performance information as an additional decision variable, rather than simply taking all performance estimates as inputs. These scheduling methods are related inner optimization techniques, not necessarily direct inspection-policy baselines.
+
+\paragraph{Costly cloud configuration search.} Empirical work on datacenter variability motivates the use of uncertain, rather than fixed, performance estimates \cite{duplyakin2020}. CherryPick uses Bayesian optimization to identify cost-effective configurations for recurring cloud analytics jobs while limiting expensive trials \cite{alipourfard2017}. Our setting differs in the granularity of an observation: the inspectable object is a shared link, not an entire task-to-site assignment. We evaluate an observation by its effect on the optimized workflow placement and deadline feasibility. This distinction does not imply that component-level profiling is itself new, nor that the proposed policy dominates Bayesian optimization.
+
+\paragraph{Pandora's Box and sequential information acquisition.} In the classical model, each independent alternative has an unknown reward $Y_i$ and an inspection cost $c_i$. Weitzman's reservation value $z_i$ satisfies $\E[(Y_i-z_i)_+]=c_i$ under appropriate assumptions \cite{weitzman1979}. The resulting index policy orders inspection and determines when to stop. Subsequent work considers relaxed assumptions, including correlation between alternative values and nonobligatory inspection \cite{beyhaghi2023,chawla2020}. In our model, even independent link states induce dependent placement values because multiple placements share links. Moreover, a measurement can modify the set of placements meeting a chance constraint. Our algorithm is therefore a Pandora-inspired value-of-information policy, not an application of the classical reservation-index optimality theorem. The risk-adjusted placement criterion uses CVaR, a standard tail-loss measure with a tractable optimization representation \cite{rockafellar2000}.
+
+The contribution is the coupling of shared-component search with a stochastic DAG placement solver. The individual ingredients---Bayesian conditioning, CVaR, dynamic programming, and one-step lookahead---are established tools; originality is claimed for their problem-specific integration and analysis, not for inventing those tools or establishing priority over all existing systems.
+% TODO(CODEX/AUTHOR): Read and compare original references; extend with closest
+% agentic/LLM workflow placement and component-level active-profiling systems if relevant.
+% Verify novelty against those works before making a stronger claim.
+
+\section{Proposed Method}
+\subsection{Overview and workflow model}
+Let a workflow be a directed acyclic graph (DAG) $G=(V,E)$, with $N=|V|$ agent tasks. A directed edge $(u,v)\in E$ denotes a dependency and a potential data transfer from task $u$ to task $v$. Let $\mathcal{M}=\{1,\ldots,M\}$ denote the available deployment sites. A placement is a vector
+\begin{equation}
+ x=(x_1,\ldots,x_N),\qquad x_v\in\mathcal{M}.
+\end{equation}
+Here $x_v$ identifies the site executing task $v$. The unconstrained placement space $\mathcal{M}^N$ contains $M^N$ assignments. Let $\X\subseteq\mathcal{M}^N$ denote the structurally admissible assignments, after any deterministic compatibility or connectivity restrictions. For example, 20 tasks and three sites yield $3^{20}=3{,}486{,}784{,}401$ potential assignments before restrictions. The experiments use smaller workflows, for which a more detailed comparison of inspection strategies is feasible.
+
+We consider sequential, supervisor, and parallel workflow patterns. Sequential workflows consist of a chain of dependent tasks. Supervisor workflows coordinate worker tasks through a supervisory agent; repeated agent invocations can be represented as distinct task vertices. Parallel workflows have a split, multiple worker branches, and a merge. Communication delays along a critical dependency path can affect the completion time even when other branches complete early.
+
+\subsection{Hybrid-cloud infrastructure}
+The infrastructure is represented by a graph $H=(\mathcal{M},L)$, where $L$ is the set of available inter-site links. Each site has a computing price $p_m$ and a nominal speed multiplier $s_m$. The modeled environment contains one private site (OnPrem) and two public-cloud sites (CloudA and CloudB), as summarized in Table~\ref{tab:sites}. The evaluation compares full mesh, hub-and-spoke via OnPrem, and selective peering via CloudA. The latter two contain two physical links, whereas full mesh contains three.
+\begin{table}[ht]
+\centering
+\caption{Modeled sites as reported in the project presentation (slide 4). These are experimental parameters, not current market quotations.}
+\label{tab:sites}
+\begin{tabular}{lrr}
+\toprule
+Site & Price (USD/hour) & Relative speed \\
+\midrule
+OnPrem & 0.20 & 0.77 \\
+CloudA & 0.42 & 1.00 \\
+CloudB & 0.78 & 1.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $\theta$ denote the uncertain infrastructure state, which can contain effective computing speeds, link latency, bandwidth, and availability. The belief state $b$ is a probability distribution over $\theta$ given the observations obtained so far. The current evaluation focuses on inspecting network links; joint inspection of host computing conditions is left for future work. We distinguish the general model, which can represent both sources of uncertainty, from the particular simulator used in the experiments.
+
+\subsection{Execution cost and workflow completion time}
+To clarify the placement objective, consider the following explicit additive cost representation. Let $t_v(x_v,\theta)$ be the execution duration of task $v$ in seconds, $d_{uv}$ the data volume of dependency $(u,v)$, and $\gamma_{uv}(x,\theta)$ the monetary transfer cost per unit of data for the route associated with that dependency. Then the cost of one workflow execution can be written as
+\begin{align}
+ C_x(\theta)&=C_{\mathrm{cmp}}(x,\theta)+C_{\mathrm{net}}(x,\theta),\\
+ C_{\mathrm{cmp}}(x,\theta)&=\sum_{v\in V}p_{x_v}\frac{t_v(x_v,\theta)}{3600},\\
+ C_{\mathrm{net}}(x,\theta)&=\sum_{(u,v)\in E} d_{uv}\gamma_{uv}(x,\theta).
+\end{align}
+Intra-site communication can be assigned zero inter-site transfer charge. For a multi-hop path, $\gamma_{uv}$ may include the applicable charges along that path. This formulation assumes task-level proportional billing; a simulator that charges for reserved instances, minimum billing increments, or shared execution periods requires the corresponding cost function instead.
+
+Let $\tau_{uv}(x,\theta)$ denote the communication delay of dependency $(u,v)$. Under an idealized dependency-driven execution model with no additional resource contention, the task finish time $F_v$ and workflow makespan $T_x$ satisfy
+\begin{align}
+ F_v(x,\theta)&=t_v(x_v,\theta)+
+ \max_{u\in\operatorname{pred}(v)}\{F_u(x,\theta)+\tau_{uv}(x,\theta)\},\\
+ T_x(\theta)&=\max_{v\in V}F_v(x,\theta),
+\end{align}
+where the maximum over an empty predecessor set is zero. Unlike summing all execution times, this formulation accounts for concurrent branches and synchronization dependencies. Resource contention, retries, and queueing can be incorporated by changing the scheduling model used to evaluate $T_x$.
+% TODO(CODEX): Replace these explicit modeling assumptions with the simulator's exact
+% duration, routing, compute/transfer accounting, failure and scheduling equations.
+% Confirm whether transfer charges enter the measured objective, and whether a failed
+% execution has a penalty, infinite makespan, or other treatment.
+
+\subsection{Risk-adjusted terminal placement}
+A provider must choose a placement before the true infrastructure state is fully known. For a deadline $D$ and a permissible deadline violation probability $\epsilon$, define the belief-dependent feasible set
+\begin{equation}
+ \X(b)=\{x\in\X:\Prb_{\theta\sim b}(T_x(\theta)>D)\leq\epsilon\}.
+ \label{eq:feasible}
+\end{equation}
+This chance constraint represents the provider's required reliability under the current probability model. It is not a deterministic guarantee for each realized execution, nor does it establish calibration of the modeled probabilities.
+
+To account for uncertain monetary costs, we use Conditional Value at Risk (CVaR). For an integrable loss random variable $C_x$ and confidence level $\alpha\in(0,1)$, its upper-tail CVaR under $b$ is
+\begin{equation}
+ \CVaR_{\alpha}(C_x\mid b)=\min_{\eta\in\mathbb{R}}
+ \left\{\eta+\frac{1}{1-\alpha}\E_b[\pos{C_x-\eta}]\right\}.
+ \label{eq:cvar}
+\end{equation}
+For continuous cost distributions, this is the mean cost in the worst $1-\alpha$ fraction of outcomes. The optimization representation also accommodates discrete outcomes. The terminal risk-adjusted placement score is
+\begin{equation}
+ R(x,b)=(1-\lambda)\E_b[C_x]+\lambda\CVaR_\alpha(C_x\mid b),
+\end{equation}
+where $\lambda\in[0,1]$ determines the weight on tail risk. The best achievable terminal score and corresponding placement are
+\begin{align}
+ J^*(b)&=\min_{x\in\X(b)} R(x,b),\label{eq:terminal}\\
+ x^*(b)&\in\arg\min_{x\in\X(b)}R(x,b).
+\end{align}
+The presentation reports $\lambda=0.5$, $\alpha=0.9$, and $\epsilon=0.1$. These parameters respectively control risk aversion, the definition of the cost tail, and the tolerance for deadline violations. They are conceptually distinct. A cost-focused special case is obtained by setting $\lambda=0$ while retaining the deadline constraint.
+
+The formulation assumes that an admissible fallback placement is available at each reachable belief state. If $\X(b)$ is empty, a practical implementation must specify a fallback or explicit infeasibility penalty; assigning $J^*(b)=+\infty$ without additional treatment can make information-value differences undefined. All cost terms must use a consistent unit and planning horizon.
+% TODO(CODEX): Verify actual lambda, alpha, epsilon, deadline calculation and fallback
+% policy for each reported experiment. If final code uses cost-only objective, change
+% abstract, methods and experimental claims to match; keep CVaR as an extension only.
+
+\subsection{Inspection actions and belief updates}
+Let $\A$ be the set of available inspection actions, with one action per inspectable network link in the reported evaluation. An action $i\in\A$ has monetary cost $c_i\geq0$ and returns an observation $S_i$. Let $q_i(s\mid\theta)$ denote the conditional observation distribution. Given an observed outcome $s$, the posterior belief is
+\begin{equation}
+ b_{i,s}(\theta)=\frac{q_i(s\mid\theta)b(\theta)}{\int q_i(s\mid\tilde\theta)b(\tilde\theta)\,d\tilde\theta},
+ \label{eq:posterior}
+\end{equation}
+for outcomes with positive predictive probability (with sums in a discrete model). An idealized perfect inspection of a discrete link state is a special case of this update. A noisy observation may instead leave substantial residual uncertainty.
+
+The one-step gross value of inspecting action $i$ is the expected reduction in the optimized terminal score:
+\begin{equation}
+ \VOI(i\mid b)=J^*(b)-\E_{S_i\mid b}[J^*(b_{i,S_i})].\label{eq:voi}
+\end{equation}
+Net information value is $\VOI(i\mid b)-c_i$. This criterion is decision-dependent because the posterior placement is reoptimized after every possible inspection outcome. A highly uncertain link may have little value if its state does not affect a competitive placement. Conversely, a moderately uncertain link may have high value if learning its state enables a cheaper assignment while satisfying Eq.~\eqref{eq:feasible}.
+
+For a risk-neutral problem with a fixed action set, expected information value is nonnegative: the decision maker may always retain the previously optimal placement. With posterior-dependent chance constraints, that placement can become infeasible after observation. Similarly, expected posterior CVaR is not the same objective as unconditional CVaR. Thus, in the present formulation, Eq.~\eqref{eq:voi} is an expected change in a conditional decision score, rather than a universal nonnegativity theorem or a direct measure of realized monetary savings.
+
+\subsection{One-step value-guided policy}
+Let $U\subseteq\A$ be the set of uninspected actions. At the current belief, the proposed policy selects the action with the greatest net one-step value,
+\begin{equation}
+ i^*\in\arg\max_{i\in U}\left\{\VOI(i\mid b)-c_i\right\}.
+ \label{eq:selection}
+\end{equation}
+It continues inspection if the maximum is strictly positive; otherwise, it stops and selects $x^*(b)$. Table~\ref{tab:algo} gives the decision procedure. Inspections are modeled as single-use within a static decision episode, so the algorithm terminates after at most $|\A|$ inspections.
+\begin{table}[ht]
+\centering
+\caption{One-step value-guided inspection and placement.}
+\label{tab:algo}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+& \textbf{Input:} initial belief $b_0$, actions $\A$, inspection costs $c_i$, workflow and deadline.\\
+1 & Initialize $b\gets b_0$, $U\gets\A$, $K\gets 0$.\\
+2 & Solve the terminal placement problem for $J^*(b)$ and $x^*(b)$.\\
+3 & If $U=\varnothing$, return $x^*(b)$ and total inspection cost $K$.\\
+4 & For each $i\in U$, compute predictive outcomes and evaluate Eq.~\eqref{eq:voi}.\\
+5 & Choose $i^*$ using Eq.~\eqref{eq:selection}. If its net value is nonpositive, return $x^*(b)$ and $K$.\\
+6 & Inspect $i^*$, observe $s$, update $b\gets b_{i^*,s}$, $K\gets K+c_{i^*}$, and $U\gets U\setminus\{i^*\}$.\\
+7 & Return to Step 2.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The method trades the computational cost of lookahead against the potential benefit of acquiring additional information. The heuristic reduces inspection-tree exploration, not the underlying combinatorial placement complexity; Section 4 analyzes these costs.
+% TODO(CODEX): Verify solver, caching, observation cardinalities and actual runtime.
+
+\section{Theoretical Analysis}
+\subsection{Dynamic programming benchmark}
+An exact sequential benchmark can be constructed for a finite observation model with a static infrastructure state. Let $V(b,U)$ denote the minimum expected future inspection expenditure plus the terminal conditional placement score. The Bellman recursion is
+\begin{equation}
+ V(b,U)=\min\left\{J^*(b),\;\min_{i\in U}\left[c_i+\E_{S_i\mid b}V(b_{i,S_i},U\setminus\{i\})\right]\right\},
+ \label{eq:bellman}
+\end{equation}
+with $V(b,\varnothing)=J^*(b)$. The first branch corresponds to stopping, while the second accounts for both the immediate observation and subsequent adaptive inspection decisions. For the finite model, exactness follows by backward induction over the number of remaining actions, provided every reachable observation and terminal placement is evaluated exactly.
+
+This benchmark optimizes expected terminal \emph{conditional} risk-adjusted scores plus additive inspection costs. It should not be described as optimizing the unconditional CVaR of all realized costs across policy trajectories unless a different, appropriate risk formulation is implemented. A small gap to this benchmark does not establish global optimality for other infrastructure sizes or uncertainty models.
+
+For one remaining action, the one-step stopping criterion is identical to the Bellman comparison. With multiple actions, this need not hold, as shown below.
+% TODO(CODEX): Confirm exact DP recursion and objective in actual code. If the DP uses
+% quantized or sampled beliefs, qualify exactness as relative to that discretization.
+
+\subsection{Economic interpretation: a two-alternative example}
+Consider the simplified example in the presentation: a known safe placement costs \$10, whereas an uncertain placement costs \$6 if feasible, with probability $p=0.7$. The uncertain alternative cannot be chosen without inspection under a 90\% feasibility requirement. A perfect inspection costs \$1 and reveals whether the cheaper placement is feasible. With risk-neutral costs, the expected expenditure from inspection followed by optimal deployment is
+\begin{equation}
+ 1+0.7\times6+0.3\times10=8.20.
+\end{equation}
+The expected gross information value is \$2.80 and the net expected saving is \$1.80 (18\%). More generally, let $C_s>C_\ell$ be the costs of safe and low-cost placements. Under the same assumptions, the net expected information value is
+\begin{equation}
+ \Delta_{\mathrm{net}}=p(C_s-C_\ell)-c,
+ \qquad \text{inspect if } c<p(C_s-C_\ell).
+ \label{eq:threshold}
+\end{equation}
+The result applies where the prior excludes the cheap option but a favorable observation establishes feasibility. If the cheaper alternative is already feasible and preferred under the prior, the comparison changes. The example therefore illustrates a threshold mechanism rather than a universal policy for all beliefs. It also isolates expected monetary cost; it is not a numerical evaluation of the CVaR-weighted objective.
+
+\subsection{Myopic stopping and complementary observations}
+The Bellman recursion supplies a benchmark rather than a general optimality guarantee for one-step search. Two properties clarify what the heuristic can and cannot achieve. The following derivations are for the stated finite model, not empirical claims about the implementation.
+
+\begin{proposition}[One-step improvement]
+For a finite, static inspection model with a finite terminal score at every reachable belief and additive nonnegative inspection costs, the value-guided policy has expected inspection expenditure plus terminal conditional score no larger than the cost of stopping immediately.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Let $W(b,U)$ denote the expected remaining objective of the heuristic. At a stopping state $W=J^*(b)$. Otherwise, by induction on $|U|$, the chosen action satisfies
+\begin{align*}
+ W(b,U)&=c_{i^*}+\E[W(b_{i^*,S},U\setminus\{i^*\})]\\
+ &\le c_{i^*}+\E[J^*(b_{i^*,S})]<J^*(b).
+\end{align*}
+The base case $U=\varnothing$ follows from immediate deployment. The exact DP value is at most $W(b,U)$ because it minimizes over all admissible policies.
+\end{proof}
+This is a guarantee on the modeled expected conditional score, not on realized cost, out-of-sample performance, or unconditional CVaR. Approximate VOI estimates or an inconsistent inner solver can invalidate the inequality.
+
+\begin{proposition}[Complementarity counterexample]
+Even independent, perfectly observed binary links can cause one-step inspection to stop when a multistep policy is strictly better.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Consider a safe placement of cost 10 and a cheap placement of cost 2, the latter meeting the deadline only if two independent links are both favorable. Each link is favorable with probability 0.8, costs 1 to inspect, and remains static. Let $\epsilon=0.1$ and use expected cost. Before inspection, the cheap placement meets the deadline with probability $0.8^2=0.64$. After one favorable observation its feasibility probability is 0.8; after an unfavorable observation it is zero. Neither meets the required 0.9. Therefore either individual inspection has zero one-step VOI and the heuristic stops at cost 10. An adaptive policy inspects the first link and inspects the second only if the first is favorable. Its expected total cost is
+\[
+ (1+0.8)+0.64(2)+0.36(10)=6.68<10.
+\]
+Thus the joint observation has positive economic value despite the absence of profitable one-step actions.
+\end{proof}
+This example identifies an important limitation of transferring independent-box intuition to shared-link placement. It also motivates a bounded two-step lookahead as a future extension; we do not claim to have evaluated that extension.
+% AUTHOR: Independently derive and check both proof sketches and disclose AI assistance.
+% CODEX: Confirm theorem assumptions match the implementation; if not, explicitly
+% label as analysis of an idealized model. Do not add unverified approximation claims.
+
+\subsection{Reliability and computational complexity}
+For an adaptive policy that terminates only at a posterior-feasible placement, the probability of a deadline miss is at most $\epsilon$ under the calibrated static model: condition on the terminal observation history, apply Eq.~\eqref{eq:feasible}, and average by the law of total probability. This argument excludes inspection delay unless that delay is included in the deadline model; it does not guarantee reliability under distribution shift.
+
+For $L$ inspectable components and at most $q$ discrete outcomes per component, an order-independent observation history can be encoded by at most $(q+1)^L$ states (unobserved or one of $q$ outcomes per component). The exact DP requires up to that many memoized states, with up to $Lq$ successor evaluations per state. The one-step policy evaluates at most $1+qL$ terminal scores in its first round, and $O(qL^2+L)$ over at most $L$ rounds without cross-round caching. Each terminal optimization may itself enumerate $M^N$ placements. These are bounds on model evaluations under the specified assumptions, not measured runtime or a polynomial-time algorithm for the joint problem. For the reported three-site setting, $L\le3$ and $N\le5$, so enumeration offers a practical small-instance benchmark; the bound does not establish scalability to larger workflows.
+
+\section{Performance Evaluation}
+\subsection{Workloads, topologies, and policies}
+We use 403 synthetic workflows reconstructed from Open Agent Traces \cite{agenttraces}: 170 sequential workflows with three tasks, 113 supervisor workflows with five tasks, and 120 parallel workflows with five tasks. The workloads are evaluated using the three-site infrastructure and the three network topologies in Section 3. Each policy is reported to have 806 runs per topology. These counts are summarized in Table~\ref{tab:workloads}.
+\begin{table}[ht]
+\centering
+\caption{Reported workflow composition (presentation slide 3).}
+\label{tab:workloads}
+\begin{tabular}{lrr}
+\toprule
+Pattern & Workflows & Tasks per workflow\\
+\midrule
+Sequential & 170 & 3\\
+Supervisor & 113 & 5\\
+Parallel & 120 & 5\\
+\midrule
+Total & 403 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We compare six placement and inspection strategies:
+\begin{enumerate}[leftmargin=*]
+ \item \textbf{Cheapest feasible:} prioritizes low placement cost subject to its feasibility rule.
+ \item \textbf{Risk-aware, no inspection:} solves the terminal placement problem under the initial belief.
+ \item \textbf{Random inspection:} selects links at random using a matched inspection count.
+ \item \textbf{Exhaustive inspection:} inspects every available link before selecting a placement.
+ \item \textbf{Exact DP benchmark:} uses sequential dynamic programming to select inspection actions and determine when to stop in the modeled finite problem.
+ \item \textbf{Value-guided inspection (proposed):} selects the highest positive net one-step information value and otherwise stops.
+\end{enumerate}
+% TODO(CODEX): Document dataset URL/version and reconstruction, how 806 runs arise,
+% actual simulation parameters (link-state probabilities, speeds, bandwidth, latency,
+% egress prices, costs, deadlines), policy definitions, random-count matching procedure,
+% random seeds, pairing, and treatment of infeasible/failing runs. Do not infer 2 seeds
+% per workflow merely from 806 = 2*403. Add a reproducibility configuration table.
+
+\subsection{Evaluation metrics}
+We distinguish the risk-adjusted decision score from the realized monetary cost. For a policy $\pi$ evaluated over $n$ runs, let $x_r^\pi$ denote the final placement, $I_r^\pi$ the inspected links, and $\theta_r$ the realized state in run $r$. If all per-run costs are normalized to a single execution, the reported cost per 1,000 workflows is defined by
+\begin{equation}
+ \widehat{C}_{1000}(\pi)=\frac{1000}{n}\sum_{r=1}^n\left[C_{x_r^\pi}(\theta_r)+\sum_{i\in I_r^\pi}c_i\right].\label{eq:metric}
+\end{equation}
+If inspection is amortized over repeated executions, the corresponding amortized charge must be used consistently instead. The deadline miss rate and mean inspection count are
+\begin{align}
+ \widehat{P}_{\mathrm{miss}}(\pi)&=\frac{1}{n}\sum_{r=1}^n\mathbf{1}\{T_{x_r^\pi}(\theta_r)>D_r\},\\
+ \widehat{K}(\pi)&=\frac{1}{n}\sum_{r=1}^n |I_r^\pi|.
+\end{align}
+The relative performance of inspection should be assessed against the no-inspection policy using cost differences, with negative differences indicating lower monetary costs. Confidence intervals for these differences are more informative than comparing separate marginal intervals.
+% TODO(CODEX): Verify inspection amortization and units; whether miss rate includes
+% inspection time; whether CI is paired, bootstrap, or another method; whether repeated
+% runs of a workflow are dependent. Use appropriate paired/clustered intervals if needed.
+% Export exact mean, CI bounds, miss counts, mean inspection counts and sample sizes.
+
+\subsection{Overall performance}
+The project presentation reports mean monetary cost, deadline miss rate, and mean link inspections for every policy and topology (slide 12). Three qualitative observations are supported by the reported figures.
+
+First, the value-guided policy and the exact DP benchmark have visually similar monetary costs and inspection behavior across the tested topologies. This suggests that deeper lookahead provides little additional observable benefit in this particular small environment. The comparison is not evidence that the two policies always produce identical decisions, or that their risk-adjusted objective values are provably equal.
+
+Second, exhaustive inspection incurs more inspections and visibly higher total costs than the risk-aware no-inspection policy. Full mesh requires three link inspections under the exhaustive strategy, whereas both two-link topologies require two. The added expenditure is not consistently recovered through deployment savings. The cheapest-feasible strategy can have lower monetary cost, but its reported deadline miss rates are generally higher than those of the risk-adjusted policies. The cost advantage must therefore be interpreted alongside reliability rather than as an unconditional ranking.
+
+Third, the cost differences between value-guided inspection and no inspection are small. The reported 95\% confidence intervals for these differences include zero (slide 13). Random inspection with a matched number of inspections also appears comparable in the reported configuration. Therefore, these experiments do not establish a statistically significant cost reduction or a clear superiority of value-guided over random inspection. The main empirical observation is that selective inspection avoids the cost of indiscriminate measurement while producing results comparable to the finite-model DP benchmark.
+% TODO(CODEX): Replace qualitative comparisons with exact run-derived tables and
+% regenerated figures. Report differences and interval bounds by topology, and DP
+% objective gap separately if logged. Verify reference policy in slide 13. Do not claim
+% equivalence merely because CIs overlap or a test is nonsignificant.
+
+\subsection{Inspection behavior by workflow pattern}
+Table~\ref{tab:pattern} summarizes the approximate inspection counts shown on slide 13 of the presentation. Parallel workflows receive substantially more inspections than sequential and supervisor workflows. A possible explanation is that parallel placements create opportunities to distribute worker tasks across cheaper sites, while communication and synchronization requirements can make the feasibility of such placements sensitive to the state of particular links. This explanation is a hypothesis; inspection count alone does not identify the causal mechanism or establish greater net monetary benefit.
+\begin{table}[ht]
+\centering
+\caption{Approximate average links inspected per workflow for value-guided inspection, transcribed from presentation slide 13. Exact values should be regenerated from logs.}
+\label{tab:pattern}
+\begin{tabular}{lccc}
+\toprule
+Pattern & Full mesh & Hub-and-spoke & Selective peering\\
+\midrule
+Sequential & $\approx0.01$ & $\approx0.01$ & $\approx0.01$\\
+Supervisor & \multicolumn{3}{c}{$\approx0.07$--$0.09$ across topologies}\\
+Parallel & 0.40 & 0.46 & 0.38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An illustrative placement example in the presentation (slide 5) moves three of five tasks from CloudA to OnPrem after observing a favorable OnPrem--CloudA link. The displayed placement expenditure decreases from \$36.98 to \$33.58 per 1,000 runs, a gross reduction of approximately 9.2\%. This example demonstrates a possible decision change, not the expected saving across all workloads. It does not establish a net saving unless the associated inspection cost and the probability of favorable observations are included.
+% TODO(CODEX): Identify the example's workflow ID and measurement provenance.
+% Confirm which costs are included in the displayed values. If purely illustrative,
+% retain that label and keep it separate from aggregate measured results.
+
+\subsection{Interpretation: when inspection changes decisions}
+The weak monetary improvement need not imply that information acquisition is intrinsically ineffective. Instead, it indicates that the combination of workload characteristics, placement alternatives, performance beliefs, and inspection costs in this configuration leaves relatively few profitable decision changes. Three economic mechanisms deserve particular attention.
+
+\paragraph{Limited decision sensitivity.} A measurement matters only insofar as it changes the preferred action or the relevant risk assessment. If one site is already attractive under most plausible states, the expected gain from inspecting a link is small even when the link itself is variable. A placement that remains feasible and preferable before and after inspection will generate no gross decision improvement in a risk-neutral fixed-feasibility setting. The low inspection frequency for sequential workflows is consistent with, but does not prove, this mechanism.
+
+\paragraph{Small price advantage relative to measurement overhead.} From Table~\ref{tab:sites}, nominal hourly price divided by speed is approximately 0.260, 0.420, and 0.574 for OnPrem, CloudA, and CloudB, respectively, in dollars per reference-speed compute-hour under linear speed scaling. The private site therefore has a nominal compute-cost advantage in this simplified model. However, short tasks may generate only a small absolute monetary saving from switching sites. Transfer charges and inspection overhead can consume that saving. The relative cost of information, rather than the price difference alone, determines its value.
+
+\paragraph{Feasibility saturation.} If a large fraction of placements already satisfy the deadline with high probability, inspection may not expand the feasible set in an economically meaningful way. Conversely, when deadlines are so restrictive that no plausible observation can make a cheap placement feasible, the value of information is again limited. The most interesting cases lie between these extremes: a cheaper placement is infeasible under the prior but can become feasible after a sufficiently favorable measurement. The reported miss rates are well below 10\% at the aggregate level, but aggregate realized miss rates alone do not identify where individual placements lie relative to their modeled chance constraints.
+
+\subsection{Sensitivity and threats to validity}
+The two-option threshold in Eq.~\eqref{eq:threshold} predicts that inspection value depends jointly on the probability of enabling a better deployment, the cost gap, and measurement expenditure. It need not increase monotonically with uncertainty or deadline tightness. When deadlines are very loose, inexpensive placements may already be feasible; when deadlines are very tight, even favorable observations may fail to enable them. An intermediate regime may therefore yield greater value. Greater price heterogeneity can raise potential savings, provided the resulting cheaper placement is actually admissible. The risk weight and cost-tail level may change the ranking of placements without necessarily increasing the value of inspection.
+
+A second important parameter is reuse. If a measurement can support $H$ executions under an unchanged infrastructure state, and the expected gross monetary saving per execution is $g>0$, a one-time measurement costing $c$ is profitable when $Hg>c$. This relationship motivates an amortized model for recurring services. It does not hold unchanged when state information expires, workload characteristics vary, or inspection delays consume the SLO budget.
+
+The current experiments establish neither robustness to noisy performance estimates nor performance under correlated failures. The belief formulation can represent correlation, but doing so in the simulator requires calibrated joint distributions. Network measurements can also perturb the environment, impose wall-clock delays, and become stale. Synthetic workloads and modeled infrastructure parameters cannot establish production effectiveness. Finally, three sites and at most three links are insufficient to support a practical scalability claim, even though the analytical evaluation-count bound favors one-step search over full inspection-tree enumeration.
+
+\paragraph{Further evaluation.} The next empirical priority is to establish whether decision changes, rather than merely lower uncertainty, explain the measured behavior. Specifically, record placement-switch rates, net VOI distributions, posterior feasibility changes, and the gap to DP under the actual decision objective. Sweep inspection price, deadline slack, relative site prices, and link uncertainty independently; report net monetary savings and deadline misses together. Compare planning runtime and solver calls as task and site counts grow, and test observation noise and correlated infrastructure states before claiming robustness. These are proposed experiments, not completed evidence.
+% TODO(CODEX): Run or retrieve these experiments only if supported by project scope.
+% Use held-out scenarios, shared seeds across policies, and workflow-clustered CIs
+% where appropriate. Report null findings, avoid test-set tuning, and do not assert
+% improvements in scalability, robustness, or latency without measurements.
+
+\section{Conclusion}
+This paper studies hybrid-cloud AI agent placement through the lens of costly information acquisition. We formulate a risk-adjusted placement problem with a probabilistic deadline constraint and use a Pandora-inspired, one-step value-of-information policy to determine which network component to inspect and when to stop. The finite-model analysis establishes an improvement property for the conditional objective and exhibits a counterexample to global myopic optimality. The simulation results show that selective inspection achieves monetary costs comparable to an exact DP benchmark for the tested model while avoiding the overhead of exhaustive inspection. Nevertheless, the estimated savings over no inspection are small and not statistically distinguishable from zero. Inspection is substantially more frequent for parallel workflows, suggesting that the structure of agent dependencies is relevant to measurement decisions.
+
+The economic implication is that information should be acquired selectively, based on its ability to enable better feasible placements and its expected monetary benefit relative to measurement cost. Future work should examine sensitivity near feasibility boundaries, incorporate noisy and correlated infrastructure states, jointly consider compute and network inspection, and evaluate how information expiration affects amortized savings in real hybrid-cloud services.
+
+\paragraph{Generative AI Use.}
+ChatGPT (OpenAI, GPT-6.2) was used to organize and draft the manuscript in LaTeX, locate related literature, reconstruct the mathematical notation from the project presentation, and suggest proof sketches, a counterexample, and experimental diagnostics. The author must independently check the derivations, read the cited works, and verify the reported results against the implementation before submission.
+% AUTHOR: Update this disclosure to accurately describe earlier AI use, any Codex
+% assistance with implementation/analysis/writing, and verification actually performed.
+% Do not claim independent verification that has not yet occurred. If group work, add
+% an accurate author-contribution statement; the presentation lists Boyang Yan alone.
+
+\begin{thebibliography}{99}
+\bibitem{weitzman1979}
+M.~L. Weitzman. Optimal search for the best alternative. \emph{Econometrica}, 47(3):641--654, 1979.
+\bibitem{beyhaghi2023}
+H.~Beyhaghi and L.~Cai. Recent developments in Pandora's box problem: Variants and applications. \emph{ACM SIGecom Exchanges}, 2023.
+% TODO(CODEX): Verify publication year, volume, pages and DOI from primary source.
+\bibitem{duplyakin2020}
+D.~Duplyakin, A.~Uta, A.~Maricq, and R.~Ricci. In datacenter performance, the only constant is change. In \emph{IEEE/ACM CCGrid}, pp.~370--379, 2020.
+% TODO(CODEX): Verify complete author list and publication metadata.
+\bibitem{topcuoglu2002}
+H.~Topcuoglu, S.~Hariri, and M.-Y. Wu. Performance-effective and low-complexity task scheduling for heterogeneous computing. \emph{IEEE Transactions on Parallel and Distributed Systems}, 13(3):260--274, 2002. \href{https://doi.org/10.1109/71.993206}{doi:10.1109/71.993206}.
+\bibitem{bittencourt2011}
+L.~F. Bittencourt and E.~R.~M. Madeira. HCOC: A cost optimization algorithm for workflow scheduling in hybrid clouds. \emph{Journal of Internet Services and Applications}, 2011. \href{https://doi.org/10.1007/s13174-011-0032-0}{doi:10.1007/s13174-011-0032-0}.
+\bibitem{abrishami2013}
+S.~Abrishami, M.~Naghibzadeh, and D.~H.~J. Epema. Deadline-constrained workflow scheduling algorithms for infrastructure as a service clouds. \emph{Future Generation Computer Systems}, 29(1), 2013.
+\bibitem{alipourfard2017}
+O.~Alipourfard, H.~H. Liu, J.~Chen, S.~Venkataraman, M.~Yu, and M.~Zhang. CherryPick: Adaptively unearthing the best cloud configurations for big data analytics. In \emph{USENIX NSDI}, 2017. \href{https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/alipourfard/}{Publisher page}.
+\bibitem{chawla2020}
+S.~Chawla, E.~Gergatsouli, Y.~Teng, C.~Tzamos, and R.~Zhang. Pandora's Box with correlations: Learning and approximation. In \emph{IEEE FOCS}, pp.~1214--1225, 2020.
+\bibitem{rockafellar2000}
+R.~T. Rockafellar and S.~Uryasev. Optimization of conditional value-at-risk. \emph{Journal of Risk}, 2(3), 2000. \href{https://doi.org/10.21314/JOR.2000.038}{doi:10.21314/JOR.2000.038}.
+\bibitem{agenttraces}
+J.~Simon. Open Agent Traces: Synthetic multi-agent workflow datasets. Hugging Face. \url{https://huggingface.co/datasets/juliensimon/open-agent-traces}.
+% TODO(CODEX): Verify exact dataset revision, date, and reconstruction filters.
+\end{thebibliography}
+% TODO(CODEX): Verify full bibliographic metadata and all related-work comparisons.
+% FINAL CHECK: all figures/tables traceable to actual data; all math matches code;
+% all claims about significance supported; bibliography verified; <=10 pages main paper;
+% AI disclosure accurate; all author TODOs resolved. Preserve an honest null result.
+\end{document}

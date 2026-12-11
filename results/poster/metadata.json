@@ -1,0 +1,19 @@
+{
+  "input_runs": [
+    "results/exact_adaptive/episodes.csv",
+    "results/exact_adaptive_seed6112/episodes.csv"
+  ],
+  "state_seeds": [
+    6111,
+    6112
+  ],
+  "workflow_clusters": 403,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed_base": 20261129,
+  "generated_files": [
+    "poster_topology_summary.csv",
+    "poster_topology_deltas.csv",
+    "poster_policy_deltas.csv",
+    "poster_policy_topology_cost.svg"
+  ]
+}

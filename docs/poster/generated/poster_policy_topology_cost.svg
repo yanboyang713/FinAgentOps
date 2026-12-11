@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 680" role="img" aria-labelledby="title desc">
+<title id="title">Mean realized total cost for six placement and inspection policies across three topologies</title>
+<desc id="desc">Each policy row has one mean-cost point and workflow-cluster bootstrap 95 percent interval for full mesh, hub-and-spoke, and selective peering. The axis is shown in thousandths of a U.S. dollar per workflow.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="345" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#243458">Mean cost across all six policies and three topologies</text>
+<text x="345" y="66" font-family="Arial,sans-serif" font-size="17" fill="#52627a">Thousandths of a U.S. dollar per workflow · points are means · whiskers are 95% workflow-cluster bootstrap intervals · focused axis</text>
+<line x1="345.0" y1="88" x2="345.0" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="345.0" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">18.5</text>
+<line x1="478.6" y1="88" x2="478.6" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="478.6" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">19.0</text>
+<line x1="612.1" y1="88" x2="612.1" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="612.1" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">19.5</text>
+<line x1="745.7" y1="88" x2="745.7" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="745.7" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">20.0</text>
+<line x1="879.3" y1="88" x2="879.3" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="879.3" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">20.5</text>
+<line x1="1012.9" y1="88" x2="1012.9" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="1012.9" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">21.0</text>
+<line x1="1146.4" y1="88" x2="1146.4" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="1146.4" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">21.5</text>
+<line x1="1280.0" y1="88" x2="1280.0" y2="575" stroke="#d9e0e8" stroke-width="1.2"/>
+<text x="1280.0" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#45536a">22.0</text>
+<text x="12" y="117" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">Lowest-cost feasible</text>
+<text x="12" y="135" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">placement</text>
+<line x1="164.5" y1="107" x2="738.0" y2="107" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="164.5" y1="101" x2="164.5" y2="113" stroke="#243458" stroke-width="1.7"/>
+<line x1="738.0" y1="101" x2="738.0" y2="113" stroke="#243458" stroke-width="1.7"/>
+<circle cx="436.8" cy="107" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="375.6" y1="125" x2="959.5" y2="125" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="375.6" y1="119" x2="375.6" y2="131" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="959.5" y1="119" x2="959.5" y2="131" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="663.9" y="119" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="356.7" y1="143" x2="925.8" y2="143" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="356.7" y1="137" x2="356.7" y2="149" stroke="#e87916" stroke-width="1.7"/>
+<line x1="925.8" y1="137" x2="925.8" y2="149" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 633.0 135 L 641.0 143 L 633.0 151 L 625.0 143 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<line x1="12" y1="163" x2="1300" y2="163" stroke="#e7ebef" stroke-width="1"/>
+<text x="12" y="194" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">Risk-adjusted placement</text>
+<text x="12" y="212" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">without testing</text>
+<line x1="411.8" y1="184" x2="950.4" y2="184" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="411.8" y1="178" x2="411.8" y2="190" stroke="#243458" stroke-width="1.7"/>
+<line x1="950.4" y1="178" x2="950.4" y2="190" stroke="#243458" stroke-width="1.7"/>
+<circle cx="675.1" cy="184" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="446.6" y1="202" x2="1014.2" y2="202" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="446.6" y1="196" x2="446.6" y2="208" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="1014.2" y1="196" x2="1014.2" y2="208" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="719.3" y="196" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="446.7" y1="220" x2="1015.5" y2="220" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="446.7" y1="214" x2="446.7" y2="226" stroke="#e87916" stroke-width="1.7"/>
+<line x1="1015.5" y1="214" x2="1015.5" y2="226" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 725.3 212 L 733.3 220 L 725.3 228 L 717.3 220 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<rect x="8" y="245" width="1292" height="68" rx="5" fill="#fff5e8" stroke="#ef7900" stroke-width="2.5"/>
+<line x1="12" y1="240" x2="1300" y2="240" stroke="#e7ebef" stroke-width="1"/>
+<text x="20" y="275" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#cc6500">PROPOSED METHOD</text>
+<text x="20" y="297" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#243458">Value-guided link testing</text>
+<line x1="409.7" y1="261" x2="964.4" y2="261" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="409.7" y1="255" x2="409.7" y2="267" stroke="#243458" stroke-width="1.7"/>
+<line x1="964.4" y1="255" x2="964.4" y2="267" stroke="#243458" stroke-width="1.7"/>
+<circle cx="681.6" cy="261" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="383.4" y1="279" x2="965.4" y2="279" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="383.4" y1="273" x2="383.4" y2="285" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="965.4" y1="273" x2="965.4" y2="285" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="657.9" y="273" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="406.3" y1="297" x2="955.5" y2="297" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="406.3" y1="291" x2="406.3" y2="303" stroke="#e87916" stroke-width="1.7"/>
+<line x1="955.5" y1="291" x2="955.5" y2="303" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 674.3 289 L 682.3 297 L 674.3 305 L 666.3 297 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<line x1="12" y1="317" x2="1300" y2="317" stroke="#e7ebef" stroke-width="1"/>
+<text x="12" y="348" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">Adaptive dynamic program</text>
+<text x="12" y="366" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">(finite-model benchmark)</text>
+<line x1="396.8" y1="338" x2="968.6" y2="338" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="396.8" y1="332" x2="396.8" y2="344" stroke="#243458" stroke-width="1.7"/>
+<line x1="968.6" y1="332" x2="968.6" y2="344" stroke="#243458" stroke-width="1.7"/>
+<circle cx="678.5" cy="338" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="389.3" y1="356" x2="940.5" y2="356" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="389.3" y1="350" x2="389.3" y2="362" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="940.5" y1="350" x2="940.5" y2="362" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="658.1" y="350" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="388.8" y1="374" x2="956.8" y2="374" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="388.8" y1="368" x2="388.8" y2="380" stroke="#e87916" stroke-width="1.7"/>
+<line x1="956.8" y1="368" x2="956.8" y2="380" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 671.0 366 L 679.0 374 L 671.0 382 L 663.0 374 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<line x1="12" y1="394" x2="1300" y2="394" stroke="#e7ebef" stroke-width="1"/>
+<text x="12" y="425" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">Random link testing</text>
+<text x="12" y="443" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">(matched test count)</text>
+<line x1="408.8" y1="415" x2="957.6" y2="415" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="408.8" y1="409" x2="408.8" y2="421" stroke="#243458" stroke-width="1.7"/>
+<line x1="957.6" y1="409" x2="957.6" y2="421" stroke="#243458" stroke-width="1.7"/>
+<circle cx="673.8" cy="415" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="397.3" y1="433" x2="955.1" y2="433" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="397.3" y1="427" x2="397.3" y2="439" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="955.1" y1="427" x2="955.1" y2="439" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="662.5" y="427" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="445.7" y1="451" x2="1000.6" y2="451" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="445.7" y1="445" x2="445.7" y2="457" stroke="#e87916" stroke-width="1.7"/>
+<line x1="1000.6" y1="445" x2="1000.6" y2="457" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 706.2 443 L 714.2 451 L 706.2 459 L 698.2 451 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<line x1="12" y1="471" x2="1300" y2="471" stroke="#e7ebef" stroke-width="1"/>
+<text x="12" y="510" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#243458">Measure every link</text>
+<line x1="702.1" y1="492" x2="1243.6" y2="492" stroke="#243458" stroke-width="4" stroke-linecap="round"/>
+<line x1="702.1" y1="486" x2="702.1" y2="498" stroke="#243458" stroke-width="1.7"/>
+<line x1="1243.6" y1="486" x2="1243.6" y2="498" stroke="#243458" stroke-width="1.7"/>
+<circle cx="973.2" cy="492" r="7" fill="#243458" stroke="#fff" stroke-width="1.5"/>
+<line x1="541.6" y1="510" x2="1106.1" y2="510" stroke="#1889a8" stroke-width="4" stroke-linecap="round"/>
+<line x1="541.6" y1="504" x2="541.6" y2="516" stroke="#1889a8" stroke-width="1.7"/>
+<line x1="1106.1" y1="504" x2="1106.1" y2="516" stroke="#1889a8" stroke-width="1.7"/>
+<rect x="812.8" y="504" width="12" height="12" fill="#1889a8" stroke="#fff" stroke-width="1.5"/>
+<line x1="579.0" y1="528" x2="1132.4" y2="528" stroke="#e87916" stroke-width="4" stroke-linecap="round"/>
+<line x1="579.0" y1="522" x2="579.0" y2="534" stroke="#e87916" stroke-width="1.7"/>
+<line x1="1132.4" y1="522" x2="1132.4" y2="534" stroke="#e87916" stroke-width="1.7"/>
+<path d="M 854.5 520 L 862.5 528 L 854.5 536 L 846.5 528 Z" fill="#e87916" stroke="#fff" stroke-width="1.5"/>
+<text x="812" y="633" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#243458">Lower realized cost  ←  Mean total cost (thousandths of a dollar per workflow)  →  Higher cost</text>
+<circle cx="285" cy="662" r="7" fill="#243458"/>
+<text x="299" y="667" font-family="Arial,sans-serif" font-size="16" fill="#52627a">Full mesh</text>
+<rect x="559" y="656" width="12" height="12" fill="#1889a8"/>
+<text x="579" y="667" font-family="Arial,sans-serif" font-size="16" fill="#52627a">Hub-and-spoke</text>
+<path d="M 870 654 L 878 662 L 870 670 L 862 662 Z" fill="#e87916"/>
+<text x="884" y="667" font-family="Arial,sans-serif" font-size="16" fill="#52627a">Selective peering</text>
+<line x1="1100" y1="662" x2="1140" y2="662" stroke="#52627a" stroke-width="4"/><text x="1150" y="667" font-family="Arial,sans-serif" font-size="16" fill="#52627a">95% confidence interval</text>
+</svg>

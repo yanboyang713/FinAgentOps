@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finagentops-research"
+version = "0.2.0"
+description = "Simulation research on risk-aware hybrid-cloud agent workflow placement"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+finagentops-sim = "finagentops.simulation.integrated_experiment:main"
+finagentops-reconstruct = "finagentops.workloads.oat_reconstruct:main"
+finagentops-analyze = "finagentops.evaluation.analyze_adaptive:main"
+finagentops-plot = "finagentops.visualization.plot_adaptive:main"
+finagentops-scale = "finagentops.simulation.scalable_experiment:main"
+finagentops-analyze-scale = "finagentops.evaluation.analyze_scaling:main"
+finagentops-plot-scale = "finagentops.visualization.plot_scaling:main"
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,6 @@
+{
+  "repo": "juliensimon/open-agent-traces",
+  "revision": "dff8ed6331f5abf9ec8ad825088eeb4caa6715a4",
+  "license": "MIT",
+  "description": "Generated OCEL 2.0 agent workflow traces; not production observations."
+}

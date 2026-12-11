@@ -150,7 +150,7 @@ These realized values do not show that inspection is harmful in expectation. The
 
 The exact finite policy is optimal for expected inspection charges plus terminal posterior score by Bellman recursion. This guarantee concerns the stated nested model objective; it is not a guarantee of lower realized monetary cost in each sampled network state. Across the two network-state seeds (806 paired workflow-state draws), the mean realized-cost differences versus no inspection were: full mesh +$0.000013 for exact adaptive (workflow-cluster bootstrap 95% CI [-$0.000166, $0.000228]); hub-and-spoke -$0.000229 ([-$0.000457, $0.000031]); and selective peering -$0.000203 ([-$0.000399, $0.000039]). Every interval includes zero. Exact adaptive averaged 0.148, 0.166, and 0.141 inspections per workflow, respectively. The observed SLO violation rate was 1.24%, 1.24%, and 1.12%, compared with 0.87%, 0.74%, and 0.74% for no inspection. These two-seed results do not support statistically decisive realized-cost or SLO improvements. The matched-random baselines are cheaper on average than exact adaptive in full mesh and hub-and-spoke, showing that model-optimal inspection is not a guarantee of better ex-post performance under this sample. The fact that posterior risk-aware selection produces more observed violations in this sample highlights the difference between posterior feasibility and empirical policy-level reliability.
 
-![Paired realized-cost changes and observed SLO rates for adaptive policies](results/exact_adaptive/adaptive_comparison.svg)
+![Paired realized-cost changes and observed SLO rates for adaptive policies](../../results/exact_adaptive/adaptive_comparison.svg)
 
 ### 5.4 Topology effects
 

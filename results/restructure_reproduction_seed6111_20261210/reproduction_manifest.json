@@ -1,0 +1,30 @@
+{
+  "experiment_id": "restructure_reproduction_seed6111_20261210",
+  "command": "python3 integrated_experiment.py --config configs/primary_oat.json --seed 6111 --output-dir results/restructure_reproduction_seed6111_20261210",
+  "source_revision": "23c7116219cad3b972f34038df7d29e74e0778be",
+  "working_tree_was_dirty": true,
+  "python": "3.14.10",
+  "workflows": 403,
+  "topologies": 3,
+  "policies": 13,
+  "episode_rows": 15717,
+  "comparison_reference": "results/exact_adaptive/episodes.csv",
+  "numeric_comparison_tolerance": {
+    "relative": 1e-12,
+    "absolute": 1e-12
+  },
+  "matching_policies": "All policies except greedy_taskwise matched the saved seed-6111 rows.",
+  "greedy_taskwise_differing_rows": 82,
+  "greedy_taskwise_differing_field": "mapping",
+  "pre_restructure_reproduction_diff_rows": 80,
+  "determinism_checks": {
+    "reconstruction_hash_seeds_1_and_2_identical": true,
+    "117_row_simulation_hash_seeds_1_and_2_identical": true,
+    "fix": "Sort unordered observed message pairs and serialize reconstructed edges in stable node order."
+  },
+  "runtime_seconds": null,
+  "limitations": [
+    "The historical saved experiment lacks its source revision; 82 greedy_taskwise mapping differences remain.",
+    "No provider or production validation is performed."
+  ]
+}

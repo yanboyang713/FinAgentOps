@@ -1,0 +1,23 @@
+{
+  "experiment_id": "reproduction_seed6111_20261210",
+  "command": "python3 integrated_experiment.py --seed 6111 --output-dir results/reproduction_seed6111_20261210",
+  "git_head": "23c7116219cad3b972f34038df7d29e74e0778be",
+  "git_status_note": "Pre-existing changes to README.md and poster_draft.md were present; integrated_experiment.py was clean.",
+  "python": "3.14.10",
+  "workflows": 403,
+  "topologies": 3,
+  "policies": 13,
+  "episode_rows": 15717,
+  "comparison_reference": "results/exact_adaptive",
+  "numeric_comparison_tolerance": {"relative": 1e-12, "absolute": 1e-12},
+  "inspection_policy_rows_matching_reference": {
+    "no_inspection": 1209,
+    "adaptive_voi": 1209,
+    "exact_adaptive": 1209,
+    "random_matched": 1209,
+    "inspect_all": 1209
+  },
+  "known_difference": "The greedy_taskwise baseline selected different mappings on 115 of 1209 paired rows relative to the saved result. The historical result has no recorded git revision, so the cause is unresolved. This does not affect the five named inspection comparison policies.",
+  "runtime_seconds": null,
+  "limitations": ["Runtime was not captured by the command wrapper.", "Results are generated trace / scenario simulation, not production-cloud evidence."]
+}
