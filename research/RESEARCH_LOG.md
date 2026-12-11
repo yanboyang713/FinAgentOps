@@ -1,5 +1,22 @@
 # Iterative research log
 
+## Manuscript development closeout (2026-12-11, post-noon; no research execution)
+
+- Reorganized and rewrote the extended manuscript around a coherent, evidence-limited study of costly infrastructure inspection for workflow placement. The paper separates the legacy posterior risk-score policy, the shared ex-ante expected-cost information audit, and the INTEG-01 prototype; it does not present the prototype as a calibrated end-to-end system.
+- The course paper was revised under D-035 for consistency and still compiles within its 10-page limit. Both manuscripts now report that the link-only exact audit found zero expected-cost VOI and zero placement switches, while the $0.0000191 default-penalty full-state EVPI includes site availability and remains below the synthetic $0.0005 inspection fee.
+- A manuscript source check caught a `\\bottomrule` row-termination typo; after correction, visual review confirmed the results table renders correctly. The extended paper compiles to 10 pages; references fit on the final page. No unresolved references/citations or overfull/underfull box warnings remain in the final build log. Course paper compiles to 10 pages.
+- Bounded primary-source verification and the corrected LLMSched venue are recorded in `research/LITERATURE_MATRIX.md`. No broad new literature exploration occurred.
+- Antigravity section review was attempted in the project wrapper against the working-tree manuscript at `928737f` (CLI 1.5.28). No review response was returned: the CLI could not write conversation state to its read-only home path and exited 143. See `research/collaboration/reviews/agy_MANUSCRIPT-01-SECTION-01_20261211T171745Z.md`; no independent-review claim is made.
+- Final manuscript hashes: extended TeX `20c545787f2173b9efb7fb61151e4bbea4320b3af118111c670bcc6295aa7ae3`, extended PDF `3fd83956d7d7b30c511e0758a3c1452973fbb3b906218fafbe6a9c6512638efd`; course TeX `992e0d981ae674b8fa0382535ad084af31cd483bdeea5ac76855f5d97dd0aad4`, course PDF `69064b8183d290e56fc0d1cf12631827d0a890073f75bfe77dfbf7d6fe987914`.
+- Experiment cutoff remains noon ET at `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`. Only manuscript, figure inclusion from a frozen artifact, records, compilation, and visual/document checks were performed afterward. Pending independent review and all additional experiments are expressly deferred.
+
+## Research cutoff and manuscript phase (2026-12-11 12:00 ET)
+
+- Experimental research is frozen at local checkpoint `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`, based on starting revision `337b2ace32dc2ceabed06e3ce41e75249f38e44b`. No experiments or algorithm/simulator changes are authorized after this cutoff. Work is limited to manuscript writing, source verification, mathematical exposition, evidence consolidation, figures/tables derived from existing artifacts, and review. Any discovered validity defect will be disclosed and unsupported claims withdrawn; an empirical correction requiring new evidence is deferred.
+- Final pre-cutoff validation: full suite 91 passed in 2.70 s; `compileall` and `git diff --check` passed. Corrected integration artifact hashes are in `results/integrated_economics_corrected_20261211T1055/artifact_hashes.json`. Working tree was clean at checkpoint.
+- Manuscript owner: Codex; owned file `manuscripts/extended/extended-paper.tex` plus bibliography and manuscript-only supporting files. By the user's later steering, the course source may be updated to remove material contradictions while preserving its ten-page limit; see D-035. The extended manuscript uses only existing verified findings and distinguishes the link-inspection study, finite mathematical benchmarks, and trace-to-cost prototype.
+- Bounded public-source checks of CICS (SIAM SODA 2026), Markovian Price of Information (IPCO 2019), LLMSched (arXiv:2504.03444), and Herschel (arXiv:2609.40247) began after cutoff; no open-ended literature exploration is planned.
+
 ## Orchestra Research Skills adoption (2026-12-11)
 
 - Installed the inspected `@orchestra-research/ai-research-skills` bundle to the user-level Orchestra skill directory and made it available to Codex via installer-created symlinks. The installer reported 95 skills; public package descriptions reported different counts, so this discrepancy is recorded without inference.

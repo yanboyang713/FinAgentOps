@@ -1,0 +1,19 @@
+# Extended manuscript revision log
+
+## 2026-12-11 — Revision 0: research cutoff and narrative plan
+
+- Starting paper: `manuscripts/extended/extended-paper.tex` at research checkpoint `928737f`.
+- Research and experiments frozen at 12:00 ET by D-034.
+- At transition the course paper was to remain unchanged; the user later authorized alignment edits under D-035. Its transition SHA-256 is recorded in `research/MANUSCRIPT_REVISION_REPORT_20261211.md`.
+- Planned structure follows abstract, introduction, related work, method, theory, evaluation, discussion/limitations, conclusion, and focused appendix. Main narrative centers on the precise economic value of information question, exact network-only negative results, and calibrated-scope boundary.
+- No manuscript edits were part of the cutoff checkpoint.
+
+## 2026-12-11 — Revision 1: consolidated evidence-aligned manuscripts
+
+- Rebuilt the extended paper around the precise question of when infrastructure inspection changes feasible, cost-minimizing workflow placement. Kept the evaluated link-inspection reference, exact shared-budget economic audit, and INTEG-01 trace-to-cost prototype distinct.
+- Added explicit assumptions and proofs for the finite-state zero-EVPI equivalence and sufficient pointwise-minimum certificate; retained the bit-guess complementarity counterexample as a counterexample, not an empirical finding. Clarified risk-neutral EVPI versus shared ex-ante chance-constrained policy value and posterior risk-score reduction.
+- Replaced the abstract prototype table values with values read from the frozen corrected artifact. Clarified that the $0.0000191 full-state bound includes site availability and is not link-only VOI. Added the existing penalty-sensitivity figure and an artifact map.
+- Revised the course paper's contribution/novelty language and stale future-work passages to align with results through 50 sites and the completed exact signal audit. It remains within 10 pages.
+- Visual PDF inspection detected a `\\bottomrule` row-termination typo in the extended primary results table; corrected it, rebuilt, and visually rechecked the table. Compact bibliography formatting moved all 31 references onto the final page without unresolved citation/reference warnings.
+- Builds: extended 10 pages; course 10 pages. No experiments, algorithms, simulator models, or new data were created after the cutoff.
+- Section review task `MANUSCRIPT-01-SECTION-01` was submitted to Antigravity CLI 1.5.28 in read-only plan mode on the dirty working tree at base commit `928737f`. The CLI made repeated attempts to write its conversation state under the read-only `/home/yanboyang713/.gemini/antigravity-cli/` path, produced no valid review response, and exited 143. The blocked attempt is documented at `research/collaboration/reviews/agy_MANUSCRIPT-01-SECTION-01_20261211T171745Z.md`; no workaround or repeated retry was made.

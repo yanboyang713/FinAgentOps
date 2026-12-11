@@ -2,6 +2,18 @@
 
 Durable choices are recorded here. New entries should include a date, rationale/evidence, alternatives considered, and consequences. This complements the evolving research plan and iteration log rather than copying them.
 
+## D-034 — Freeze research evidence and transition to manuscript development (2026-12-11)
+
+- **Decision:** Freeze experimental/code research at noon Eastern on 2026-12-11. Work thereafter is limited to writing, source verification, mathematical exposition, evidence consolidation, figures/tables derived from existing artifacts, and review. Do not launch experiments, algorithms, or models. A critical defect may be documented and claims withdrawn; an empirical correction requiring new evidence is deferred.
+- **Checkpoint:** `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`, based on `337b2ace32dc2ceabed06e3ce41e75249f38e44b`. Pre-cutoff suite: 91 passed; Python compilation and diff hygiene passed. Working tree was clean at checkpoint.
+- **Manuscript scope:** Codex owns the extended manuscript and its bibliography/supporting presentation. Distinguish validated network-inspection results, exact finite-model analyses, and the software-tested trace-to-cost prototype from uncalibrated extensions. No unverified novelty, quality-equivalence, or deployment-benefit claim.
+
+## D-035 — Allow evidence-alignment edits to the course manuscript (2026-12-11)
+
+- **Decision:** In response to the user's updated instruction after the cutoff, the course manuscript may be revised where needed to remove conflicting scientific claims and align its title/summary with the extended paper. Keep it within its existing ten-page course constraint unless that requirement is changed. The extended paper remains the primary publication-oriented document.
+- **Rationale:** The original instruction to leave the course paper untouched is superseded; retaining a material contradiction would be undesirable. Revision remains manuscript-only and introduces no new results.
+- **Consequence:** The transition SHA-256 is a provenance record, not a requirement to keep the file unchanged. Record the final course-paper hash and compiled page count.
+
 ## D-029 — Separate branchwise score deltas from certified expected-cost EVPI (2026-12-11)
 
 - **Decision:** For risk-neutral policy comparison, apply one chance constraint to total ex-ante violation probability across signal outcomes. Branchwise posterior score deltas are not EVPI. A full-state expected-cost recourse result may be identified with deterministic perfect-information EVPI only when the pointwise cost-minimum policy is feasible under the shared chance constraint and the prior action is feasible. The corrected certificate passes at all tested penalties, including zero. For genuinely noisy signals under chance constraints, deterministic PI is not necessarily an upper bound because signal noise can randomize the action; compare randomized policy classes or use the noiseless-partition special case. A finite randomized LP oracle is implemented and tested. Coherent CVaR/risk-score policy value remains open.
@@ -22,7 +34,7 @@ Durable choices are recorded here. New entries should include a date, rationale/
 
 ## D-001 — Research title and objective (2026-12-11)
 
-Adopt **FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds**. “Cost-optimal” denotes the minimization objective and is not a claim of global optimality. Preserve the narrower course paper and historical results. See the claim-evidence matrix for validated vs proposed scope.
+Adopt **FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds**. “Cost-optimal” denotes the minimization objective and is not a claim of global optimality. Preserve historical results; the course manuscript may be revised for evidence consistency while maintaining its ten-page constraint (D-035). See the claim-evidence matrix for validated vs proposed scope.
 
 ## D-002 — Use an independent reviewer with explicit evidence boundaries (2026-12-11)
 

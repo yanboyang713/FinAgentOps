@@ -1,634 +1,301 @@
-% Extended research manuscript -- evolving framework; validated scope is stated separately.
-% Sources: Pandora's Box.pdf (presentation), original project proposal, and verified related-work metadata.
-% From this directory, compile twice with pdflatex extended-paper.tex. No external figures or .bib required.
-% algorithm, and reference against source code, logs and original publications.
-% Do not tune on test results or invent significant improvements. Preserve null findings.
-% The equations below reconstruct a model consistent with the slides; verify the
-% cost model, scheduling assumptions, belief update, risk functional and DP objective.
-% Author: independently check and explain the mathematical analysis; revise and disclose
-% substantive AI assistance according to the course syllabus before submission.
+% FinAgentOps extended research manuscript.
+% Evidence cutoff: 2026-12-11 12:00 ET, checkpoint 928737f.
+% Post-cutoff work is manuscript-only; no new experimental results are introduced.
 \documentclass[10pt,letterpaper]{article}
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 \usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array}
-\usepackage{microtype}
-\usepackage{amsthm}
+\usepackage{microtype,amsthm,hyperref,enumitem,graphicx}
+\hypersetup{hidelinks,pdftitle={FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds},pdfauthor={Boyang Yan}}
+\setlist{nosep}
+\setlength{\parskip}{3pt}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
-\usepackage[hidelinks]{hyperref}
-\usepackage{enumitem}
-\usepackage{graphicx}
-\setlist{nosep}
-\setlength{\parindent}{1em}
-\setlength{\parskip}{2pt}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prb}{\mathbb{P}}
 \newcommand{\CVaR}{\operatorname{CVaR}}
+\newcommand{\EVPI}{\operatorname{EVPI}}
 \newcommand{\VOI}{\operatorname{VOI}}
-\newcommand{\X}{\mathcal{X}}
 \newcommand{\A}{\mathcal{A}}
-\newcommand{\R}{\mathcal{R}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Z}{\mathcal{Z}}
 \newcommand{\pos}[1]{\left[#1\right]_+}
-\title{\textbf{FinAgentOps: Costly Information Acquisition}\\[3pt]
-\large for Cost-Optimal AI Agent Orchestration in\\
-Heterogeneous Hybrid Clouds}
-\author{Boyang Yan\\Department of Computer Science, University of Virginia\\CS 6501: Economics of Distributed Systems}
-\date{December 2026}
-\hypersetup{pdftitle={FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds},pdfauthor={Boyang Yan}}
+\title{\textbf{FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds}}
+\author{Boyang Yan\\Department of Computer Science, University of Virginia}
+\date{December 11, 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-AI-agent orchestration across heterogeneous private and public clouds couples agent placement, model inference placement, workflow execution, communication, and information acquisition under uncertain infrastructure conditions. We frame FinAgentOps as a general stochastic optimization framework whose operational objective is to minimize expected end-to-end expenditure subject to explicit quality, service, resource, and risk constraints; the term cost-optimal denotes this objective and does not assert a general global-optimality guarantee. Pandora's Box provides the primary lens for costly sequential inspection, while the framework leaves room for decision-focused Bayesian optimization, stochastic programming, dynamic programming, and scalable combinatorial methods. The validated baseline in this manuscript is narrower: it evaluates network-link inspection for synthetic trace-derived workflows on modeled hybrid-cloud sites. A correctness audit found and fixed precedence, blocked-task charging, and empirical CVaR issues in tested scalable-simulator paths. A subsequent formulation audit found that historical posterior risk-score changes use branchwise chance limits and therefore are not policy-level EVPI. Separately, the default-penalty full-state expected-cost recourse passes an exhaustive certificate and equals risk-neutral EVPI for the finite audited cohort; that bound is below the link-inspection fee. The coherent ex-ante risk-score benchmark remains open. The scalable site catalog also contains a dominant co-location site, so the null link result does not isolate search-space size. Joint external-API, self-hosted, and hybrid inference economics; compute-side inspection; queueing; recurring executions; and scalable solver guarantees are proposed research extensions, not validated contributions.
+AI-agent workflows couple dependent task placement, model inference, communication, and service constraints across heterogeneous private and public infrastructure. When infrastructure conditions are uncertain, an orchestrator may pay to measure them before choosing a deployment; whether that information can repay its cost is an economic question, not a consequence of uncertainty alone. We formulate a finite decision model that separates operational cost, service-violation risk, and information expenditure, and distinguish risk-neutral expected-cost value of information from posterior risk-score changes and shared ex-ante chance-constrained policy value. The evaluated reference system is narrower than the title's long-term objective: it uses synthetic trace-derived workflow DAGs, three modeled sites, uncertain network links, and costly link inspection. On the audited finite cohort, exact shared-budget policies show zero gross expected-cost value for all 105 individual link signals and joint all-link revelation. A separate full-infrastructure perfect-information bound, including site availability, is \$0.0000191 per workflow at the default synthetic failure penalty, below the modeled \$0.0005 inspection fee. Increasing the site catalog to 50 does not induce inspection, but the catalog favors co-location and does not isolate a causal site-count effect. A corrected trace-to-inference-cost prototype generates exact decision matrices, yet its GPU and uncertainty parameters are uncalibrated and its local model is not quality-equivalent to the trace APIs. Thus the results establish a conditional negative finding for network-only inspection and a reproducible software bridge, not deployment savings or empirical compute-side value. They motivate resource-constrained, quality-matched, workload-level evaluation as future work.
 \end{abstract}
 
 \section{Introduction}
-Agentic AI services execute interdependent tasks such as retrieval, reasoning, code generation, and aggregation. Their costs and service outcomes depend jointly on where agents execute, where inference runs, which external APIs are invoked, and how data moves across private datacenters and public-cloud regions. CPU/GPU performance, accelerator availability, inference throughput, queueing, endpoint availability, and network conditions may be uncertain. Measurements can improve orchestration decisions, but incur direct cost, delay, and a limited validity period. FinAgentOps studies the joint choice of operational placement and costly information acquisition, with total expenditure and service/quality constraints made explicit.
+AI-agent systems execute workflows whose tasks may retrieve evidence, call tools, analyze results, and aggregate outputs. Their operational cost and completion time depend on the placement of dependent tasks, the inference endpoint serving each task, data movement, resource capacity, and changing infrastructure conditions. In hybrid clouds, private datacenters and public regions may differ in cost, performance, availability, and network connectivity. Profiling or inspection can reduce uncertainty, but consumes money and may become stale before later executions.
 
-Existing workflow scheduling methods optimize task assignments and execution order given resource and network estimates \cite{topcuoglu2002,bittencourt2011,abrishami2013}; recent agent orchestration work adds model/hardware mapping and service objectives. Cloud configuration search treats performance measurements as costly observations \cite{alipourfard2017}. FinAgentOps seeks to unify these choices: select compatible agent and inference deployments, account for compute, inference, communication, availability, and inspection expenditures, then adapt to observations that may influence many combinatorial configurations. For $N$ tasks and $M$ sites, even the unconstrained agent placement space has size $M^N$, before inference-route and model choices. This motivates optimization methods beyond exhaustive search and classical Pandora indices.
+This paper studies the decision at the intersection of placement and information acquisition: given an interdependent workflow and uncertain infrastructure, when should an orchestrator pay to observe infrastructure and how should that observation change deployment? This is a distinct economic question from whether one deployment is faster or cheaper under known parameters. Pandora's Box provides a useful foundation for reasoning about costly sequential search, but the classical reservation-index result does not directly apply when a single infrastructure observation affects many placements and service feasibility is constrained.
 
-Pandora's Box \cite{weitzman1979} is the primary theoretical foundation: inspection should continue only when information's decision value can justify its cost. Its classical independent-alternative index does not directly solve this setting. Placements share resources and network links, observations may be complementary, and inference and agent assignments interact. We therefore treat Pandora's Box as a foundation rather than a methodological restriction, and formulate sequential information acquisition coupled to a stochastic orchestration problem. Depending on model structure, candidate methods include exact dynamic programming for finite instances, decision-focused inspection, stochastic programming, Bayesian optimization or knowledge gradient for noisy measurements, and approximation or decomposition methods for large combinatorial placements.
+Our research objective is a generalized cost-minimization framework for AI-agent orchestration under infrastructure uncertainty. The full objective would jointly choose agent and inference placement, API/self-hosted/hybrid execution, provisioning, communication, and sequential observations, subject to model-quality, resource, availability, and service constraints. The experiments available at the evidence cutoff instantiate only parts of this objective. In particular, the network-only simulator has no finite resource capacity, while the later inference bridge is a small, uncalibrated route model rather than a validated joint cloud scheduler. We state those boundaries explicitly.
 
-\textbf{Research objectives and questions.} The framework objective is to minimize expected end-to-end operating expenditure over agent placement, inference architecture, and sequential information actions, subject to explicit model-quality, compatibility, resource, availability, and service-risk constraints. This is an optimization objective, not a global optimality claim for the algorithms considered. The research asks: (RQ1) when does information about network, computing, inference, and availability change a feasible cost-effective orchestration decision enough to repay its acquisition and delay costs? (RQ2) how do external API, self-hosted, and hybrid inference choices change placement-dependent expenditure and information value under equivalent model-quality requirements? (RQ3) which exact, approximate, or learning-based methods provide useful decision quality and runtime as placement and inspection spaces grow? (RQ4) how do recurring executions and information validity periods change inspection amortization and sequential policy value?
+The paper makes three evidence-limited contributions. First, it gives a common finite-state formulation that separates expected operating expenditure, chance-constrained service risk, risk-adjusted terminal scores, and information cost, and proves a sufficient perfect-information certificate for a shared ex-ante chance constraint. Second, it reports an exact audit of network information value and a broader site-count experiment, showing that the tested network signals do not change the optimal economic placement and that the full-state upper bound is below the modeled single-inspection fee. Third, it documents a corrected, test-covered interface from observed workflow DAG/token/API ledgers to state/action cost and violation matrices, with a clear finding that real workload-level compute EVPI remains unestablished. None of these contributions claims globally optimal orchestration, calibrated cloud performance, or general economic benefit.
 
-\textbf{Validated contributions in this manuscript.} (1) We specify and audit a finite, risk-aware model of dependency-aware agent placement with uncertain network states and paid link inspection. (2) We provide a one-step VOI policy and an exact finite-horizon DP benchmark for its stated terminal posterior-score objective, and demonstrate that myopic inspection can miss complementary observations. (3) We evaluate the historical API-based trace workload and 3--50-site synthetic infrastructure scenarios and report exact finite three-site placement and branchwise posterior diagnostics. A later audit establishes that branchwise posterior diagnostics are not ex-ante EVPI and supplies a separate exact shared-budget risk-neutral EVPI certificate for the finite cohort. Exact shared-budget link signal policies were also evaluated; coherent policy-level CVaR value and noisy compute signals remain open. These are conditional simulator findings, not evidence of general economic benefit.
-
-\textbf{Proposed extensions and roadmap.} The next framework iterations will add quality-constrained external API, self-hosted, and hybrid inference; heterogeneous CPU/GPU capacity, throughput, queueing and availability; joint compute/inference/network inspections; and recurring executions with explicit information validity. A finite-state Markov belief-DP implementation now passes hand-calculated one-period checks and a direct two-period latent-trajectory enumeration over deterministic policies, and has been exercised on a small synthetic sensitivity grid. It is not calibrated to GPU-serving performance or connected to the workflow placement simulator, so these results do not alter the validated network-only findings. Each component will first be evaluated independently with paired development and held-out workloads, then combined. Exact enumeration will remain a small-instance oracle; multi-start coordinate descent, group-based search, decomposition, and other candidates will be compared under matched budgets. Any optimality or approximation guarantee will be stated only if established mathematically. The research roadmap and evidence status are maintained in the repository research plan.
+The central research questions are: (RQ1) when does infrastructure information alter a cost-effective feasible placement enough to repay its price? (RQ2) how do heterogeneous inference architectures and finite resources alter this value when output quality is held comparable? (RQ3) how should information be reused, expired, or reacquired across recurring workflows? RQ1 is partially addressed for a synthetic network-only model. RQ2 and RQ3 remain open at the workload level.
 
 \section{Related Work}
-\paragraph{Workflow scheduling and hybrid clouds.} HEFT and CPOP are classical heuristics for scheduling dependency-constrained tasks on heterogeneous processors \cite{topcuoglu2002}. HCOC exploits private and public cloud resources to reduce workflow cost while accounting for execution-time requirements \cite{bittencourt2011}. Deadline-constrained IaaS workflow scheduling also explicitly balances monetary expenditure against precedence and deadline constraints \cite{abrishami2013}. Recent LLM work directly overlaps: DARCS schedules agent DAGs under deadline and reliability constraints on heterogeneous edge servers, while MO-SAIC compares cost/makespan cloud schedulers for agent workflows \cite{devaraj2026darcs,ismayilov2026mosaic}. Those works optimize assignment using modeled resource information; our distinct decision is whether to pay to inspect shared physical links first. We have not yet reproduced their systems or compared them empirically.
+\paragraph{Workflow placement and hybrid-cloud economics.}
+HEFT and CPOP schedule dependency-constrained tasks across heterogeneous processors using estimated execution costs \cite{topcuoglu2002}. Hybrid-cloud workflow scheduling such as HCOC considers private/public resource provisioning and monetary objectives, while deadline-aware IaaS methods balance cloud cost against workflow precedence and deadlines \cite{bittencourt2011,abrishami2013}. These methods establish that heterogeneous workflow placement and cost-performance trade-offs are well studied. FinAgentOps adds an information decision: a measured link or resource condition can change the optimization input before placement. Cloud configuration search systems such as CherryPick also treat performance trials as costly observations, but optimize repeated analytics configurations rather than buying an observation of a component shared across agent placements \cite{alipourfard2017}.
 
-\paragraph{Costly cloud configuration search.} Empirical work on datacenter variability motivates the use of uncertain, rather than fixed, performance estimates \cite{duplyakin2020}. CherryPick uses Bayesian optimization to identify cost-effective configurations for recurring cloud analytics jobs while limiting expensive trials \cite{alipourfard2017}. Our setting differs in the granularity of an observation: the inspectable object is a shared link, not an entire task-to-site assignment. We evaluate an observation by its effect on the optimized workflow placement and deadline feasibility. This distinction does not imply that component-level profiling is itself new, nor that the proposed policy dominates Bayesian optimization.
+\paragraph{Agent orchestration and inference serving.}
+LLMSched models duration and structural uncertainty in compound LLM application DAGs, uses Bayesian-network profiling and uncertainty reduction to prioritize stages, and schedules to reduce job completion time \cite{zhu2025llmsched}. It is a close workflow-level comparator; its information is acquired through executing workflow stages, while our proposed decision purchases an infrastructure measurement before placement. This distinction is not itself a novelty result. Production profiling systems such as Herschel adaptively collect detailed inference evidence with bounded overhead to diagnose and optimize serving stacks \cite{wang2026herschel}; their objective is runtime/engine optimization rather than cost-constrained workflow and inference placement.
 
-\paragraph{LLM serving systems, traces, and simulators.} Serving systems such as vLLM, Sarathi-Serve, DistServe, Splitwise, SGLang, and DynamoLLM show that request batching, prefill/decode behavior, KV-cache capacity, and load variation affect throughput and SLO-feasible capacity \cite{kwon2023pagedattention,sarathi2024,distserve2024,splitwise2024,sglang2024,dynamollm2025}. The public Azure trace supplies invocation times and input/output token counts, while MLPerf Llama 3.1 8B Server results include system-specific aggregate tokens/s under fixed benchmark loads; neither source alone supplies a calibrated per-request queue/latency model \cite{mlperf51}. Newer production data include provider-side agent-session traces and longitudinal request-level serving traces, with token, tool, latency, model, or instance metadata \cite{nixon2026agenttrace,nixon2026chutesserving}. Our bounded FreeInference preview demonstrates access to nested agent sessions and observed provider latencies, but not GPU execution or queue decomposition; its selected rows are descriptive and are not used to calibrate the simulator. The much larger Chutes trace is a candidate for later workload study and is not downloaded here. Serving simulation alternatives include Vidur, BLIS, LLMServingSim, LLMServingSim2.0, the vLLM-native LLM-Emu emulator, and Frontier \cite{vidur2024,blis2026,llmservingsim2024,llmservingsim20,llmemu2026,feng2026frontier}. Frontier is a Vidur-based discrete-event simulator supporting stateful requests and co-located or disaggregated serving; CPU replay uses precompiled profiles, whereas collecting new profiles requires GPUs. The current repository README lists full-feature profiles for H800 and RTX PRO 6000; an MLPerf Llama 3.1 8B RTX PRO 6000 result provides a possible device-family comparison, but uses FP4/TensorRT and has not been matched to Frontier's profile, software, precision, and offered workload. The paper's reported validation on a 16-H800 testbed is not independently reproduced here. These systems model request execution, hardware/software behavior, or serving-runtime paths rather than the economic value of purchasing an observation before a workflow orchestration decision. Their fidelity is conditional on tested models, GPU profiles, software, and serving configurations; LLMServingSim2.0, LLM-Emu, and Frontier require matching measured profiles for credible target-specific predictions. More broadly, infrastructure performance is nonstationary and empirical systems comparisons require repeatability analysis, although available longitudinal evidence is not specific to LLM GPUs \cite{maricq2018}. FinAgentOps has not independently validated these engines. This related work rules out a claim that FinAgentOps is the first CPU-only LLM serving simulator; any contribution must instead be established in the coupled information-acquisition and placement problem.
+LLM serving research shows that batching, prefill/decode separation, KV-cache management, and load affect throughput and SLO-feasible capacity \cite{kwon2023pagedattention,sarathi2024,distserve2024,splitwise2024,sglang2024}. Systems including Vidur and BLIS provide inference simulation, while LLMServingSim and related emulators model hardware/software serving behavior \cite{vidur2024,blis2026,llmservingsim2024,llmservingsim20,llmemu2026}. These tools are plausible sources of performance predictions only when model, precision, hardware, engine, and offered load are compatible. The public Azure trace is a workload source rather than a serving profile; MLPerf reports benchmark-specific aggregates rather than the request-level queue distributions needed by our integrated decision model \cite{mlperf51}. The project audit did not establish matched held-out validation for a GPU simulator and does not claim GPU performance was measured locally. The available OAT agent traces are generated workloads, not production telemetry \cite{agenttraces}.
 
-\paragraph{Uncertainty-aware workflows and adaptive profiling.} LLMSched models uncertain duration and structure in compound LLM DAGs, uses Bayesian-network profiling and entropy-based uncertainty reduction to prioritize stages, then schedules to reduce average job completion time \cite{zhu2025llmsched}. Unlike FinAgentOps' proposed objective, its information arrives through executing workload stages; its method is a close comparator for workflow uncertainty reduction, but does not formulate purchasing a separate infrastructure observation before hybrid placement. Herschel adaptively profiles selected production inference processes in bounded windows and reports profiling overhead, then uses traces for performance diagnosis and serving-stack optimization \cite{wang2026herschel}. It establishes that profiling overhead and adaptive collection are practical concerns, but its decision objective is optimizing engine/kernel implementations rather than choosing cost-optimal workflow and inference placements under uncertain infrastructure. These distinctions are scope boundaries only: they do not establish novelty, and a future contribution must compare observation timing, cost model, recourse, workload, and objective against both systems.
+\paragraph{Pandora's Box and costly information acquisition.}
+In classical Pandora's Box, alternatives have independent uncertain rewards and inspection costs; a reservation-value index yields an optimal inspection rule under its assumptions \cite{weitzman1979}. Surveys and correlated/nonobligatory variants broaden the model, while the Markovian Price of Information studies paid transitions that reveal combinatorial-optimization inputs \cite{beyhaghi2023,chawla2020,fu2023nonobligatory,gupta2019mpoi}. Most directly, Combinatorial Selection with Costly Information (CICS) models information acquisition as an MDP and proves approximation results for classes with matroid feasibility \cite{chawla2026cics}. These works rule out a broad novelty claim for sequential paid information over combinatorial decisions. FinAgentOps' modeled distinction is that a shared physical component affects multiple workflow placements and feasibility depends on networked DAG execution, but this paper establishes neither a new general optimization class nor an approximation guarantee for that distinction.
 
-\paragraph{Pandora's Box and sequential information acquisition.} In the classical model, each independent alternative has an unknown reward $Y_i$ and an inspection cost $c_i$. Weitzman's reservation value $z_i$ satisfies $\E[(Y_i-z_i)_+]=c_i$ under appropriate assumptions \cite{weitzman1979}. The resulting index policy orders inspection and determines when to stop. Later work surveys Pandora variants and studies correlated values and nonobligatory inspection \cite{beyhaghi2023,chawla2020,fu2023nonobligatory}; knowledge-gradient policies provide a Bayesian value-of-information alternative for correlated beliefs and noisy samples, including measurement selection through an uncertain-coefficient linear program \cite{frazier2009kg,ryzhov2012}. Cost-aware Bayesian optimization has also adapted Pandora's Box Gittins indices to noisy correlated function evaluations under budget and cost-per-sample objectives \cite{xie2024pbgi}; this is a relevant alternative if infrastructure beliefs are learned through repeated profiling rather than finite-state inspection. The Markovian Price of Information studies paid sequential transitions in Markov chains with combinatorial recourse, including exact and approximation algorithms \cite{gupta2019mpoi}, and Costly Information Combinatorial Selection (CICS) models per-alternative acquisition protocols as MDPs with approximation results under matroid feasibility \cite{chawla2026cics}. These works make both recurring paid inspection and combinatorial recourse established research topics. FinAgentOps' candidate distinction is the shared physical infrastructure state that jointly changes many placements, with DAG timing, chance, and risk constraints that are not generally matroid constraints. This is a scope distinction, not a novelty result: the current algorithm has no comparable approximation theorem, and direct model comparison remains necessary. In our model, even independent link states induce dependent placement values because multiple placements share links. Moreover, a measurement can modify the set of placements meeting a chance constraint. Our algorithm is therefore a Pandora-inspired value-of-information policy, not an application of the classical reservation-index optimality theorem. Greedy guarantees from adaptive submodularity require diminishing returns assumptions that our two-link counterexample violates \cite{golovin2011}. The risk-adjusted placement criterion uses CVaR, a standard tail-loss measure with a tractable optimization representation \cite{rockafellar2000}.
-
-The candidate distinction is the coupling of shared-component observations to a stochastic DAG placement solver: one measurement can affect many assignments, while timing, chance, and risk constraints make the feasible placement family non-matroid in general. CICS already supplies a broad framework for costly information MDPs and combinatorial selection under matroid constraints. Whether the shared-component/DAG setting admits a materially new formulation, tractable algorithm, or guarantee has not been established. The individual ingredients---Bayesian conditioning, CVaR, dynamic programming, and one-step lookahead---are established tools; the current implementation and results do not clear methodological novelty or priority over existing systems.
+Knowledge-gradient and Bayesian-optimization methods provide alternatives when noisy measurements update correlated beliefs over a parameterized configuration space \cite{frazier2009kg,ryzhov2012,xie2024pbgi}. Adaptive submodularity can justify greedy inspection under diminishing returns, but the paper's finite counterexample shows that such structure cannot be presumed for the chance-constrained problem \cite{golovin2011}. Finite-horizon belief-state dynamic programming and alpha-vector methods are standard POMDP tools, not contributions of FinAgentOps \cite{smallwood1973,cassandra1997}. Our use of these methods is as exact small-instance benchmarks and as a way to clarify objective semantics.
 
 \section{Proposed Method}
-\subsection{Overview and workflow model}
-Let a workflow be a directed acyclic graph (DAG) $G=(V,E)$, with $N=|V|$ agent tasks. A directed edge $(u,v)\in E$ denotes a dependency and a potential data transfer from task $u$ to task $v$. Let $\mathcal{M}=\{1,\ldots,M\}$ denote the available deployment sites. A placement is a vector
+\subsection{General decision model}
+Let a workflow be a DAG $G=(V,E)$ with tasks $v\in V$ and precedence edges $(u,v)\in E$. Let $\A$ be a finite set of feasible orchestration actions. An action can encode task-to-site placement, inference endpoint/model selection, and provisioning decisions; in the evaluated network reference it is a task-to-site mapping, whereas the INTEG-01 prototype actions encode per-task API/GPU endpoint routes on one modeled local GPU. Let $Z\in\Z$ be a latent infrastructure state with prior $p(z)$. For action $a$ and state $z$, let $c(a,z)$ be total operating expenditure and $q(a,z)\in[0,1]$ the probability of an SLO violation. A finite chance constraint is imposed ex ante:
 \begin{equation}
- x=(x_1,\ldots,x_N),\qquad x_v\in\mathcal{M}.
+ \E[q(A,Z)]\le \epsilon.
+ \label{eq:chance}
 \end{equation}
-Here $x_v$ identifies the site executing task $v$. The unconstrained placement space $\mathcal{M}^N$ contains $M^N$ assignments. Let $\X\subseteq\mathcal{M}^N$ denote the structurally admissible assignments, after any deterministic compatibility or connectivity restrictions. For example, 20 tasks and three sites yield $3^{20}=3{,}486{,}784{,}401$ potential assignments before restrictions. The experiments use smaller workflows, for which a more detailed comparison of inspection strategies is feasible.
+The economic objective includes inference, compute, communication, provisioning, fallback, and failure charges only when these terms are actually represented by the selected model. Information acquisition is a separate expenditure and must not be counted as API/GPU execution cost.
 
-We consider sequential, supervisor, and parallel workflow patterns. Sequential workflows consist of a chain of dependent tasks. Supervisor workflows coordinate worker tasks through a supervisory agent; repeated agent invocations can be represented as distinct task vertices. Parallel workflows have a split, multiple worker branches, and a merge. Communication delays along a critical dependency path can affect the completion time even when other branches complete early.
-
-\subsection{Hybrid-cloud infrastructure}
-The infrastructure is represented by a graph $H=(\mathcal{M},L)$, where $L$ is the set of available inter-site links. Each site has a computing price $p_m$ and a nominal speed multiplier $s_m$. The modeled environment contains one private site (OnPrem) and two public-cloud sites (CloudA and CloudB), as summarized in Table~\ref{tab:sites}. The evaluation compares full mesh, hub-and-spoke via OnPrem, and selective peering via CloudA. The latter two contain two physical links, whereas full mesh contains three.
-\begin{table}[ht]
-\centering
-\caption{Modeled sites as reported in the project presentation (slide 4). These are experimental parameters, not current market quotations.}
-\label{tab:sites}
-\begin{tabular}{lrr}
-\toprule
-Site & Price (USD/hour) & Relative speed \\
-\midrule
-OnPrem & 0.20 & 0.77 \\
-CloudA & 0.42 & 1.00 \\
-CloudB & 0.78 & 1.36 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Each link independently takes a good, degraded, or failed state. Degraded links use 25\% of nominal bandwidth and 2.5 times nominal latency; failed links are unavailable. State probabilities for OnPrem--CloudA, OnPrem--CloudB, and CloudA--CloudB are (0.90, 0.08, 0.02), (0.84, 0.12, 0.04), and (0.92, 0.07, 0.01). Nominal bandwidth/latency are 200 Mbps/25 ms, 120 Mbps/48 ms, and 300 Mbps/18 ms. Egress prices are $0.02, $0.09, and $0.08$ per GB for OnPrem, CloudA, and CloudB. These are scenario assumptions. Site availabilities are (0.997, 0.999, 0.9995); good and degraded link availabilities are 0.999 and 0.97, while failed links have zero availability. Compute speeds are the CloudSim Plus relative factors in Table~\ref{tab:sites}; host state is not inspected. Let $\omega$ denote the full link state and $b$ its posterior given noiseless inspections.
-
-\subsection{Execution cost and workflow completion time}
-For the legacy three-site reference experiment, mapping $x$ and link-state realization $\omega$ determine compute expenditure for all assigned tasks, a workflow-level trace API charge, and state-dependent route egress; a deadline miss or sampled availability failure incurs fixed $P_f=0.05$ USD. The historical simulator does not stop billing downstream mapped tasks after a failure. The later scalable simulator has different event-based accounting: when node-level API charges exist it charges API and compute for tasks that execute, while its aggregate-only compatibility fallback remains workflow-level. The scalable implementation also omits conditional availability for good/degraded links despite a declared \texttt{STATE\_AVAILABILITY} constant; these semantics are being audited separately and must not be conflated with the legacy results. For the legacy reference, one episode's realized monetary cost is
+An inspection action $s$ has price $d_s$ and produces observation $Y_s$ with likelihood $\ell_s(y\mid z)$. A policy $\pi$ maps available observation histories to deployment actions (and possibly future inspections). For a one-shot signal, define the expected cost subject to Eq.~\eqref{eq:chance} by
 \begin{align}
- C_x^{\mathrm{legacy}}(\omega)&=C_{\mathrm{API}}+\sum_{v\in V}\frac{s_v p_{x_v}}{3.6\times10^6 s_{x_v}}+C_{\mathrm{egress}}(x,\omega)+P_f\mathbf{1}\{\text{failure or deadline miss}\}.
+ J_0 &= \min_{a\in\A}\;\E[c(a,Z)] &&\text{s.t. }\E[q(a,Z)]\le\epsilon,\\
+ J_s &= d_s+\min_{\pi(Y_s)}\;\E[c(\pi(Y_s),Z)] &&\text{s.t. }\E[q(\pi(Y_s),Z)]\le\epsilon.
+ \label{eq:signalpolicy}
 \end{align}
-In the following legacy-model equations, $C_x$ abbreviates $C_x^{\mathrm{legacy}}$; the scalable evaluator's event-based cost is a different implementation and is not retroactively substituted into these historical experiments.
-A cross-site transfer pays the origin site rate per GB for each hop on its chosen route; intra-site transfers cost zero. Egress therefore depends on route and payload. The model uses task-level proportional compute billing and omits reserved-instance minimums and queueing.
+The net value of signal $s$ is $J_0-J_s$. This shared budget applies once across all observation outcomes. Reapplying $\epsilon$ independently within each posterior branch defines a different policy class and can break information-ordering arguments.
 
-For each cross-site edge the simulator chooses a minimum-delay path using Dijkstra over propagation plus payload serialization delay; failed links are unavailable. Tasks execute in topological order, with parallel branches overlapping and joins waiting for their predecessors. With task duration $t_v=s_v/s_{x_v}$ and chosen route delay $\tau_{uv}$, the simulated finish time is
-\begin{align}
- F_v(x,\omega)&=t_v(x_v)+
- \max_{u\in\operatorname{pred}(v)}\{F_u(x,\omega)+\tau_{uv}(x,\omega)\},\\
- T_x(\omega)&=\max_{v\in V}F_v(x,\omega),
-\end{align}
-where the maximum over an empty predecessor set is zero. Unlike summing all execution times, this formulation accounts for concurrent branches and synchronization dependencies. Resource contention, retries, and queueing can be incorporated by changing the scheduling model used to evaluate $T_x$.
+\subsection{Evaluated network-placement reference}
+The original reference environment has three sites: one private site and two public-cloud sites. Each workflow task is assigned to a site, and handoffs traverse the Full Mesh, Hub-and-Spoke, or Selective Peering network. The site price/speed profiles, link bandwidth/latency and categorical state probabilities, transfer prices, deadline multiplier, failure charge, and inspection fee are declared synthetic scenario inputs, not current cloud quotations. Per-task compute cost and workflow-level API expenditure are modeled separately; the trace API charge is placement-independent in this reference. Link states are independent good/degraded/failed outcomes, with a perfect observation for an inspected link.
 
-\subsection{Risk-adjusted terminal placement}
-A provider must choose a placement before the true infrastructure state is fully known. For a deadline $D$ and a permissible deadline violation probability $\epsilon$, define the belief-dependent feasible set
+For a placement $x$ and network state $z$, the simulator evaluates handoff routing, task execution, workflow completion time $T(x,z)$, monetary cost $C(x,z)$, and violation indicator $q(x,z)=\mathbf 1\{T(x,z)>D\text{ or modeled failure}\}$. The placement score used by the risk-aware baseline is
 \begin{equation}
- \X(b)=\{x\in\X:\Prb_{\theta\sim b}(\text{SLO violation}\mid x)\leq\epsilon\}.
- \label{eq:feasible}
+ R(x,b)=(1-\lambda)\E_b[C(x,Z)]+\lambda\CVaR_\alpha(C(x,Z)),
+ \qquad \CVaR_\alpha(C)=\min_\eta\left(\eta+\frac{\E[(C-\eta)_+]}{1-\alpha}\right),
+ \label{eq:risk}
 \end{equation}
-This chance constraint represents the provider's required reliability under the current probability model. It is not a deterministic guarantee for each realized execution, nor does it establish calibration of the modeled probabilities.
+minimized over placements satisfying the belief-dependent chance constraint. The CVaR representation is standard \cite{rockafellar2000}. If none is feasible, the implementation has a least-violation fallback; consequently the chance limit is not an unconditional reliability guarantee. The legacy network model has no finite site capacity or queueing, and its conclusions are conditional on that assumption. Corrected scalable-simulator paths enforce DAG precedence, including co-location, and use fractional-tail empirical CVaR; targeted regression tests do not certify every simulator component.
 
-To account for uncertain monetary costs, we use Conditional Value at Risk (CVaR). For an integrable loss random variable $C_x$ and confidence level $\alpha\in(0,1)$, its upper-tail CVaR under $b$ is
+\subsection{Inspection, posterior decisions, and benchmark objectives}
+For an observation $y$ with positive probability, Bayes' rule gives
 \begin{equation}
- \CVaR_{\alpha}(C_x\mid b)=\min_{\eta\in\mathbb{R}}
- \left\{\eta+\frac{1}{1-\alpha}\E_b[\pos{C_x-\eta}]\right\}.
- \label{eq:cvar}
+ b^y(z)=\frac{p(z)\ell_s(y\mid z)}{\sum_{z'}p(z')\ell_s(y\mid z')}.
+ \label{eq:bayes}
 \end{equation}
-For continuous cost distributions, this is the mean cost in the worst $1-\alpha$ fraction of outcomes. The optimization representation also accommodates discrete outcomes. The terminal risk-adjusted placement score is
-\begin{equation}
- R(x,b)=(1-\lambda)\E_b[C_x]+\lambda\CVaR_\alpha(C_x\mid b),
-\end{equation}
-where $\lambda\in[0,1]$ weights tail risk. If $\X(b)$ is nonempty, $x^*(b)$ minimizes $R$ over this set; otherwise, choose the mapping with minimum violation probability, breaking ties by $R$ and expected cost. Define $J^*(b)=R(x^*(b),b)$.
-The primary configuration uses $\lambda=0.5$, $\alpha=0.9$, and $\epsilon=0.1$. The deadline is $D=1.15$ times trace-observed service latency (at least 1 ms). The posterior chance guarantee applies only at histories with a chance-feasible selected placement; because the implementation can use the infeasibility fallback, no unconditional $\epsilon$ reliability guarantee is claimed. Monetary terms are USD per single execution.
+The implementation's one-step Pandora-inspired rule ranks an inspection by the reduction in optimized posterior terminal score minus its price. Because Eq.~\eqref{eq:risk} applies a chance constraint separately at each posterior and combines conditional CVaR scores, this one-step quantity is a decision-score diagnostic; it is not, in general, ex-ante expected monetary VOI or coherent policy-level CVaR. The finite adaptive DP exactly optimizes the declared sum of inspection fees plus terminal posterior score on its finite history tree. It is a benchmark for that objective only.
 
-\subsection{Inspection actions and belief updates}
-Let $\A$ be the set of available inspection actions, with one action per inspectable network link in the reported evaluation. An action $i\in\A$ has monetary cost $c_i\geq0$ and returns an observation $S_i$. Let $q_i(s\mid\theta)$ denote the conditional observation distribution. Given an observed outcome $s$, the posterior belief is
-\begin{equation}
- b_{i,s}(\theta)=\frac{q_i(s\mid\theta)b(\theta)}{\int q_i(s\mid\tilde\theta)b(\tilde\theta)\,d\tilde\theta},
- \label{eq:posterior}
-\end{equation}
-for outcomes with positive predictive probability (with sums in a discrete model). An idealized perfect inspection of a discrete link state is a special case of this update. A noisy observation may instead leave substantial residual uncertainty.
+The exact economic audit separately solves the shared-budget policy problem in Eq.~\eqref{eq:signalpolicy} on finite world/action tables. It reports (i) gross and net signal VOI, (ii) placement-switch probability, (iii) no-information and signal-contingent expected cost, and (iv) full-state recourse bounds when feasible. The risk-neutral EVPI is $J_0-J_{\mathrm{PI}}$, where perfect information reveals the full modeled latent state, including modeled site-availability components. Revealing all links is a different, weaker signal when the state also includes site availability.
 
-The one-step gross value of inspecting action $i$ is the expected reduction in the optimized terminal score:
-\begin{equation}
- \VOI(i\mid b)=J^*(b)-\E_{S_i\mid b}[J^*(b_{i,S_i})].\label{eq:voi}
-\end{equation}
-Net information value is $\VOI(i\mid b)-c_i$. This criterion is decision-dependent because the posterior placement is reoptimized after every possible inspection outcome. A highly uncertain link may have little value if its state does not affect a competitive placement. Conversely, a moderately uncertain link may have high value if learning its state enables a cheaper assignment while satisfying Eq.~\eqref{eq:feasible}.
-
-For a risk-neutral problem with a fixed action set, expected information value is nonnegative: the decision maker may always retain the previously optimal placement. With posterior-dependent chance constraints, that placement can become infeasible after observation. Similarly, expected posterior CVaR is not the same objective as unconditional CVaR. Thus, in the present formulation, Eq.~\eqref{eq:voi} is an expected change in a conditional decision score, rather than a universal nonnegativity theorem or a direct measure of realized monetary savings.
-
-\subsection{One-step value-guided policy}
-Let $U\subseteq\A$ be the set of uninspected actions. At the current belief, the proposed policy selects the action with the greatest net one-step value,
-\begin{equation}
- i^*\in\arg\max_{i\in U}\left\{\VOI(i\mid b)-c_i\right\}.
- \label{eq:selection}
-\end{equation}
-It continues inspection if the maximum is strictly positive; otherwise, it stops and selects $x^*(b)$. Table~\ref{tab:algo} gives the decision procedure. Inspections are modeled as single-use within a static decision episode, so the algorithm terminates after at most $|\A|$ inspections.
-\begin{table}[ht]
-\centering
-\caption{One-step value-guided inspection and placement.}
-\label{tab:algo}
-\begin{tabularx}{\linewidth}{@{}rX@{}}
-\toprule
-& \textbf{Input:} initial belief $b_0$, actions $\A$, inspection costs $c_i$, workflow and deadline.\\
-1 & Initialize $b\gets b_0$, $U\gets\A$, $K\gets 0$.\\
-2 & Solve the terminal placement problem for $J^*(b)$ and $x^*(b)$.\\
-3 & If $U=\varnothing$, return $x^*(b)$ and total inspection cost $K$.\\
-4 & For each $i\in U$, compute predictive outcomes and evaluate Eq.~\eqref{eq:voi}.\\
-5 & Choose $i^*$ using Eq.~\eqref{eq:selection}. If its net value is nonpositive, return $x^*(b)$ and $K$.\\
-6 & Inspect $i^*$, observe $s$, update $b\gets b_{i^*,s}$, $K\gets K+c_{i^*}$, and $U\gets U\setminus\{i^*\}$.\\
-7 & Return to Step 2.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The method trades inspection-tree exploration against information value. The simulator caches scenario scores and posterior placement optima; it still enumerates $M^N$ placements per uncached belief. In the experiments, links have three states and at most three links are inspectable.
+\subsection{Trace-to-inference matrix prototype}
+The post-audit INTEG-01 bridge reads OAT DAGs, input/output token fields, observed API charges and trace service times, then enumerates API/self-hosted endpoint routes on a small workflow and computes action-by-state cost, makespan, and violation matrices. Local GPU tasks use one FCFS server and retain all DAG dependencies; API requests are assumed parallel with unlimited capacity. Model compatibility prunes infeasible endpoint routes. The local route is a Llama 3.1 8B FP8 scenario with unpinned revision and synthetic throughput/state/observation/deadline parameters. GPU hourly list price divided by 3,600 is used as a marginal GPU-second proxy; this is not provider billing. An unavailable local endpoint instantly falls back to API. The trace API mix and local model are not quality-equivalent. No network, cross-workflow capacity, continuous batching, KV-cache occupancy, provisioned rent, or recurring state process is included. Accordingly, these matrices demonstrate software integration with exact oracles, not a calibrated economic model.
 
 \section{Theoretical Analysis}
-\subsection{Dynamic programming benchmark}
-An exact sequential benchmark can be constructed for a finite observation model with a static infrastructure state. Let $V(b,U)$ denote the minimum expected future inspection expenditure plus the terminal conditional placement score. The Bellman recursion is
-\begin{equation}
- V(b,U)=\min\left\{J^*(b),\;\min_{i\in U}\left[c_i+\E_{S_i\mid b}V(b_{i,S_i},U\setminus\{i\})\right]\right\},
- \label{eq:bellman}
-\end{equation}
-with $V(b,\varnothing)=J^*(b)$. The first branch corresponds to stopping, while the second accounts for both the immediate observation and subsequent adaptive inspection decisions. For the finite model, exactness follows by backward induction over the number of remaining actions, provided every reachable observation and terminal placement is evaluated exactly.
+\subsection{Information bounds under expected cost}
+For finite $\A$ and $\Z$, define the risk-neutral no-information cost $J_0=\min_a\sum_zp(z)c(a,z)$ and full-state pointwise cost $J_{\mathrm{PI}}=\sum_zp(z)\min_ac(a,z)$. Their difference is nonnegative. The equality condition is useful for diagnosing when uncertainty can have value.
 
-This benchmark optimizes expected terminal \emph{conditional} risk-adjusted scores plus additive inspection costs. It should not be described as optimizing the unconditional CVaR of all realized costs across policy trajectories unless a different, appropriate risk formulation is implemented. A small gap to this benchmark does not establish global optimality for other infrastructure sizes or uncertainty models.
-
-For one remaining action, the one-step stopping criterion is identical to the Bellman comparison. With multiple actions, this need not hold, as shown below.
-
-\subsection{A sufficient certificate for a universal cost bound}
-The deterministic full-state value generally need not upper-bound every deterministic policy using a noisy observation when there is a shared chance constraint: the signal randomness can act as a lottery. A stronger, directly checkable condition supplies a bound for the finite workload audit.
-
-\begin{proposition}[Feasible pointwise cost minimum]
-Let $\mathcal{Z}$ and $\mathcal{A}$ be finite, with prior $p(z)$, conditional expected cost $c(a,z)$, and conditional violation probability $q(a,z)\in[0,1]$. A policy may observe any signal generated from $Z$ and may randomize its action, but its cost and violation distributions conditional on $(Z,A)$ are assumed not to depend further on the signal. Suppose a pointwise minimizer $a_{\min}(z)\in\arg\min_{a\in\mathcal{A}}c(a,z)$ satisfies
-\[
-\sum_z p(z)q(a_{\min}(z),z)\le\epsilon.
-\]
-Then $a_{\min}$ minimizes expected cost among all policies satisfying the same shared ex-ante chance constraint, including policies with noisy observations and randomized actions. If a no-information policy is feasible, the risk-neutral EVPI is exactly its optimal expected cost minus $\sum_zp(z)\min_a c(a,z)$.
+\begin{proposition}[Zero expected-cost EVPI]
+For finite state and action sets with a fixed action set and finite costs, $J_0-J_{\mathrm{PI}}=0$ if and only if there is an action minimizing $c(a,z)$ for every state with positive prior probability.
 \end{proposition}
 \begin{proof}
-For any signal-contingent randomized policy $\pi$, conditioning on $(Z,A)$ gives $c(A,Z)\ge\min_a c(a,Z)$ pointwise. Hence $\mathbb{E}_{\pi}[c(A,Z)]\ge\sum_zp(z)\min_a c(a,z)$. By assumption, $a_{\min}$ itself is feasible under the shared chance limit and attains this lower bound. It is therefore optimal over the larger policy class, not only over deterministic perfect-state policies. A feasible no-information policy supplies the other endpoint of the EVPI comparison.
+For every action $a$ and state $z$, $c(a,z)\ge\min_{a'}c(a',z)$. Thus $J_0\ge J_{\mathrm{PI}}$. Equality holds precisely when an action attaining the prior minimum also attains the pointwise minimum in every positive-probability state; if the summed nonnegative gaps are zero, each supported state's gap must be zero.
 \end{proof}
 
-This certificate is sufficient, not necessary. It is valid only for the recorded state/action costs and conditional violation model; changing compute states, placement actions, resource costs, or observation-linked execution outcomes requires recomputing it. On the audited cohort it passes at penalties \$0, \$0.05, \$0.50, and \$5. The proposition is a standard pointwise lower-bound argument, not a Pandora's Box novelty claim.
+Under a shared chance constraint, deterministic full-state recourse is not always an upper-information bound for a noisy deterministic signal policy: signal randomness can implement an action lottery. The following sufficient certificate does provide a bound.
 
-\begin{corollary}[Inspection-fee no-go test]
-Under the proposition's assumptions, let $J_0$ be the minimum feasible no-information expected cost and let $d$ be the fee for one signal. If
-\[
-d\ge J_0-\sum_zp(z)\min_a c(a,z),
-\]
-then no single signal, including a noisy signal, can yield strictly positive net expected value.
+\begin{proposition}[Feasible pointwise-minimum certificate]
+Suppose the statewise pointwise cost minimizer $a_{\min}(z)\in\arg\min_a c(a,z)$ satisfies $\sum_zp(z)q(a_{\min}(z),z)\le\epsilon$. Suppose also that conditional cost and violation given $(Z,A)$ do not otherwise depend on the observation. Then $a_{\min}$ minimizes expected cost among all policies satisfying the shared ex-ante chance constraint, including randomized policies based on noisy signals. For any feasible no-information policy, its cost gap to this pointwise policy bounds above the gross expected-cost savings of every information policy over the same state/action table.
+\end{proposition}
+\begin{proof}
+For any policy, pointwise $c(A,Z)\ge\min_a c(a,Z)$, so its expected cost is at least $\sum_zp(z)\min_ac(a,z)$. By assumption, the pointwise minimizer is feasible and attains this lower bound. Subtracting any signal policy's cost from a feasible no-information policy's cost yields a gross saving no larger than their difference.
+\end{proof}
+
+This condition is sufficient rather than necessary and must be recomputed after changing actions, costs, states, or risk constraints. It is a lower-bound argument, not a novel Pandora's Box theorem. In the network audit, the no-information risk-neutral policy and the pointwise minimum recourse both satisfy the $0.10$ shared limit; the resulting certified mean full-state cost gap is $0.0000191$ at the default synthetic failure penalty.
+
+\begin{corollary}[Single-inspection no-go price]
+If a signal costs $d$ and $d\ge J_0-J_{\mathrm{PI}}$ under a feasible pointwise-minimum certificate, no one-shot signal can have positive net expected value under that same model.
 \end{corollary}
 \begin{proof}
-Every signal policy has expected cost at least $\sum_zp(z)\min_a c(a,z)$ by the proposition. Its gross saving relative to $J_0$ is therefore at most the right-hand side; subtracting $d$ gives a nonpositive net value.
+Every signal policy has cost at least $J_{\mathrm{PI}}$, so its gross saving from the no-information policy cannot exceed $J_0-J_{\mathrm{PI}}$. Subtracting $d$ makes net value nonpositive.
 \end{proof}
 
-The bound is a necessary price test, not a sufficient profitability condition for any specific sensor. In the audited cohort the default-penalty mean bound is \$0.0000191 per workflow, only about 3.8\% of the modeled \$0.0005 inspection fee. The fee and failure charge are both uncalibrated scenario assumptions.
+\subsection{Recurring decisions and complementarity}
+If a latent state remains fixed for $H$ executions, action costs repeat, a single observation precedes a fixed action reused for all executions, and there is no switching, feedback, discounting, or state-dependent arrival process, then one-shot gross signal value is exactly $H$ times its single-execution gross value. This follows by multiplying both no-information and signal-contingent expected costs by $H$. If the state transitions or information expires, this identity no longer holds; the finite-horizon belief-state DP in the repository is exact only for its abstract categorical Markov model and has not been connected to the workflow economics matrices.
 
-\subsection{Economic interpretation: a two-alternative example}
-Consider the simplified example in the presentation: a known safe placement costs \$10, whereas an uncertain placement costs \$6 if feasible, with probability $p=0.7$. The uncertain alternative cannot be chosen without inspection under a 90\% feasibility requirement. A perfect inspection costs \$1 and reveals whether the cheaper placement is feasible. With risk-neutral costs, the expected expenditure from inspection followed by optimal deployment is
-\begin{equation}
- 1+0.7\times6+0.3\times10=8.20.
-\end{equation}
-The expected gross information value is \$2.80 and the net expected saving is \$1.80 (18\%). More generally, let $C_s>C_\ell$ be the costs of safe and low-cost placements. Under the same assumptions, the net expected information value is
-\begin{equation}
- \Delta_{\mathrm{net}}=p(C_s-C_\ell)-c,
- \qquad \text{inspect if } c<p(C_s-C_\ell).
- \label{eq:threshold}
-\end{equation}
-The result applies where the prior excludes the cheap option but a favorable observation establishes feasibility. If the cheaper alternative is already feasible and preferred under the prior, the comparison changes. The example therefore illustrates a threshold mechanism rather than a universal policy for all beliefs. It also isolates expected monetary cost; it is not a numerical evaluation of the CVaR-weighted objective.
+Greedy single-signal screening is not generally justified by submodularity. For example, let the state be two independent uniform bits and let four actions guess the bit pair, incurring unit loss for an incorrect guess. No information costs $3/4$ in expectation; revealing one bit yields $1/2$, while revealing both yields zero. Each signal has marginal value $1/4$ alone, but the second signal has marginal value $1/2$ after the first. With fee $0.30$ per signal, either singleton has negative net value while the pair has positive net value $0.15$. This exact counterexample refutes a general submodularity assumption; it does not demonstrate empirical complementarity in FinAgentOps.
 
-\subsection{Myopic stopping and complementary observations}
-The Bellman recursion supplies a benchmark rather than a general optimality guarantee for one-step search. Two properties clarify what the heuristic can and cannot achieve. The following derivations are for the stated finite model, not empirical claims about the implementation.
-
-\begin{proposition}[One-step improvement]
-For a finite, static inspection model with a finite terminal score at every reachable belief and additive nonnegative inspection costs, the value-guided policy has expected inspection expenditure plus terminal conditional score no larger than the cost of stopping immediately.
-\end{proposition}
-\begin{proof}[Proof sketch]
-Let $W(b,U)$ denote the expected remaining objective of the heuristic. At a stopping state $W=J^*(b)$. Otherwise, by induction on $|U|$, the chosen action satisfies
-\begin{align*}
- W(b,U)&=c_{i^*}+\E[W(b_{i^*,S},U\setminus\{i^*\})]\\
- &\le c_{i^*}+\E[J^*(b_{i^*,S})]<J^*(b).
-\end{align*}
-The base case $U=\varnothing$ follows from immediate deployment. The exact DP value is at most $W(b,U)$ because it minimizes over all admissible policies.
-\end{proof}
-This is a guarantee on the modeled expected conditional score, not on realized cost, out-of-sample performance, or unconditional CVaR. Approximate VOI estimates or an inconsistent inner solver can invalidate the inequality.
-
-\begin{proposition}[Complementarity counterexample]
-Even independent, perfectly observed binary links can cause one-step inspection to stop when a multistep policy is strictly better.
-\end{proposition}
-\begin{proof}[Proof sketch]
-Consider a safe placement of cost 10 and a cheap placement of cost 2, the latter meeting the deadline only if two independent links are both favorable. Each link is favorable with probability 0.8, costs 1 to inspect, and remains static. Let $\epsilon=0.1$ and use expected cost. Before inspection, the cheap placement meets the deadline with probability $0.8^2=0.64$. After one favorable observation its feasibility probability is 0.8; after an unfavorable observation it is zero. Neither meets the required 0.9. Therefore either individual inspection has zero one-step VOI and the heuristic stops at cost 10. An adaptive policy inspects the first link and inspects the second only if the first is favorable. Its expected total cost is
-\[
- (1+0.8)+0.64(2)+0.36(10)=6.68<10.
-\]
-Thus the joint observation has positive economic value despite the absence of profitable one-step actions.
-\end{proof}
-This example identifies an important limitation of transferring independent-box intuition to shared-link placement. It also motivates a bounded two-step lookahead as a future extension; we do not claim to have evaluated that extension.
-
-A separate finite decision example shows that the set function over available signals need not be submodular even without feasibility thresholds. Let the hidden state be two independent uniform bits and let four actions guess both bits, with unit cost for any incorrect guess. No information has expected cost $3/4$; revealing either bit alone reduces cost to $1/2$ (gross VOI $1/4$), while revealing both reduces cost to zero (gross VOI $3/4$). The marginal gross value of the second signal therefore increases from $1/4$ to $1/2$ after observing the first. With per-signal fee $0.30$, each singleton has negative net value, but the pair yields $0.15$ net. This exact counterexample cautions against singleton screening or unproved adaptive-submodularity assumptions; it is not evidence that FinAgentOps infrastructure observations exhibit this complementarity. The present recurrent implementation also permits at most one sensor per epoch and does not implement same-epoch bundle acquisition.
-% label as analysis of an idealized model. Do not add unverified approximation claims.
-
-\subsection{Reliability and computational complexity}
-For an adaptive policy that terminates only at a posterior-feasible placement, the probability of a deadline miss is at most $\epsilon$ under the calibrated static model: condition on the terminal observation history, apply Eq.~\eqref{eq:feasible}, and average by the law of total probability. This argument excludes inspection delay unless that delay is included in the deadline model; it does not guarantee reliability under distribution shift.
-
-For $L$ inspectable components and at most $q$ discrete outcomes per component, an order-independent observation history can be encoded by at most $(q+1)^L$ states (unobserved or one of $q$ outcomes per component). The exact DP requires up to that many memoized states, with up to $Lq$ successor evaluations per state. The one-step policy evaluates at most $1+qL$ terminal scores in its first round, and $O(qL^2+L)$ over at most $L$ rounds without cross-round caching. Each terminal optimization may itself enumerate $M^N$ placements. These are bounds on model evaluations under the specified assumptions, not measured runtime or a polynomial-time algorithm for the joint problem. For the reported three-site setting, $L\le3$ and $N\le5$, so enumeration offers a practical small-instance benchmark; the bound does not establish scalability to larger workflows.
-
-\subsection{Recurring belief-state decision prototype (not yet workload-validated)}
-To model information expiry without assuming that an observation remains true indefinitely, consider a finite latent infrastructure state $z_t\in\mathcal{Z}$ with row-stochastic transition matrix $P$. At epoch $t$, the orchestrator has belief $b_t$, previous placement $\ell$, and actions $a\in\mathcal{A}$. Let $c(a,z)$ be the expected operational expenditure for one workflow execution conditional on state $z$; this may include inference, resource, communication, and expected service-penalty costs. A transition from $\ell$ to $a$ incurs switching cost $k(\ell,a)$. Sensor $s$ has fee $d_s$ and likelihood $q_s(y\mid z)$, revealing a noisy signal before placement. At most one sensor may be acquired per epoch. The posterior is
-\begin{equation}
-b^y(z)=\frac{b(z)q_s(y\mid z)}{\sum_{z'}b(z')q_s(y\mid z')},\qquad
-p_s(y\mid b)=\sum_z b(z)q_s(y\mid z).
-\end{equation}
-For horizon $H$, define $V_{H+1}(b,\ell)=0$. The exact finite-belief recursion is
-\begin{align}
-V_t(b,\ell)=\min\Bigg\{&\min_{a\in\mathcal{A}}\left[\sum_z b(z)c(a,z)+k(\ell,a)+V_{t+1}(bP,a)\right],\\
-&\min_s\left[d_s+\sum_{y:p_s(y\mid b)>0} p_s(y\mid b)\min_{a\in\mathcal{A}}\left(\sum_z b^{s,y}(z)c(a,z)+k(\ell,a)+V_{t+1}(b^{s,y}P,a)\right)\right]\Bigg\}.
-\label{eq:recurrent_belief_dp}
-\end{align}
-The first branch defers inspection; the second pays for an observation, conditions the current placement on it, and propagates the posterior through $P$ for the next execution. Here $b^{s,y}$ denotes the posterior under sensor $s$ and signal $y$, and $k(\varnothing,a)=0$ at the first epoch when there is no previous action. Thus temporal drift erodes old information through Bayesian prediction. A hard validity expiry can be represented by a transition that resets the belief to the stationary prior at the specified epoch. The recursion optimizes expected cost for the declared finite model; it is neither a scalable algorithm nor a risk guarantee. The current CPU prototype supports finite categorical states, noisy sensors, one sensor per epoch, expected costs, Markov transitions, and action-switching charges. It does not yet couple the latent state to the DAG simulator, trace-derived concurrent workloads, provisioning, chance constraints, or a calibrated inference-serving model.
-
-With $A$ actions, $S$ sensors having $m_s$ outcomes, $Z$ latent states, and $r=1+\sum_s m_s$, there are at most $(A+1)\sum_{t=0}^{H-1}r^t$ history/action cache keys. The current implementation's dense belief propagation occurs within each of up to $A$ action choices and each of up to $r$ calls per key, yielding an arithmetic upper bound $O(A(A+1)Z^2r\sum_{t=0}^{H-1}r^t)$ (plus lower-order likelihood work). This is $O(HA^2Z^2)$ for $S=0$ and $O(A^2Z^2r^H)$ for $S\ge1$. This is an implementation-specific upper bound, not an intrinsic complexity characterization; memoization merges only numerically identical beliefs. The exact recursion is therefore used as a small-instance benchmark, and no scalable guarantee is claimed.
-
-\paragraph{A stale-information upper bound.} Consider one signal $Y$ about $Z_0\sim b$, followed by $t$ transitions of a known row-stochastic kernel $P$ before a placement decision. State evolution is exogenous: actions do not change $P$, later information, or action feasibility. Assume a fixed finite risk-neutral cost table $c(a,z)$ and no intervening observations, switching/provisioning cost, or feedback. Let $\operatorname{TV}(p,q)=\frac12\|p-q\|_1$, $b^y$ be the posterior, $p_y=P(Y=y)$, $\delta(P)=\max_{i,j}\operatorname{TV}(P_i,P_j)$ the Dobrushin coefficient, $B=\sum_y p_y\operatorname{TV}(b^y,b)$, and $R=\max_a(\max_zc(a,z)-\min_zc(a,z))$. Then
-\begin{equation}
-0\le \min_a\mathbb{E}_{bP^t}[c(a,Z)]-\sum_y p_y\min_a\mathbb{E}_{b^yP^t}[c(a,Z)]\le RB\delta(P)^t.
-\label{eq:stale_voi_bound}
-\end{equation}
-The lower bound follows from concavity of the minimum of linear expected costs. That function is $R$-Lipschitz in total variation, and the Dobrushin inequality contracts the distance between each signal-conditioned belief and the prior predictive belief by at most $\delta(P)^t$, yielding the upper bound. For separable decisions that do not affect later state evolution, with $n_t$ decisions at each lag and no new observations/feedback, summing $RB\sum_t n_t\delta(P)^t$ gives a conservative one-shot inspection break-even ceiling. The bound is tight for the tested symmetric two-state example; code and randomized finite-instance checks are in the repository. It excludes switching, cross-workflow resource coupling, intermediate observations, feedback, nonstationary costs and risk/chance objectives; the contraction argument is standard and is not claimed as a novel result or calibrated cloud effect.
-
-\paragraph{Exact-solver horizon limit.} We profiled the belief-tree implementation on a CPU using one synthetic two-state, two-action, 80\%-accurate binary-sensor model with persistence 0.95 and a three-second solver cap per horizon. Single runs completed in 0.00042 s at $H=1$, 0.0135 s at $H=5$, 0.382 s at $H=8$, and 1.145 s at $H=9$; each $H=10,\ldots,20$ solve exceeded the cap and was terminated. Peak resident memory was 44.5 MiB at $H=9$ and approximately 58.6--58.8 MiB observed at termination. This is implementation-specific evidence from one arbitrary synthetic model, not a confidence interval or an asymptotic proof. It indicates that the exact recursion is only a small-horizon oracle here, motivating state aggregation or a validated approximate policy for drifting states at longer horizons. The static-state identity above remains closed form and does not require this recursion. Detailed provenance and per-horizon outcomes are in the repository's information-model report.
-
-\paragraph{Exact lookahead versus myopic policies.} On a preregistered 48-cell deterministic synthetic grid over persistence, fee, and horizon, the exact belief DP had weakly lower cost than a recurrent policy that selects sensors using only immediate one-execution VOI in every cell; strict differences occurred in 25 cells, with a maximum gap of 8.4311 arbitrary cost units. At persistence 0.99, fee 2 and $H=3$, immediate gross VOI is 1.4, so the myopic policy never inspects and costs 9, whereas the exact policy inspects once and costs 6.94304. A sensor-myopic policy with continuation-optimal actions had zero gap relative to the fully myopic policy across that fixed grid. However, an additional exploratory synthetic counterexample (outside that grid) yielded five-epoch costs 18.5331 under current-cost action choice versus 14.6645 with continuation-optimal actions under the same myopic sensor rule; the exact policy also costs 14.6645 in this case. This refutes generalizing the zero action-lookahead gap, but is not an average-performance estimate. All findings are exact for their artificial models, have no sampling uncertainty, and are not evidence of workload-level compute EVPI, cloud savings, or a novel guarantee. The code, full grid, counterexample, and limitations are documented in the repository's finite-horizon model note.
-
-\paragraph{Persistent-state break-even result.} Suppose a single latent state $Z$ remains fixed over $H$ executions; action costs $c(a,Z)$ repeat identically; no execution outcome reveals additional information; switching, provisioning, discounting, and state-dependent arrivals are absent; and the choice is either no inspection or one signal $Y$ before selecting a fixed action for all executions. Define $J_0=\min_a\mathbb{E}[c(a,Z)]$ and $J_Y=\mathbb{E}_Y[\min_a\mathbb{E}[c(a,Z)\mid Y]]$. Then no-inspection expected cost is $HJ_0$, inspected cost before the fee is $HJ_Y$, and the gross value of the one-time signal equals $H(J_0-J_Y)=H\,\mathrm{VOI}_1(Y)$. With fee $d$, inspection is strictly beneficial iff $d<H\,\mathrm{VOI}_1(Y)$. For a perfect signal, $\mathrm{VOI}_1(Y)=\mathrm{EVPI}_1$. The result follows by multiplying the corresponding single-execution expected costs by $H$; no independence assumption across executions is needed because the state remains fixed. It does not extend unchanged to drifting states, action changes, informative execution feedback, repeated measurements, reservation charges, or state-dependent arrivals. This is an exact break-even identity under restrictive assumptions, not evidence that real GPU information has positive value.
-
-\paragraph{Single-period decision-change diagnostic.}
-For finite states with support $\mathcal{Z}_+=\{z:p_z>0\}$ and finite action set $\mathcal{A}$, define $J_0=\min_a\sum_z p_zc(a,z)$ and $J_{\mathrm{PI}}=\sum_zp_z\min_ac(a,z)$. Then $\mathrm{EVPI}=J_0-J_{\mathrm{PI}}\ge0$, with equality if and only if $\bigcap_{z\in\mathcal{Z}_+}\arg\min_{a\in\mathcal{A}}c(a,z)\ne\varnothing$. Indeed, for an expected-cost minimizing action $a_0$, EVPI equals $\sum_zp_z[c(a_0,z)-\min_ac(a,z)]$, a sum of nonnegative gaps; this is zero precisely when $a_0$ minimizes cost in every positive-probability state. This standard finite-decision identity gives a useful diagnostic: uncertainty has no perfect-information value when one action is optimal in all possible states. For any noisy observation, $0\le\mathrm{VOI}\le\mathrm{EVPI}$ because the decision maker can ignore the signal and perfect observation can emulate a noisy-signal policy. With inspection fee $d$, single-period risk-neutral inspection is beneficial exactly when gross VOI exceeds $d$. These statements do not extend directly to the manuscript's posterior-dependent chance constraints, conditional CVaR score, or multi-period switching-cost objective.
-
-\paragraph{Chance constraints and information benchmarks.} For a finite observation $Y$, deterministic policy $a(Y)$, and world-specific violation probability $r(a,z)\in[0,1]$, the risk-neutral constrained benchmark minimizes $\mathbb{E}[c(a(Y),Z)]$ subject to the single ex-ante condition $\mathbb{E}[r(a(Y),Z)]\le\epsilon$. A no-information action remains feasible by selecting it after every signal, hence $J_Y^{\mathrm{det}}\le J_0^{\mathrm{det}}$. Under a genuinely noisy channel, however, deterministic perfect-state policies cannot necessarily reproduce signal randomness. A finite counterexample in the tests has noisy-signal cost 1.4 and violation 0.10, below deterministic perfect-state cost 2; thus $J_{\mathrm{PI}}^{\mathrm{det}}\le J_Y^{\mathrm{det}}$ is false in general. For a noiseless signal that is a deterministic partition of states, deterministic policy inclusion does establish $J_{\mathrm{PI}}^{\mathrm{det}}\le J_Y^{\mathrm{det}}\le J_0^{\mathrm{det}}$. More generally, if randomized actions are allowed on both sides and cost/violation laws depend only on latent state and action (conditional payoff-irrelevance of signal noise), then $J_{\mathrm{PI}}^{\mathrm{rand}}\le J_Y^{\mathrm{rand}}\le J_0^{\mathrm{rand}}$: after observing the state, a randomized PI controller can sample the same signal likelihood and apply the noisy policy, reproducing its state-action distribution, cost, and violation probability. This is policy-set inclusion. Separately, imposing $\Pr(r=1\mid Y=y)\le\epsilon$ within each posterior branch can exclude a prior-feasible action, so branchwise posterior differences are not EVPI. The finite deterministic frontier and randomized LP helper are unit-tested but not integrated into workflow placement. A coherent risk-score/CVaR policy objective and its information value remain open.
-
-In the same one-period risk-neutral problem, if signal $Y_1$ can be generated by passing a more informative signal $Y_2$ through a state-independent garbling channel, then $\mathrm{VOI}(Y_2)\ge\mathrm{VOI}(Y_1)$: after observing $Y_2$, the decision maker can simulate the garbling and use any action policy feasible under $Y_1$. This orders gross information value only; different sensor fees can reverse net-value ordering. It is a standard policy-inclusion argument, not a FinAgentOps-specific guarantee.
-
-\paragraph{No-change information and monetary value.} Let $a_0$ minimize prior expected operating cost and let $a_y$ be a posterior-optimal action for each positive-probability signal. If $a_y=a_0$ for every such signal, then $\mathbb{E}_Y[\mathbb{E}[c(a_0,Z)\mid Y]]=\mathbb{E}[c(a_0,Z)]$, so monetary gross VOI is zero. In general, $\mathrm{VOI}(Y)=\mathbb{E}_Y\mathbb{E}[c(a_0,Z)-c(a_Y,Z)\mid Y]$, the expected operating-cost gain from recourse. A risk score need not share this identity: for one fixed action with equal-probability costs 0 and 10, $\alpha=.5$, and score $0.5\mathbb{E}[C]+0.5\mathrm{CVaR}_{.5}(C)$, the prior score is 7.5 whereas expected posterior score under perfect revelation is 5; mean cost remains 5 and the action does not change. We therefore label score changes separately and use expected-cost reduction for the scalable simulator's monetary inspection gate. This one-period identity does not resolve ex-ante policy risk with the manuscript's posterior-dependent chance constraint.
+\subsection{What the exact algorithms certify}
+Exhaustive placement enumeration is exact only for the finite actions and scenario worlds enumerated. The finite history DP is exact for its specified terminal posterior-score objective and additive inspection charges. The shared-chance frontier and randomized policy LP are exact finite-policy oracles up to floating-point arithmetic and their declared tolerances. None implies that the heuristic globally solves the general heterogeneous-cloud orchestration problem. The belief-tree DP can grow exponentially in horizon and number of sensor outcomes; site placement itself has up to $M^{|V|}$ assignments before inference-route, model, and provisioning decisions are added. Approximation or scalability guarantees are not claimed.
 
 \section{Performance Evaluation}
-\subsection{Workloads, topologies, and policies}
-We use 403 generated workflows reconstructed from Open Agent Traces \cite{agenttraces}, pinned to the revision recorded in the run metadata: 170 sequential (3 tasks), 113 supervisor (5 tasks), and 120 parallel (5 tasks). The primary evaluation pairs each workflow with independent link-state draws under seeds 6111 and 6112, giving 806 workflow-state episodes per topology and policy. The source contains 500 runs; 97 deviant runs are excluded by the repository reconstruction. The models and outputs are synthetic, not production telemetry.
-\begin{table}[ht]
-\centering
-\caption{Conformant workflow composition after reconstruction from the pinned synthetic trace release.}
-\label{tab:workloads}
-\begin{tabular}{lrr}
-\toprule
-Pattern & Workflows & Tasks per workflow\\
-\midrule
-Sequential & 170 & 3\\
-Supervisor & 113 & 5\\
-Parallel & 120 & 5\\
-\midrule
-Total & 403 & --\\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Research questions and protocol}
+We organize the available evidence around three bounded questions: (E1) do one-step and exact adaptive network-inspection policies reduce realized cost in the original trace-based workload? (E2) does a larger site catalog uncover network information value or materially change cost? (E3) does connecting workload records to a state-dependent inference cost matrix establish compute-side value? Results are restricted to pre-cutoff artifacts. The OAT input is a generated workload benchmark; cloud prices, performance, failures, and information fees are scenario assumptions. Historical result directories remain preserved, and superseded outputs are identified below.
 
-We compare six placement and inspection strategies:
-\begin{enumerate}[leftmargin=*]
- \item \textbf{Cheapest feasible:} prioritizes low placement cost subject to its feasibility rule.
- \item \textbf{Risk-aware, no inspection:} solves the terminal placement problem under the initial belief.
- \item \textbf{Random inspection:} selects links at random using a matched inspection count.
- \item \textbf{Exhaustive inspection:} inspects every available link before selecting a placement.
- \item \textbf{Exact DP benchmark:} uses sequential dynamic programming to select inspection actions and determine when to stop in the modeled finite problem.
- \item \textbf{Value-guided inspection (proposed):} selects the highest positive net one-step information value and otherwise stops.
-\end{enumerate}
+The primary reference experiment uses 403 conformant OAT workflows (170 sequential, 113 supervisor, 120 parallel), two infrastructure-state seeds, three topologies, and 13 policies. Costs are per workflow execution in modeled USD. Paired uncertainty is bootstrapped by workflow cluster. A separate exact audit uses 15 workflows, three topologies, exact worlds and placements, and evaluates all 105 individual link signals plus all-link revelation on 45 workflow/topology instances. Its penalty sensitivity reuses the 45 cases and 2,000 common workflow-cluster bootstrap draws. The site-scaling experiment uses 15 selected workflows and 32 sampled worlds per episode; its outputs are machine-specific and its placement optimization above the exact small case is approximate.
 
-\subsection{Evaluation metrics}
-We distinguish the risk-adjusted decision score from the realized monetary cost. For a policy $\pi$ evaluated over $n$ runs, let $x_r^\pi$ denote the final placement, $I_r^\pi$ the inspected links, and $\theta_r$ the realized state in run $r$. All amounts below are USD per workflow execution episode (inspection is not amortized). The policy's inspection cost is added once per inspected link. Inspection duration is omitted, and hence does not enter the deadline. The reported episode cost is
-\begin{equation}
- \widehat{C}(\pi)=\frac{1}{n}\sum_{r=1}^n\left[C_{x_r^\pi}(\theta_r)+\sum_{i\in I_r^\pi}c_i\right].\label{eq:metric}
-\end{equation}
-The legacy simulator reports a sampled deadline-or-availability violation rate, not a deadline-only rate. Let $V_r^\pi=1$ when run $r$ has a sampled availability failure or exceeds its deadline. The violation rate and mean inspection count are
-\begin{align}
- \widehat{P}_{\mathrm{viol}}(\pi)&=\frac{1}{n}\sum_{r=1}^n V_r^\pi,\\
- \widehat{K}(\pi)&=\frac{1}{n}\sum_{r=1}^n |I_r^\pi|.
-\end{align}
-The relative performance of inspection should be assessed against the no-inspection policy using cost differences, with negative differences indicating lower monetary costs. Confidence intervals for these differences are more informative than comparing separate marginal intervals.
-
-\paragraph{Economic VOI versus risk-score reduction.} The original adaptive prototype compared the prior terminal nested mean--CVaR score with an expectation of posterior scores and subtracted the inspection fee. This quantity is a risk-score reduction, not necessarily an ex-ante monetary saving: conditional CVaR can fall after information even when the placement and expected operating expenditure are unchanged. The overnight review added a fixed-placement counterexample and this distinction is now explicit in the implementation and research records. The corrected scalable inspection stopping rule compares expected operating-cost reduction against the inspection fee, while candidate diagnostics preserve risk-score reduction as a separate statistic. Historical outputs are retained; their score-based VOI is not reinterpreted as dollar savings. An ex-ante time-consistent risk measure for the complete inspection policy remains open.
-
-\subsection{Overall performance}
-Table~\ref{tab:results} reports exact means from the saved two-seed paired analysis. The 95\% intervals are workflow-clustered paired bootstrap intervals (403 workflow clusters, 2,000 resamples) for total-cost differences from no inspection. Values are model-sampled episode results, not provider performance guarantees.
+\subsection{E1: realized cost in the reference workload}
+Table~\ref{tab:primary-results} reports the saved two-seed paired outcomes. Confidence intervals are 95\% workflow-cluster bootstrap intervals for total-cost difference against no inspection. They include scenario API, compute, transfer and failure charges and actual inspection charges in that simulator.
 \begin{table}[ht]
 \centering\small
-\caption{Two-seed outcomes by topology. Cost is USD per workflow episode; $\Delta$ is paired total-cost change vs. no inspection (95\% cluster bootstrap CI).}
-\label{tab:results}
+\caption{Two-seed reference outcomes by topology. Cost is modeled USD per workflow; $\Delta$ is paired change from no inspection.}
+\label{tab:primary-results}
 \begin{tabular}{llrrrr}
 \toprule
-Topology & Policy & Mean cost & $\Delta$ & 95\% CI for $\Delta$ & Miss rate \\
+Topology & Policy & Mean cost & $\Delta$ & 95\% CI for $\Delta$ & Violations\\
 \midrule
-Full mesh & No inspection & .019736 & -- & -- & .87\% \\
- & One-step VOI & .019760 & .000024 & [-.000150,.000238] & 1.24\% \\
- & Exact DP & .019748 & .000013 & [-.000166,.000228] & 1.24\% \\
- & Random matched & .019700 & -.000035 & [-.000105,.000036] & .87\% \\
- & Inspect all & .020852 & .001116 & [.000905,.001387] & 1.36\% \\
-Hub-and-spoke & No inspection & .019924 & -- & -- & .74\% \\
- & One-step VOI & .019694 & -.000230 & [-.000458,.000028] & 1.24\% \\
- & Exact DP & .019694 & -.000229 & [-.000457,.000031] & 1.24\% \\
- & Random matched & .019603 & -.000320 & [-.000454,-.000150] & .87\% \\
- & Inspect all & .020274 & .000350 & [.000085,.000665] & 1.36\% \\
-Selective peering & No inspection & .019924 & -- & -- & .74\% \\
- & One-step VOI & .019733 & -.000191 & [-.000381,.000039] & 1.12\% \\
- & Exact DP & .019720 & -.000203 & [-.000399,.000039] & 1.12\% \\
- & Random matched & .019886 & -.000037 & [-.000184,.000148] & .99\% \\
- & Inspect all & .020407 & .000484 & [.000234,.000768] & 1.36\% \\
+Full mesh & No inspection & .019736 & -- & -- & .87\%\\
+ & One-step VOI & .019760 & .000024 & [-.000150,.000238] & 1.24\%\\
+ & Exact DP & .019748 & .000013 & [-.000166,.000228] & 1.24\%\\
+ & Random matched & .019700 & -.000035 & [-.000105,.000036] & .87\%\\
+ & Inspect all & .020852 & .001116 & [.000905,.001387] & 1.36\%\\
+Hub-and-spoke & No inspection & .019924 & -- & -- & .74\%\\
+ & One-step VOI & .019694 & -.000230 & [-.000458,.000028] & 1.24\%\\
+ & Exact DP & .019694 & -.000229 & [-.000457,.000031] & 1.24\%\\
+ & Random matched & .019603 & -.000320 & [-.000454,-.000150] & .87\%\\
+ & Inspect all & .020274 & .000350 & [.000085,.000665] & 1.36\%\\
+Selective peering & No inspection & .019924 & -- & -- & .74\%\\
+ & One-step VOI & .019733 & -.000191 & [-.000381,.000039] & 1.12\%\\
+ & Exact DP & .019720 & -.000203 & [-.000399,.000039] & 1.12\%\\
+ & Random matched & .019886 & -.000037 & [-.000184,.000148] & .99\%\\
+ & Inspect all & .020407 & .000484 & [.000234,.000768] & 1.36\%\\
 \bottomrule
 \end{tabular}
 \end{table}
+All adaptive-policy paired intervals include zero. The point estimates vary by topology, and inspect-all increases mean cost. The evidence does not establish a general realized-cost benefit from one-step or exact adaptive inspection. Historical policy runtime/call-count summaries were invalidated by shared solver instrumentation; they are not used here. The sampled violation metric combines modeled availability failure and deadline miss and should not be interpreted as a calibrated production SLO rate.
 
-All adaptive-policy paired intervals include zero. Their realized-cost differences do not establish a general savings benefit; the direction varies by topology. Inspect-all costs more in all three cases. Random matched inspection is cheaper than one-step VOI in two topologies and has intervals excluding zero in hub-and-spoke only; this is exploratory across multiple comparisons. The exact DP is optimal for the expected posterior-score objective in Eq.~\eqref{eq:bellman}, but that property does not order its sampled realized costs.
-
-\subsection{Inspection behavior by workflow pattern}
-In the paired two-seed outputs, mean one-step inspection counts are 0.143, 0.165, and 0.136 for full mesh, hub-and-spoke, and selective peering, respectively. Pattern-specific inspection frequency in the saved one-seed outputs is descriptive and does not establish a causal effect of DAG structure. The presentation's single placement illustration lacks a trace identifier and decision provenance; it is omitted from empirical claims.
-
-\subsection{Interpretation: when inspection changes decisions}
-The weak monetary improvement need not imply that information acquisition is intrinsically ineffective. Instead, it indicates that the combination of workload characteristics, placement alternatives, performance beliefs, and inspection costs in this configuration leaves relatively few profitable decision changes. Three economic mechanisms deserve particular attention.
-
-\paragraph{Limited decision sensitivity.} A measurement matters only insofar as it changes the preferred action or the relevant risk assessment. If one site is already attractive under most plausible states, the expected gain from inspecting a link is small even when the link itself is variable. A placement that remains feasible and preferable before and after inspection will generate no gross decision improvement in a risk-neutral fixed-feasibility setting. The low inspection frequency for sequential workflows is consistent with, but does not prove, this mechanism.
-
-\paragraph{Small price advantage relative to measurement overhead.} From Table~\ref{tab:sites}, nominal hourly price divided by speed is approximately 0.260, 0.420, and 0.574 for OnPrem, CloudA, and CloudB, respectively, in dollars per reference-speed compute-hour under linear speed scaling. The private site therefore has a nominal compute-cost advantage in this simplified model. However, short tasks may generate only a small absolute monetary saving from switching sites. Transfer charges and inspection overhead can consume that saving. The relative cost of information, rather than the price difference alone, determines its value.
-
-\paragraph{Feasibility saturation.} If a large fraction of placements already satisfy the deadline with high probability, inspection may not expand the feasible set in an economically meaningful way. Conversely, when deadlines are so restrictive that no plausible observation can make a cheap placement feasible, the value of information is again limited. The most interesting cases lie between these extremes: a cheaper placement is infeasible under the prior but can become feasible after a sufficiently favorable measurement. The reported miss rates are well below 10\% at the aggregate level, but aggregate realized miss rates alone do not identify where individual placements lie relative to their modeled chance constraints.
-
-\subsection{Sensitivity and threats to validity}
-The two-option threshold in Eq.~\eqref{eq:threshold} predicts that inspection value depends jointly on the probability of enabling a better deployment, the cost gap, and measurement expenditure. It need not increase monotonically with uncertainty or deadline tightness. When deadlines are very loose, inexpensive placements may already be feasible; when deadlines are very tight, even favorable observations may fail to enable them. An intermediate regime may therefore yield greater value. Greater price heterogeneity can raise potential savings, provided the resulting cheaper placement is actually admissible. The risk weight and cost-tail level may change the ranking of placements without necessarily increasing the value of inspection.
-
-A second important parameter is reuse. If a measurement can support $H$ executions under an unchanged infrastructure state, and the expected gross monetary saving per execution is $g>0$, a one-time measurement costing $c$ is profitable when $Hg>c$. This relationship motivates an amortized model for recurring services. It does not hold unchanged when state information expires, workload characteristics vary, or inspection delays consume the SLO budget.
-
-The current experiments establish neither robustness to noisy performance estimates nor performance under correlated failures. The belief formulation can represent correlation, but doing so in the simulator requires calibrated joint distributions. Network measurements can also perturb the environment, impose wall-clock delays, and become stale. Synthetic workloads and modeled infrastructure parameters cannot establish production effectiveness. Although the corrected simulator runs through 50 sites, placement search remains approximate above exhaustively checked small instances, and only three links are considered for adaptive inspection in the full-scale run.
-
-\paragraph{Further evaluation.} The exact three-site audit records per-link posterior score changes, placement switches, and coordinate/exhaustive comparisons. Branchwise posterior reoptimization is not policy-level EVPI. A new exact deterministic frontier evaluates each link signal and all-link revelation while enforcing one shared ex-ante chance budget on the same 45 workflow/topology cases. Mean gross expected-cost value is zero for every single link and for joint all-link revelation, with zero placement switches; the fee is therefore not recovered. These signals are noiseless partitions, so deterministic perfect-state ordering applies. The result independently confirms negligible network information value in this finite workload/catalog, not in compute-side noisy signals or recurrent executions. The corrected full-state certificate at penalty \$0.05 gives mean risk-neutral EVPI \$0.0000191 (95\% cluster interval [\$0.0000178,\$0.0000203]); at penalty zero it gives \$0.0000633 ([\$0.0000480,\$0.0000813]). Both are below the single-inspection fee \$0.0005. The earlier claim that zero-penalty recourse was uncertified is withdrawn: the pointwise cost-minimizing recourse has aggregate violation 0.01731 and is feasible under the 0.10 limit, while the prior optimum is also feasible. Because the pointwise state-cost minimum is feasible in these exact cases, it is a lower bound for every policy over the same latent-state/action cost table, including randomized policies driven by noisy signals. Thus the one-shot all-information bound is below the fee at the \$0 and \$0.05 settings for this model. This sufficient certificate does not transfer to a new compute-state/cost model. These are exact results for the finite synthetic cohort and not a calibrated penalty recommendation. Ex-ante coherent CVaR policy value remains unmeasured. Further priorities are to reconcile link availability and rare-event semantics, define route/failure accounting, and construct a non-dominated finite-capacity workload regime before comparing solvers or candidate screens. The scalable model also divides trace-derived service times by local CPU factors, although the available trace fields do not separate local orchestration CPU work from remote inference latency.
-
-\paragraph{Initial inference cost screen (development only).} A separate cost-only calculation excludes the 15 locked site-scaling held-out workflows and uses the remaining 388 traces. It compares each observed API bill with one GCP \texttt{g2-standard-4} L4 instance-hour at the currently listed base price (USD 0.7068/hour; see the \href{https://cloud.google.com/products/compute/pricing/accelerator-optimized}{provider price page}). Under continuous reservation and a workload frequency $f$ workflows/hour, the infrastructure charge is $r/f$ per workflow; the cost-only break-even is $f_i^*=r/C_i^{API}$. The mean and median trace costs imply break-even frequencies of approximately 58.4 and 66.2 workflows/hour, respectively. This arithmetic is not a deployment recommendation: the trace uses GPT-4o and Claude models, not the reference self-hosted Llama 3.1 8B model; capacity, throughput, queueing, cold starts, outages, SLA feasibility, and disk/network costs are not evaluated. No compute-side EVPI is inferred from this cost screen. A serving benchmark and explicit capability-equivalence evidence are prerequisites for such a comparison.
-
-Quality-constrained external, self-hosted, and hybrid inference economics, compute-side information value, queueing, recurring execution, and information expiry remain proposed beyond this cost-only development screen.
-
-\subsection{Site-count scaling experiment}
-To test whether the original three-site choice suppressed gains from information acquisition, a generalized simulator evaluated nested catalogs with 3, 5, 8, 10, 15, 20, and 50 sites under Full Mesh, Hub-and-Spoke, and Selective Peering. The first run was invalidated on 2026-12-11 after a correctness audit found that co-located child tasks did not wait for parents, tasks blocked by failures still incurred downstream compute/API charges, and empirical CVaR rounded up fractional tail mass. Its files remain in \texttt{results/site\_scaling\_confirmatory/}; the reported results below use the corrected rerun at \texttt{results/site\_scaling\_corrected\_20261211/}. The paired cohort contains 15 workflows (five per OAT pattern), two state seeds, and 32 common sampled worlds per decision; each site-count/topology/policy summary has 30 workflow-seed episodes and 15 workflow clusters. The pre-specified protocol is in \texttt{research/SITE\_SCALING\_PLAN.md}.
-
-The original three-site simulator is preserved. In the generalized simulator, policies use deterministic coordinate descent; adaptive VOI screens three hash-ranked links, considers at most two observations, and uses the same 32 sampled worlds as other policies. Exact state/placement enumeration at three sites separately evaluates every physical link, but the synthetic catalog makes `s01` (3--10 sites) or `s11` (15--50 sites) simultaneously fastest and lowest cost per CPU factor, with tied-best availability and no capacity/queue constraints. This favors co-location and structurally suppresses network sensitivity. The 45 exact placement matches start from this dominant-site configuration and do not establish nontrivial coordinate-descent gaps. The 15-workflow sample includes only one domain per workflow pattern. Moreover, 32 worlds miss a site with availability 0.9995 in about 98.4\% of samples; link states 0 and 1 are operational good/degraded states and state 2 is down; the earlier unused conditional-availability constant was removed rather than given an unmodeled interpretation. OAT trace service times are not decomposed into local orchestration CPU versus remote model/API latency, but are scaled by site CPU factor in this experiment. Site prices and performance are synthetic scenario values with public-price anchors, and link delays/capacities are generated from approximate geography and topology. These are model results, not measured cloud performance.
+\subsection{E2: exact network information and site-count scaling}
+The exact finite audit found zero gross expected-cost value and zero placement switches for every individual noiseless link-state signal and for joint revelation of all network links over the evaluated 45 cases. These signals reveal link states only. The separately reported full-state EVPI also reveals modeled site availability, so it is an upper bound over a richer information set, not the value of the network-link inspections themselves. At the default hypothetical failure penalty of $0.05$, the certified full-state mean cost gap is $0.0000191$ per workflow (95\% workflow-cluster interval [$0.0000178$, $0.0000203$]), compared with a modeled single-link inspection cost of $0.0005$. This is a sufficient no-go result for one-shot information under the audited cost table, not for changed compute costs or recurrent operations.
 
 \begin{table}[ht]
 \centering\small
-\caption{Full-mesh site-count scaling. Costs are USD per workflow. $\Delta_3$ compares no inspection at each site count with the paired three-site no-inspection anchor (95\% workflow-cluster bootstrap interval). Adaptive $\Delta$ is paired against no inspection at the same count. Planning time is the mean adaptive search time per episode.}
-\label{tab:site-scaling}
-\begin{tabular}{rrrrrr}
+\caption{Full-mesh site-count experiment. Costs and the inspection result are conditional on the synthetic nested catalog; adaptive search time is one-machine wall time per episode.}
+\label{tab:scaling}
+\begin{tabular}{rrrrr}
 \toprule
-Sites & No-inspection cost & $\Delta_3$ (95\% CI) & API share & Adaptive $\Delta$ & Adaptive seconds \\
+Sites & No-inspection cost & Paired $\Delta$ vs 3 sites & Adaptive $\Delta$ & Search seconds\\
 \midrule
-3  & .011471 & .000000 & 97.9\% & .000000 & .084 \\
-5  & .011471 & .000000 & 97.9\% & .000000 & .140 \\
-8  & .011471 & .000000 & 97.9\% & .000000 & .242 \\
-10 & .011471 & .000000 & 97.9\% & .000000 & .318 \\
-15 & .011416 & $-.000055$ [$-.000070,-.000041$] & 98.4\% & .000000 & .565 \\
-20 & .011416 & $-.000055$ [$-.000070,-.000041$] & 98.4\% & .000000 & .821 \\
-50 & .011416 & $-.000055$ [$-.000072,-.000040$] & 98.4\% & .000000 & 3.331 \\
+3 & .011471 & .000000 & .000000 & .084\\
+5 & .011471 & .000000 & .000000 & .140\\
+8 & .011471 & .000000 & .000000 & .242\\
+10 & .011471 & .000000 & .000000 & .318\\
+15 & .011416 & -.000055 & .000000 & .565\\
+20 & .011416 & -.000055 & .000000 & .821\\
+50 & .011416 & -.000055 & .000000 & 3.331\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-For every tested count and topology, adaptive VOI selected zero observations, so its paired realized-cost difference from no inspection and placement-switch rate are zero. In the exact audit, the numerical coordinate/exhaustive match on all 45 three-site cases is not an informative optimizer-gap result: the synthetic site prefix has a single fastest and lowest-effective-compute-cost site (`s01`), and the coordinate solver includes homogeneous site starts. With unlimited per-site capacity, this catalog favors co-location before link conditions matter. Exact one-link analysis covered all 105 physical-link candidates (15 workflows, 3 topologies); gross score VOI and placement-switch probability were zero. This establishes the null for this finite model, but does not evaluate hash-screen quality on non-dominated or capacity-constrained placements; at 50 sites only three of 1,225 full-mesh links were considered. No-inspection cost is unchanged through ten sites, then falls about $0.48\%$ at 15 sites and above (paired $\Delta_3=-0.000055$ USD; full-mesh cluster-bootstrap intervals exclude zero). The improvement comes from a lower compute-cost site; selected tasks remain co-located. API costs are 97.9--98.4\% of total.
-
-Full-mesh adaptive planning time rises from 0.084 s at three sites to 3.331 s at 50 sites; the corresponding 50-site Hub-and-Spoke and Selective Peering means are 1.584 s and 1.761 s. These are one-machine measurements. The historical exact enumeration reported full-state branchwise posterior terminal-score reduction of \$0.0001058 per workflow (15-workflow cluster-bootstrap 95\% interval [\$0.0000990,\$0.0001127]). Approximately \$0.0000867 (82.0\%) reflects the conditional-CVaR premium change; it is not expected-cost savings or policy-level risk EVPI. At the historical \$0.05 failure penalty, deterministic full-state expected-cost EVPI is \$0.0000191 (95\% interval [\$0.0000178,\$0.0000203]): the pointwise minimum-cost recourse meets the aggregate 0.10 chance limit and prior recourse is feasible. This is below the \$0.0005 inspection fee for the tested noiseless link partitions; the pointwise minimum policy makes this a global bound for the audited cost table; absent that certificate, deterministic PI is not a general upper bound for noisy signals under shared chance constraints. The corrected penalty sensitivity reports certified EVPI \$0.0000633 at zero penalty, \$0.0002440 at \$0.50, and \$0.0024928 at \$5.00. The non-default failure charges are synthetic, not calibrated. Posterior score figures are not policy-level risk EVPI. The finite audit treats good/degraded link states as operational and state 2 as down; it has no second conditional link-availability draw. At 50 sites, Full Mesh has 1,225 links and inspecting all costs \$0.6125, while inspecting all 56 Selective Peering links costs \$0.028. The primary adaptive policy evaluated only three candidate links; hash-screen quality remains untested on a non-dominated placement regime.
-
-The corrected evidence does not support the explanation that the three-site limit alone caused modest Pandora-inspired gains. The expanded catalog lowers modeled cost slightly, and exact shared-budget evaluation yields zero gross expected-cost VOI for all 105 link signals and joint all-link revelation over the tested 45 workflow/topology cases. At the default penalty, certified deterministic full-state EVPI is below the fee, consistent with this noiseless link-information null. The pointwise-minimum certificate does bound any signal policy over this same finite state/action cost table; it does not transfer to a new compute-state/cost model, changed action space, or recurring policy. The conclusion remains conditional on illustrative, uncalibrated failure valuation, selected workflows, and the co-location-favoring synthetic catalog. Placement-independent API economics and co-located workload behavior remain plausible limitations, not isolated causes. Next steps are noisy compute-policy integration and recurrent placement with information expiry, while keeping coherent risk-score/CVaR policy value open. The current catalog remains synthetic and does not establish provider performance.
+Across 3, 5, 8, 10, 15, 20, and 50 sites, the adaptive policy selected no inspections. The modeled cost falls by about 0.48\% from 3 to 15 sites, but the selected tasks remain co-located on a dominant low-cost/fast site; the API charge is 97.9--98.4\% of modeled total cost. No site has finite capacity or queueing in this experiment. The expanded catalog therefore does not isolate infrastructure size from dominance and cannot show that larger search spaces generally lack information value. At 50 sites, full-mesh search averaged 3.331 s, while Hub-and-Spoke and Selective Peering averaged 1.584 s and 1.761 s; these implementation timings do not imply a solution-quality guarantee.
 
 \begin{table}[ht]
 \centering\small
-\caption{Exact risk-neutral full-state EVPI sensitivity to the synthetic per-violation penalty. Each row uses the same 15 workflows across three topologies (45 cases); bootstrap units are workflow clusters (2,000 draws, seed 7331). The certificate requires feasible prior recourse and aggregate feasibility of statewise pointwise minimum-cost recourse under the 0.10 ex-ante chance limit.}
-\label{tab:failure-penalty-evpi}
-\begin{tabular}{rrrrp{4.6cm}}
+\caption{Certified one-shot risk-neutral full-state EVPI under hypothetical per-violation charges. The certificate checks feasible prior action and aggregate chance feasibility of pointwise cost-minimum recourse.}
+\label{tab:penalty}
+\begin{tabular}{rrrr}
 \toprule
-Penalty & Risk mappings changed & Mean mappings changed & Certified EVPI & 95\% cluster interval \\
+Failure penalty & Mean EVPI & 95\% workflow-cluster interval & Certificate\\
 \midrule
-\$0.00 & 25/45 & 36/45 & \$0.0000633 & [\$0.0000480, \$0.0000813] \\
-\$0.05 & 0/45 & 0/45 & \$0.0000191 & [\$0.0000179, \$0.0000203] \\
-\$0.50 & 0/45 & 0/45 & \$0.0002440 & [\$0.0002428, \$0.0002452] \\
-\$5.00 & 0/45 & 0/45 & \$0.0024928 & [\$0.0024916, \$0.0024941] \\
+$0.00$ & .0000633 & [.0000480,.0000813] & Pass\\
+$0.05$ & .0000191 & [.0000178,.0000203] & Pass\\
+$0.50$ & .0002440 & [.0002427,.0002452] & Pass\\
+$5.00$ & .0024928 & [.0024916,.0024941] & Pass\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-The sensitivity is illustrative because neither the failure charge nor the modeled \$0.0005 inspection fee is empirically calibrated. At \$0 and \$0.05, the certified all-information bounds for the tested cost tables remain below that one-execution fee; at \$0.50 and \$5 they exceed it. For all four levels, the pointwise cost-minimum policy is feasible under the shared chance constraint, so these values also bound any information or randomization policy over the same table. Without that certificate, deterministic full-state revelation is not in general an upper bound for noisy deterministic-signal policies under a shared chance constraint. The bootstrap intervals at \$0.50 and \$5 are very narrow because the miss rate and optimal mappings are unchanged, so the cost shift is nearly deterministic under the fixed model. This is not evidence for choosing any particular penalty or for a realized noisy inspection policy.
+The \$0.50 and \$5.00 scenarios exceed the modeled inspection fee, illustrating sensitivity to the unsupported failure valuation. They are not empirical valuations and must not be used to claim positive inspection benefit. For all listed cases, the feasible pointwise policy bounds any signal policy on the same finite state/action table.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.78\linewidth]{../../results/chance_certificate_v4_20261211/penalty_sensitivity_plot.pdf}
-\caption{Certified one-execution risk-neutral EVPI and 95\% workflow-cluster intervals compared with the modeled $0.0005 inspection fee. Neither the fee nor the historical $0.05 failure penalty is externally calibrated.}
-\label{fig:penalty-evpi-sensitivity}
+\includegraphics[width=0.78\linewidth]{figures/penalty_sensitivity_plot.pdf}
+\caption{Certified expected-cost full-information bound versus the modeled inspection fee across the synthetic failure-penalty sensitivity. Error bars are 95\% workflow-cluster bootstrap intervals (15 clusters). Only the \$0.05 failure penalty is the historical setting; none of the penalty or inspection-price inputs is externally calibrated.}
+\label{fig:penalty-sensitivity}
 \end{figure}
 
-As a numerical check of the auxiliary randomized-policy LP, we compared its solution against an independent enumeration of vertices and single-branch edges of the product-simplex feasible region on 20,000 seeded three-signal/four-action instances. Cost and prior-weight scales varied over six orders of magnitude; all solutions matched within the declared relative tolerance and met the shared chance limit. This is finite numerical validation, not a proof for arbitrary floating-point inputs; the code and exact seed are provided in the repository.
+\subsection{E3: workload-to-inference economics prototype}
+The corrected integration uses 12 deterministic development workflows (five parallel, four sequential, three supervisor), at most five tasks each, with 15 locked held-out workflow IDs excluded. It enumerates 864 route/state outcomes for three synthetic GPU states and up to 32 API/GPU route actions per workflow. Eighteen additional development workflows with zero-output nodes are omitted because the current request abstraction requires positive generated-token count. The selected set is not random or representative.
 
 \begin{table}[ht]
 \centering\small
-\caption{Exact shared-ex-ante-chance network-information analysis at the default \$0.05 failure penalty. All policies are deterministic placements contingent on noiseless categorical link-state signals.}
-\label{tab:shared-chance-network-voi}
-\begin{tabular}{lrrrr}
+\caption{Mean exact oracle values from generated matrices. Monetary quantities are proxy USD per workflow under uncalibrated inference and uncertainty inputs; no population inference is warranted.}
+\label{tab:integrated}
+\begin{tabular}{lrrr}
 \toprule
-Information revealed & Cases & Gross VOI & Placements switched & Net after \$0.0005 fee \\
+Decision class & No information & Noisy signal & Full state\\
 \midrule
-Each individual link (all 105 candidates) & 105 & $0$ & 0 & $-0.0005$ \\
-All links jointly & 45 & $0$ & 0 & $-0.0005$ \\
+Risk-neutral expected cost & .008505 & .008495 & .007799\\
+Shared-chance deterministic policy & .012563 & .008716 & .007807\\
+Shared-chance randomized policy & .009857 & .008587 & .007802\\
 \bottomrule
 \end{tabular}
 \end{table}
+Values are exact averages over the 12 fixed development matrices and are rounded to six decimals. The risk-neutral row's noisy-signal gross VOI averages $0.0000102$ and its net value at the synthetic $0.0005$ fee is $-0.0004898$; its full-state EVPI averages $0.0007057$. The two shared-chance rows have different policy constraints and action randomization, and must not be read as risk-neutral cost results.
 
-The exact frontier solver enforces one shared ex-ante 0.10 chance limit across signal outcomes; it does not reapply the limit separately within each posterior. The full 45-case/105-candidate run took 45.598 seconds on the recorded CPU environment. These are finite-cohort values, not a conclusion about stochastic compute observations or repeated execution.
+For the corrected randomized shared-chance LP, the mean noisy-signal gross value is $0.0012706$ and its maximum ex-ante violation probability is $0.10$. This differs from the risk-neutral table and deterministic shared-chance policy because the common chance budget changes which contingent actions are feasible, and randomization is allowed in the LP. The pointwise minimum recourse is infeasible in two of twelve matrices, so deterministic full-state recourse alone is not a universal upper bound for noisy deterministic policies there. All these values are exact only for the generated tables: throughput rates, state probabilities, observation likelihood, deadline factor, fee, and GPU-second cost conversion are uncalibrated; local-vs-API quality is not equivalent. The integration therefore does not establish real compute EVPI or savings.
 
-Under the static-state amortization assumptions stated above, the default-penalty per-execution EVPI bound scales linearly with horizon. The one-time fee break-even is 26.2 repeated executions at the point estimate (integer $H=27$); transforming the 95\% cluster interval gives approximately 25--28 executions. This is only a full-information upper bound: at $H=25$ the net interval includes zero, and positive upper-bound savings at $H=50$ do not establish that a noisy link inspection is valuable. The exact horizon arithmetic is preserved in the results directory.
+\section{Discussion and Limitations}
+The principal negative finding is specific: network inspection has negligible or zero modeled economic value in the audited finite workload/catalog, and the full-state bound at the default failure charge is below the assumed one-shot price. It does not show that information acquisition is generally ineffective. The synthetic infrastructure structurally favors co-location; finite capacity and queueing are absent; API charges are mostly placement-independent; the exact network signal does not reveal site availability; and the workflow sample is narrow. These features can suppress placement changes, but the experiments do not isolate their causal contributions.
 
-\begin{table}[ht]
-\centering\small
-\caption{One-time inspection-fee amortization using the certified default-penalty full-information bound. This is exact static-state arithmetic over repeated identical workloads, not a dynamic infrastructure simulation.}
-\label{tab:static-evpi-amortization}
-\begin{tabular}{rrr}
-\toprule
-Executions & Mean net EVPI upper bound (USD) & 95\% workflow-cluster interval \\
-\midrule
-1 & $-0.0004809$ & [$-0.0004821,-0.0004796$] \\
-10 & $-0.0003091$ & [$-0.0003216,-0.0002969$] \\
-25 & $-0.0000229$ & [$-0.0000542,0.0000096$] \\
-50 & $0.0004543$ & [$0.0003934,0.0005158$] \\
-100 & $0.0014085$ & [$0.0012890,0.0015290$] \\
-500 & $0.0090426$ & [$0.0084101,0.0096883$] \\
-1,000 & $0.0185851$ & [$0.0173986,0.0198973$] \\
-\bottomrule
-\end{tabular}
-\end{table}
+Several validation gaps remain. First, cost, link performance, failure probability and inspection price are hypothetical, and rare availability events are poorly represented by the scalable simulator's 32 sampled worlds. Second, the legacy and scalable simulators differ in event and billing semantics; corrected regression paths do not settle all routing, failure-detection, or partial-transfer questions. Third, public inference benchmarks do not provide a compatible per-request GPU service profile joined to the OAT workflow tasks. INTEG-01 uses one serialized local GPU route, an equivalent GPU-second price proxy, instant API failover, and unlimited API concurrency. It omits cross-workflow capacity, continuous batching, KV-cache, network expense, provisioning rent, cold starts, and quality parity. Fourth, the trace-to-cost matrix selection is deterministic and small, with no held-out confirmatory analysis or sampling-based confidence interval. Fifth, coordinate-descent results at larger site counts are approximate and their search time is machine-specific. Finally, the paper has not established a novel algorithm or approximation result relative to CICS, Markovian Price of Information, LLMSched, Herschel, or established POMDP methods.
+
+The methods and artifacts support a narrower practical lesson: inspect only when a measurement can change an economically relevant feasible action, and compare its gross value with a certified or otherwise appropriate upper bound before optimizing a search policy. For recurring workloads, information can amortize only while state and action economics remain sufficiently stable; temporal drift, switching, provisioning, and feedback require an explicit sequential model. These are research directions, not measured effects in the workload simulator.
 
 \section{Conclusion}
-FinAgentOps frames AI-agent orchestration as joint cost minimization over agent and inference placement, execution architecture, communication, and sequential information actions under infrastructure uncertainty. Pandora's Box motivates the information-acquisition component, while other optimization methods remain in scope when the combinatorial structure requires them. This manuscript validates only an initial network-inspection instance: risk-adjusted placement with a probabilistic deadline constraint, a one-step VOI policy, and a finite DP benchmark for expected inspection charges plus terminal posterior score. The DP is exact only for that finite objective and model. Across the saved original link-state seeds, paired realized-cost intervals for one-step and exact inspection versus no inspection include zero in every topology. Historical branchwise posterior score changes remain diagnostics, not ex-ante EVPI. A separate exact certificate and shared-budget signal frontier find zero expected-cost value for one-shot link information in the tested finite cohort. These findings do not establish realized-cost benefit outside the synthetic model. Placement-dependent inference economics, compute-side information, recurring execution, and scalable solver guarantees remain proposed extensions.
-
-The economic implication is that information should be acquired selectively, based on its ability to enable better feasible placements and its expected monetary benefit relative to measurement cost. Future work should examine sensitivity near feasibility boundaries, incorporate noisy and correlated infrastructure states, jointly consider compute and network inspection, and evaluate how information expiration affects amortized savings in real hybrid-cloud services.
+FinAgentOps frames AI-agent orchestration as a coupled decision over workflow placement and costly infrastructure information. The strongest validated result is a careful, finite-model evaluation that separates risk-score changes from expected-dollar information value: the tested network signals produce no expected-cost improvement, and the default-penalty full-state savings bound is below the modeled inspection fee. Enlarging the site catalog to 50 does not resolve the null, although dominant-site and unlimited-capacity assumptions prevent causal attribution to search-space size. A corrected trace-to-inference bridge now feeds exact information oracles, but its economic inputs are synthetic and do not establish workload-level compute EVPI. The broader cost-optimal hybrid-cloud objective remains a research program. The next decisive evidence requires matched model capability, measured or independently validated serving profiles, finite shared resources, calibrated observation models, and held-out workflows; none is claimed here.
 
 \appendix
-\section{Reproducibility and Full Simulator Configuration}
-The executable configuration is recorded in \texttt{results/exact\_adaptive/metadata.json}. The seed-6111 rerun and comparison manifest are under \texttt{results/reproduction\_seed6111\_20261210/}. The simulator uses Python's standard library and reads the workflow and compute-profile inputs. The Open Agent Traces source is synthetic. Reconstruction retains 403 conformant traces and excludes 97 deviation runs from the 500-run source collection.
+\section{Proof detail and auxiliary finite-model results}
+The zero-EVPI condition and feasible pointwise-minimum certificate are proved in Section 4. Their assumptions are finite states/actions, common conditional cost/violation tables, and a shared ex-ante chance limit. The exact belief-state recursion, two-state alpha-vector solver, information-expiration bound, and synthetic recurrent-policy comparisons in the repository are standard finite-horizon decision-model studies. They are not coupled to workload-level inference matrices and are not used as empirical evidence in this paper. Full derivations, tests, and abstract outputs are retained in \url{research/FINITE_HORIZON_INFORMATION_MODEL.md} and related artifacts.
 
-\begin{table}[ht]
-\centering\small
-\caption{Primary experiment assumptions and policy scope. Parameters are hypothetical scenario inputs unless explicitly identified as data-derived.}
-\begin{tabular}{p{.24\linewidth}p{.69\linewidth}}
-\toprule
-Quantity & Setting \\
-\midrule
-Workloads & 403 synthetic traces: 170 sequential (3 tasks), 113 supervisor (5), 120 parallel (5); API cost and service-time estimates from trace fields. \\
-Sites & OnPrem, CloudA, CloudB; $0.20,0.42,0.78$ per hour; relative speeds $0.7727,1,1.3636$ from CloudSim Plus simulation. \\
-Site availability & $0.997,0.999,0.9995$. \\
-Link profiles & OnPrem--CloudA: 200 Mbps/25 ms/(.90,.08,.02); OnPrem--CloudB: 120/48/(.84,.12,.04); CloudA--CloudB: 300/18/(.92,.07,.01). State order good/degraded/failed. \\
-State effects & Degraded bandwidth $0.25\times$, latency $2.5\times$; link availability .999/.97/0. Failed edges are unavailable to routing. \\
-Prices & Egress $0.02,0.09,0.08$ per GB by origin; SLO/failure penalty $0.05$ per episode. All price assumptions are hypothetical. \\
-Decision criteria & Nested posterior mean--CVaR score with $\lambda=.5$, $\alpha=.90$; chance limit $0.10$; deadline $1.15$ times observed service latency. \\
-Inspection & Perfect categorical link-state observation, static state per episode, $\kappa=0.0005$ per link, no inspection duration. \\
-Topology & Full mesh (3 links), hub-and-spoke (2), selective peering (2); state priors independent across links. \\
-Seeds & 6111 and 6112 in saved two-seed comparison; common generated state draws across policies within each workflow/topology; bootstrap clusters by workflow (403 clusters). \\
-\bottomrule
-\end{tabular}
-\end{table}
+\section{Reproducibility and artifact map}
+The local research checkpoint is \texttt{928737f01cf01d8e8a806d093ea4bdf5cd1965c5}. The full pre-cutoff suite passed 91 tests; Python compilation and diff hygiene passed. The principal frozen result directories are:
+\begin{itemize}
+\item \url{results/restructure_reproduction_seed6111_20261210/}
+\item \url{results/site_scaling_corrected_20261211/}
+\item \url{results/chance_certificate_v4_20261211/}
+\item \url{results/shared_chance_voi_exact_v3_20261211/}
+\item \url{results/integrated_economics_corrected_20261211T1055/}
+\end{itemize}
+The INTEG-01 generator and exact post-processors are listed in \url{research/INTEGRATED_ECONOMICS_MODEL.md}. Each result directory contains provenance details; do not overwrite it during reproduction. OAT is a generated dataset; raw files may need to be reacquired according to \url{README.md}. See \url{VERIFICATION_REPORT.md} for distinctions among corrected, superseded, synthetic, and externally sourced artifacts.
 
-\section{Additional Placement Policies and Interpretation}
-The simulator includes thirteen policies, not only the six highlighted in the course-length comparison. In addition to no-inspection, cheapest-feasible, random-matched, inspect-all, exact-adaptive, and one-step VOI, it includes taskwise greedy placement, mean--variance risk scoring, latency-first feasible placement, deterministic point-profile SLO placement, single-site co-location, random inspection matched to the one-step count, random inspection matched to the exact-DP count, and free perfect-information counterfactual. The latter is not actionable and is not a guaranteed sample-path cost lower bound. Literature systems mentioned in proposals are not reproduced.
+\paragraph{Generative AI use.} AI systems assisted with code review, research-record synthesis, source discovery, and manuscript drafting. The author should independently verify all mathematical statements, cited sources, and evidence and disclose assistance according to applicable institutional and venue requirements.
 
-The paired two-seed empirical record is descriptive for the stated synthetic model. In the full-mesh topology, both adaptive policies have slightly positive mean cost differences versus no inspection; in the two sparse topologies they have negative mean differences. Every corresponding 95\% workflow-clustered interval includes zero. In all topologies, inspect-all increases cost. Mean inspection counts are .143, .165, and .136 for one-step VOI. These outcomes do not establish that observations were worth their cost in deployment, nor that topology alone caused the differences.
-
-\paragraph{Exact finite-horizon information planning.} The standard finite-horizon POMDP representation is piecewise linear over beliefs and supports exact alpha-vector dynamic programming with cross-sums and pruning \cite{smallwood1973,cassandra1997}. We implemented this as an algorithmic comparator for a restricted two-state, one-sensor-per-epoch inspection model with switching costs. A sorted-slope lower envelope of policy-cost lines preserves the exact two-state cost value function; tests cross-check against the reachable-belief recursion and seeded random cases. On one arbitrary synthetic instance, three repeated runs show median alpha-vector speedups of 1.22x, 1.86x, and 2.79x at horizons 8, 9, and 10; the alpha method was slower at horizons 1--7. Alpha completed all three repeated runs at H=11--12 in 2.408 and 4.959 s median, while belief-tree solves exceeded the ten-second cap in all three runs; both solvers timed out at H=13 in one exploratory run. These are implementation-specific timings, not confidence intervals or cloud-cost evidence. This is a small-instance exact solver comparison, not a new POMDP method or a scalable approach to long planning horizons. Multi-state witness/LP pruning and workflow-coupled evaluation remain future work.
-
-\section{Open Technical Questions}
-\begin{enumerate}[leftmargin=*]
-\item Under what restrictions on chance constraints and placement scores, if any, is the expected terminal score adaptively monotone or adaptively submodular? The counterexample disproves a general no-complementarity assumption, but no useful subclass result has yet been proved.
-\item Can one derive a computable admissible lower bound on the Bellman value that prunes inspection histories while preserving an exact small-instance guarantee?
-\item What calibrated model captures noisy link probes, correlated shared failure domains, inspection latency, and state drift without conflating monetary cost with time?
-\item Is the decision reused across deployments, and how should information cost and expiration be amortized over a workload horizon?
-\item Can a held-out systems study show value over well-tuned configuration search (e.g., Bayesian optimization) when the action is a shared component measurement rather than an entire placement trial?
-\end{enumerate}
-
-
-\paragraph{Generative AI Use.}
-Generative AI tools were used in prior drafting and, in this research iteration, to inspect code, run reproduction work, verify selected sources, and edit the LaTeX and research records. The author must independently verify the mathematics, sources, and results and disclose any additional AI assistance required by course policy.
-
-\begin{thebibliography}{99}
-\bibitem{weitzman1979}
-M.~L. Weitzman. Optimal search for the best alternative. \emph{Econometrica}, 47(3):641--654, 1979.
-\bibitem{beyhaghi2023}
-H.~Beyhaghi and L.~Cai. Recent developments in Pandora's box problem: Variants and applications. \emph{ACM SIGecom Exchanges}, 21(1):20--34, 2023.
-\bibitem{duplyakin2020}
-D.~Duplyakin, A.~Uta, A.~Maricq, and R.~Ricci. In datacenter performance, the only constant is change. In \emph{IEEE/ACM CCGrid}, pp.~370--379, 2020. \href{https://doi.org/10.1109/CCGrid49817.2020.00-56}{doi:10.1109/CCGrid49817.2020.00-56}.
-\bibitem{topcuoglu2002}
-H.~Topcuoglu, S.~Hariri, and M.-Y. Wu. Performance-effective and low-complexity task scheduling for heterogeneous computing. \emph{IEEE Transactions on Parallel and Distributed Systems}, 13(3):260--274, 2002. \href{https://doi.org/10.1109/71.993206}{doi:10.1109/71.993206}.
-\bibitem{bittencourt2011}
-L.~F. Bittencourt and E.~R.~M. Madeira. HCOC: A cost optimization algorithm for workflow scheduling in hybrid clouds. \emph{Journal of Internet Services and Applications}, 2011. \href{https://doi.org/10.1007/s13174-011-0032-0}{doi:10.1007/s13174-011-0032-0}.
-\bibitem{abrishami2013}
-S.~Abrishami, M.~Naghibzadeh, and D.~H.~J. Epema. Deadline-constrained workflow scheduling algorithms for infrastructure as a service clouds. \emph{Future Generation Computer Systems}, 29(1):158--169, 2013. \href{https://doi.org/10.1016/j.future.2012.05.004}{doi:10.1016/j.future.2012.05.004}.
-\bibitem{alipourfard2017}
-O.~Alipourfard, H.~H. Liu, J.~Chen, S.~Venkataraman, M.~Yu, and M.~Zhang. CherryPick: Adaptively unearthing the best cloud configurations for big data analytics. In \emph{USENIX NSDI}, 2017. \href{https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/alipourfard/}{Publisher page}.
-\bibitem{chawla2020}
-S.~Chawla, E.~Gergatsouli, Y.~Teng, C.~Tzamos, and R.~Zhang. Pandora's Box with correlations: Learning and approximation. In \emph{IEEE FOCS}, pp.~1214--1225, 2020.
-\bibitem{golovin2011}
-D.~Golovin and A.~Krause. Adaptive submodularity: Theory and applications in active learning and stochastic optimization. \emph{Journal of Artificial Intelligence Research}, 42:427--486, 2011.
-\bibitem{fu2023nonobligatory}
-H.~Fu, J.~Li, and D.~Liu. Pandora box problem with nonobligatory inspection: Hardness and approximation scheme. In \emph{Proceedings of STOC}, pp.~789--802, 2023.
-\bibitem{frazier2009kg}
-P.~Frazier, W.~Powell, and S.~Dayanik. The knowledge-gradient policy for correlated normal beliefs. \emph{INFORMS Journal on Computing}, 21(4):599--613, 2009. \href{https://doi.org/10.1287/ijoc.1080.0314}{doi:10.1287/ijoc.1080.0314}.
-\bibitem{devaraj2026darcs}
-R.~Devaraj, P.~P. Nair, and S.~Moulik. DARCS: Deadline- and reliability-constrained scheduling for LLM-based agentic workflows on heterogeneous edge infrastructure. \emph{Journal of Systems Architecture}, article 104019, 2026. \href{https://doi.org/10.1016/j.sysarc.2026.104019}{doi:10.1016/j.sysarc.2026.104019}.
-\bibitem{ismayilov2026mosaic}
-G.~C. Ismayilov. Multi-objective scheduling of LLM-based multi-agent workflows in cloud computing. arXiv:2611.13740, 2026. Preprint.
-\bibitem{rockafellar2000}
-R.~T. Rockafellar and S.~Uryasev. Optimization of conditional value-at-risk. \emph{Journal of Risk}, 2(3), 2000. \href{https://doi.org/10.21314/JOR.2000.038}{doi:10.21314/JOR.2000.038}.
-\bibitem{agenttraces}
-J.~Simon. Open Agent Traces: Synthetic multi-agent workflow datasets. Hugging Face. \url{https://huggingface.co/datasets/juliensimon/open-agent-traces}.
-\bibitem{kwon2023pagedattention}
-W.~Kwon et al. Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of the 29th Symposium on Operating Systems Principles}, 2023. \url{https://arxiv.org/abs/2309.06180}.
-\bibitem{sarathi2024}
-A.~Agrawal, N.~Kedia, A.~Panwar, J.~Mohan, N.~Kwatra, B.~S. Gulavani, R.~Ramjee, and A.~Tumanov. Taming throughput-latency tradeoff in LLM inference with Sarathi-Serve. In \emph{18th USENIX Symposium on Operating Systems Design and Implementation}, 2024. \url{https://www.usenix.org/conference/osdi24/technical-sessions}.
-\bibitem{distserve2024}
-Y.~Zhong, S.~Liu, J.~Chen, J.~Hu, Y.~Zhu, X.~Liu, X.~Jin, and H.~Zhang. DistServe: Disaggregating prefill and decoding for goodput-optimized large language model serving. In \emph{18th USENIX Symposium on Operating Systems Design and Implementation}, pp.~193--210, 2024. \url{https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin}.
-\bibitem{splitwise2024}
-P.~Patel, E.~Choukse, C.~Zhang, A.~Shah, I.~Goiri, S.~Maleki, and R.~Bianchini. Splitwise: Efficient generative LLM inference using phase splitting. In \emph{51st Annual International Symposium on Computer Architecture}, 2024. \href{https://doi.org/10.1109/ISCA59077.2024.00019}{doi:10.1109/ISCA59077.2024.00019}.
-\bibitem{sglang2024}
-L.~Zheng, L.~Yin, Z.~Xie, C.~Sun, J.~Huang, C.~H. Yu, S.~Cao, C.~Kozyrakis, I.~Stoica, J.~E. Gonzalez, C.~Barrett, and Y.~Sheng. SGLang: Efficient execution of structured language model programs. In \emph{Advances in Neural Information Processing Systems 37}, 2024. \href{https://doi.org/10.52202/079017-2000}{doi:10.52202/079017-2000}.
-\bibitem{dynamollm2025}
-J.~Stojkovic, C.~Zhang, I.~Goiri, J.~Torrellas, and E.~Choukse. DynamoLLM: Designing LLM inference clusters for performance and energy efficiency. In \emph{IEEE International Symposium on High Performance Computer Architecture}, pp.~1348--1362, 2025. \href{https://doi.org/10.1109/HPCA61900.2025.00102}{doi:10.1109/HPCA61900.2025.00102}.
-\bibitem{vidur2024}
-A.~Agrawal, N.~Kedia, J.~Mohan, A.~Panwar, N.~Kwatra, B.~S. Gulavani, R.~Ramjee, and A.~Tumanov. Vidur: A large-scale simulation framework for LLM inference. In \emph{Proceedings of Machine Learning and Systems 6}, 2024. \url{https://proceedings.mlsys.org/paper_files/paper/2024/hash/b74a8de47d2b3c928360e0a011f48351-Abstract-Conference.html}.
-\bibitem{blis2026}
-D.~Guhathakurta, M.~Toslali, S.~Parthasarathy, J.~Chen, M.~Kalantar, N.~A. Masluk, V.~Ramani, A.~Tantawi, and F.~Oliveira. Simulate before you scale: High-fidelity LLM inference planning without GPUs. arXiv:2610.14255, 2026; accepted at ACM SIGMETRICS 2027. \url{https://arxiv.org/abs/2610.14255}.
-\bibitem{nixon2026agenttrace}
-W.~Nixon, M.~Tian, Y.~Zheng, H.~S. Gunawi, and J.~Yang. From requests to sessions: A large-scale characterization of human-driven agentic workloads. 2026 preprint, dataset release, \href{https://doi.org/10.5281/zenodo.23903440}{doi:10.5281/zenodo.23903440}.
-\bibitem{nixon2026chutesserving}
-W.~Nixon, J.~Durbin, F.~Standhartinger, H.~S. Gunawi, and J.~Yang. A year in LLM serving: Workload evolution, caching and load-balancing. arXiv:2608.13573, 2026. \url{https://arxiv.org/abs/2608.13573}.
-\bibitem{chawla2026cics}
-S.~Chawla, D.~Christou, A.~Harlev, and Z.~Scully. Combinatorial selection with costly information. In \emph{Proceedings of the 2026 Annual ACM-SIAM Symposium on Discrete Algorithms}, pp.~664--717, 2026. \href{https://doi.org/10.1137/1.9781611978971.26}{doi:10.1137/1.9781611978971.26}.
-\bibitem{xie2024pbgi}
-Q.~Xie, R.~Astudillo, P.~I. Frazier, Z.~Scully, and A.~Terenin. Cost-aware Bayesian optimization via the Pandora's Box Gittins index. In \emph{Advances in Neural Information Processing Systems 38}, 2024. \url{https://proceedings.neurips.cc/paper_files/paper/2024/file/d14c355d5e88cff437a6303d2d716252-Paper-Conference.pdf}.
-\bibitem{gupta2019mpoi}
-A.~Gupta, H.~Jiang, Z.~Scully, and S.~Singla. The Markovian price of information. In \emph{Integer Programming and Combinatorial Optimization (IPCO 2019)}, LNCS 11480, pp.~233--246. Springer, 2019. \href{https://doi.org/10.1007/978-3-030-17953-3_18}{doi:10.1007/978-3-030-17953-3\_18}.
-\bibitem{ryzhov2012}
-I.~O. Ryzhov and W.~B. Powell. Information collection for linear programs with uncertain objective coefficients. \emph{SIAM Journal on Optimization}, 22(4):1344--1368, 2012. \href{https://doi.org/10.1137/12086279X}{doi:10.1137/12086279X}.
-\bibitem{maricq2018}
-A.~Maricq, D.~Duplyakin, I.~Jimenez, C.~Maltzahn, R.~Stutsman, and R.~Ricci. Taming performance variability. In \emph{13th USENIX Symposium on Operating Systems Design and Implementation}, pp.~409--425, 2018. \url{https://www.usenix.org/conference/osdi18/presentation/maricq}.
-\bibitem{llmservingsim2024}
-J.~Cho, M.~Kim, H.~Choi, G.~Heo, and J.~Park. LLMServingSim: A HW/SW co-simulation infrastructure for LLM inference serving at scale. In \emph{2024 IEEE International Symposium on Workload Characterization (IISWC)}, pp.~15--29. IEEE, 2024. \href{https://doi.org/10.1109/IISWC63097.2024.00012}{doi:10.1109/IISWC63097.2024.00012}.
-\bibitem{llmservingsim20}
-J.~Cho, H.~Choi, and J.~Park. LLMServingSim2.0: A unified simulator for heterogeneous hardware and serving techniques in LLM infrastructure. \emph{IEEE Computer Architecture Letters}, 24(2):361--364, 2025. \href{https://doi.org/10.1109/LCA.2025.3628325}{doi:10.1109/LCA.2025.3628325}.
-\bibitem{llmemu2026}
-W.~Da and E.~Kalyvianaki. LLM-Emu: Native runtime emulation of LLM inference via profile-driven sampling. arXiv:2605.00616, 2026. \url{https://arxiv.org/abs/2605.00616}.
-\bibitem{feng2026frontier}
-Y.~Feng, X.~Tan, Y.~Deng, Y.~Jiang, Y.~Zhu, and H.~Xu. Frontier: Towards comprehensive and accurate LLM inference simulation. arXiv:2605.21312, 2026. \url{https://arxiv.org/abs/2605.21312}.
-\bibitem{zhu2025llmsched}
-B.~Zhu, C.~Chen, X.~Fan, and Y.~Zhu. LLMSched: Uncertainty-aware workload scheduling for compound LLM applications. arXiv:2504.03444, 2025. \url{https://arxiv.org/abs/2504.03444}.
-\bibitem{wang2026herschel}
-L.~Wang, W.~Chen, Y.~Wu, Y.~Zhang, R.~Zhang, W.~Wu, J.~Luo, H.~Geng, X.~Yang, C.~Cao, Y.~Wu, C.~Huang, G.~Yang, and L.~Zhang. Herschel: Continuous optimization of production LLM inference through on-demand profiling. arXiv:2609.40247, 2026. \url{https://arxiv.org/abs/2609.40247}.
-\bibitem{smallwood1973}
-R.~D. Smallwood and E.~J. Sondik. The optimal control of partially observable Markov processes over a finite horizon. \emph{Operations Research}, 21(5):1071--1088, 1973. \href{https://doi.org/10.1287/opre.21.5.1071}{doi:10.1287/opre.21.5.1071}.
-\bibitem{cassandra1997}
-A.~R. Cassandra, M.~L. Littman, and N.~L. Zhang. Incremental pruning: A simple, fast, exact method for partially observable Markov decision processes. In \emph{Proceedings of UAI}, pp.~54--61, 1997. \url{https://mlanthology.org/uai/1997/cassandra1997uai-incremental/}.
-\bibitem{mlperf51}
-MLCommons. MLPerf Inference 5.1: Benchmarking small LLMs with Llama 3.1 8B. 2025. \url{https://mlcommons.org/2025/09/small-llm-inference-5-1/}.
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{weitzman1979} M.~L. Weitzman. Optimal search for the best alternative. \emph{Econometrica}, 47(3):641--654, 1979.
+\bibitem{beyhaghi2023} H. Beyhaghi and L. Cai. Recent developments in Pandora's box problem: Variants and applications. \emph{ACM SIGecom Exchanges}, 21(1):20--34, 2023.
+\bibitem{topcuoglu2002} H. Topcuoglu, S. Hariri, and M.-Y. Wu. Performance-effective and low-complexity task scheduling for heterogeneous computing. \emph{IEEE Transactions on Parallel and Distributed Systems}, 13(3):260--274, 2002. \href{https://doi.org/10.1109/71.993206}{doi:10.1109/71.993206}.
+\bibitem{bittencourt2011} L. F. Bittencourt and E. R. M. Madeira. HCOC: A cost optimization algorithm for workflow scheduling in hybrid clouds. \emph{Journal of Internet Services and Applications}, 2011. \href{https://doi.org/10.1007/s13174-011-0032-0}{doi:10.1007/s13174-011-0032-0}.
+\bibitem{abrishami2013} S. Abrishami, M. Naghibzadeh, and D. H. J. Epema. Deadline-constrained workflow scheduling algorithms for infrastructure as a service clouds. \emph{Future Generation Computer Systems}, 29(1):158--169, 2013. \href{https://doi.org/10.1016/j.future.2012.05.004}{doi:10.1016/j.future.2012.05.004}.
+\bibitem{alipourfard2017} O. Alipourfard, H. H. Liu, J. Chen, S. Venkataraman, M. Yu, and M. Zhang. CherryPick: Adaptively unearthing the best cloud configurations for big data analytics. In \emph{USENIX NSDI}, 2017.
+\bibitem{chawla2020} S. Chawla, E. Gergatsouli, Y. Teng, C. Tzamos, and R. Zhang. Pandora's Box with correlations: Learning and approximation. In \emph{IEEE FOCS}, pp. 1214--1225, 2020.
+\bibitem{golovin2011} D. Golovin and A. Krause. Adaptive submodularity: Theory and applications in active learning and stochastic optimization. \emph{Journal of Artificial Intelligence Research}, 42:427--486, 2011.
+\bibitem{fu2023nonobligatory} H. Fu, J. Li, and D. Liu. Pandora box problem with nonobligatory inspection: Hardness and approximation scheme. In \emph{Proceedings of STOC}, pp. 789--802, 2023.
+\bibitem{frazier2009kg} P. Frazier, W. Powell, and S. Dayanik. The knowledge-gradient policy for correlated normal beliefs. \emph{INFORMS Journal on Computing}, 21(4):599--613, 2009. \href{https://doi.org/10.1287/ijoc.1080.0314}{doi:10.1287/ijoc.1080.0314}.
+\bibitem{gupta2019mpoi} A. Gupta, H. Jiang, Z. Scully, and S. Singla. The Markovian price of information. In \emph{Integer Programming and Combinatorial Optimization (IPCO)}, LNCS 11480, pp. 233--246. Springer, 2019. \href{https://doi.org/10.1007/978-3-030-17953-3_18}{doi:10.1007/978-3-030-17953-3\_18}.
+\bibitem{rockafellar2000} R. T. Rockafellar and S. Uryasev. Optimization of conditional value-at-risk. \emph{Journal of Risk}, 2(3), 2000. \href{https://doi.org/10.21314/JOR.2000.038}{doi:10.21314/JOR.2000.038}.
+\bibitem{kwon2023pagedattention} W. Kwon et al. Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of SOSP}, 2023. \url{https://arxiv.org/abs/2309.06180}.
+\bibitem{sarathi2024} A. Agrawal et al. Taming throughput-latency tradeoff in LLM inference with Sarathi-Serve. In \emph{USENIX OSDI}, 2024.
+\bibitem{distserve2024} Y. Zhong et al. DistServe: Disaggregating prefill and decoding for goodput-optimized large language model serving. In \emph{USENIX OSDI}, pp. 193--210, 2024.
+\bibitem{splitwise2024} P. Patel et al. Splitwise: Efficient generative LLM inference using phase splitting. In \emph{IEEE/ACM ISCA}, 2024.
+\bibitem{sglang2024} L. Zheng et al. SGLang: Efficient execution of structured language model programs. In \emph{Advances in Neural Information Processing Systems 37}, 2024.
+\bibitem{vidur2024} A. Agrawal et al. Vidur: A large-scale simulation framework for LLM inference. In \emph{Proceedings of Machine Learning and Systems 6}, 2024.
+\bibitem{blis2026} D. Guhathakurta et al. Simulate before you scale: High-fidelity LLM inference planning without GPUs. arXiv:2610.14255, 2026.
+\bibitem{llmservingsim2024} J. Cho et al. LLMServingSim: A HW/SW co-simulation infrastructure for LLM inference serving at scale. In \emph{IEEE IISWC}, pp. 15--29, 2024.
+\bibitem{llmservingsim20} J. Cho, H. Choi, and J. Park. LLMServingSim2.0: A unified simulator for heterogeneous hardware and serving techniques in LLM infrastructure. \emph{IEEE Computer Architecture Letters}, 24(2):361--364, 2025.
+\bibitem{llmemu2026} W. Da and E. Kalyvianaki. LLM-Emu: Native runtime emulation of LLM inference via profile-driven sampling. arXiv:2605.00616, 2026.
+\bibitem{zhu2025llmsched} B. Zhu, C. Chen, X. Fan, and Y. Zhu. LLMSched: Uncertainty-aware workload scheduling for compound LLM applications. In \emph{2025 IEEE 45th International Conference on Distributed Computing Systems (ICDCS)}, 2025. \href{https://doi.org/10.1109/ICDCS63083.2025.00058}{doi:10.1109/ICDCS63083.2025.00058}.
+\bibitem{wang2026herschel} L. Wang et al. Herschel: Continuous optimization of production LLM inference through on-demand profiling. arXiv:2609.40247, 2026.
+\bibitem{chawla2026cics} S. Chawla, D. Christou, A. Harlev, and Z. Scully. Combinatorial selection with costly information. In \emph{Proceedings of SODA}, pp. 664--717, 2026. \href{https://doi.org/10.1137/1.9781611978971.26}{doi:10.1137/1.9781611978971.26}.
+\bibitem{ryzhov2012} I. O. Ryzhov and W. B. Powell. Information collection for linear programs with uncertain objective coefficients. \emph{SIAM Journal on Optimization}, 22(4):1344--1368, 2012. \href{https://doi.org/10.1137/12086279X}{doi:10.1137/12086279X}.
+\bibitem{xie2024pbgi} Q. Xie, R. Astudillo, P. I. Frazier, Z. Scully, and A. Terenin. Cost-aware Bayesian optimization via the Pandora's Box Gittins index. In \emph{Advances in Neural Information Processing Systems 38}, 2024.
+\bibitem{smallwood1973} R. D. Smallwood and E. J. Sondik. The optimal control of partially observable Markov processes over a finite horizon. \emph{Operations Research}, 21(5):1071--1088, 1973.
+\bibitem{cassandra1997} A. R. Cassandra, M. L. Littman, and N. L. Zhang. Incremental pruning: A simple, fast, exact method for partially observable Markov decision processes. In \emph{Proceedings of UAI}, pp. 54--61, 1997.
+\bibitem{mlperf51} MLCommons. MLPerf Inference 5.1: Benchmarking small LLMs with Llama 3.1 8B. 2025.
+\bibitem{agenttraces} J. Simon. Open Agent Traces: Synthetic multi-agent workflow datasets. Hugging Face.
 \end{thebibliography}
-
-% all claims about significance supported; bibliography verified; <=10 pages main paper;
-
 \end{document}

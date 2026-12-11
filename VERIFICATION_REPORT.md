@@ -1,5 +1,19 @@
 # Repository restructure verification report
 
+## Research cutoff checkpoint (2026-12-11, 12:00 ET)
+
+- Experimental and implementation work is frozen at `928737f01cf01d8e8a806d093ea4bdf5cd1965c5` (starting revision `337b2ace32dc2ceabed06e3ce41e75249f38e44b`). The checkpoint is local; no push was made.
+- At cutoff, the working tree was clean. Pre-cutoff regression suite: 91 passed in 2.70 s; Python compilation and `git diff --check` passed. No uncompleted managed process was reported. Subsequent verification is limited to manuscript compilation and file/claim consistency; experimental pipelines must not be rerun.
+- Extended paper development proceeds under D-034 and MANUSCRIPT-01. The user later authorized revising the course paper where needed for consistency; D-035 retains its ten-page limit. See `research/MANUSCRIPT_REVISION_REPORT_20261211.md` for structural decisions and review status.
+
+## Manuscript-only closeout (2026-12-11, after noon ET)
+
+- `manuscripts/extended/extended-paper.tex` compiles to a 10-page PDF; `manuscripts/course/course-paper.tex` compiles to a 10-page PDF. Both compiled PDFs are stored beside their source files. Builds used `latexmk -g -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/finagentops-manuscript extended-paper.tex` from `manuscripts/extended/` and the corresponding `/tmp/finagentops-course` command from `manuscripts/course/`.
+- Citation/reference resolution passes; final extended build log contains no overfull/underfull box warnings. Visual inspection covered the abstract/title, theoretical statements, primary-results table, site and EVPI tables, inference-economics table, figure/discussion, and references. One table row-rule typo was corrected after visual inspection.
+- Source and PDF SHA-256 values: extended TeX `20c545787f2173b9efb7fb61151e4bbea4320b3af118111c670bcc6295aa7ae3`; extended PDF `3fd83956d7d7b30c511e0758a3c1452973fbb3b906218fafbe6a9c6512638efd`; course TeX `992e0d981ae674b8fa0382535ad084af31cd483bdeea5ac76855f5d97dd0aad4`; course PDF `69064b8183d290e56fc0d1cf12631827d0a890073f75bfe77dfbf7d6fe987914`.
+- No code, simulation, algorithm, data, or experiment was changed or run after the noon checkpoint. The pre-cutoff 91-test suite remains the applicable software validation.
+- Antigravity section-review invocation returned no review response because its state files could not be written under the managed sandbox's read-only home directory; the invocation exited 143. This is recorded as an incomplete review, not a pass. A full independent manuscript review remains outstanding.
+
 ## INTEG-01 corrected integration verification (authoritative pre-noon cutoff)
 
 - **Starting revision:** `337b2ace32dc2ceabed06e3ce41e75249f38e44b`; no held-out records, GPU/CUDA, or paid cloud resources used. Corrected dirty-tree source/input hashes are in `results/integrated_economics_corrected_20261211T1055/manifest.json`.

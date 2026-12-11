@@ -4,6 +4,17 @@
 
 The title *FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds* states the research objective. It is not a claim that the current code jointly optimizes inference architecture and agent placement, or that any current heuristic is globally optimal. Current validated evidence concerns the narrower link-inspection simulator and is tracked below. API/self-hosted/hybrid inference economics, joint compute/inference/network inspection, recurrent executions, and scalable guarantees are proposals until independently implemented and evaluated.
 
+At the 2026-12-11 noon research cutoff, INTEG-01 added a corrected, test-covered trace-to-cost-matrix prototype. It is not calibrated serving, quality-controlled API/local economics, a cross-workflow capacity model, or a validated end-to-end orchestration system. Its conditional outputs must be attributed to the synthetic scenario in `research/INTEGRATED_ECONOMICS_MODEL.md`; the broader framework-level claim remains proposed.
+
+### Extended-manuscript evidence map (manuscript-only closeout)
+
+- Table 1, paired reference-workload outcomes: `results/restructure_reproduction_seed6111_20261210/topology_comparisons.csv` and its reproduction manifest. The intervals and interpretation are as recorded in the frozen analysis; no new estimates were produced during paper revision.
+- Table 2, 3–50-site results: `results/site_scaling_corrected_20261211/summary.csv`; runtime is implementation- and machine-specific, with approximate search above the tractable exact case.
+- Table 3 and Figure 1, expected-cost full-state bound and failure-penalty sensitivity: `results/chance_certificate_v4_20261211/penalty_sensitivity.csv` and the existing `penalty_sensitivity_plot.pdf`. Figure 1 was copied to the manuscript directory without regenerating data.
+- Table 4, trace-to-inference prototype: `results/integrated_economics_corrected_20261211T1055/workflow_voi.json`, `randomized_shared_chance_policies.json`, and `cost_violation_matrices.json`. These values are exact summaries over generated synthetic matrices, not calibrated economic observations.
+- Individual and joint link-signal claims: `results/shared_chance_voi_exact_v3_20261211/summary.csv`, `instances.csv`, and `candidate_voi.csv`.
+- Formal statements in the manuscript are proved in-place under their stated finite-state/action and shared ex-ante chance assumptions; tests are cited as implementation checks, not as general proofs.
+
 | Draft claim | Current evidence | Status | Required correction or next evidence |
 |---|---|---|---|
 | Randomized shared-chance finite-policy LP is numerically reliable on tested small cases | Exact rational hull comparisons, near-collinear/fractional-edge regressions, 120 seeded 3-signal/3-action tests, and a 20,000-case 3-signal/4-action vertex/edge stress run (seed 20261213, scale-relative tolerance; `scripts/validate_randomized_policy_lp.py`) | Validated on these finite inputs only; arithmetic still uses binary64 for world aggregation and returned mass | Retain floating-point limitation; seek independent implementation/review and adversarial ill-conditioned testing before relying on this oracle in workflow optimization |
