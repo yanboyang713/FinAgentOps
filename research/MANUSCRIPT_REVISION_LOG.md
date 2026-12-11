@@ -46,3 +46,8 @@
 - Removed the appendix sections “Proof detail and auxiliary finite-model results” and “Reproducibility and artifact map” from the active manuscript. Their supporting records remain in the research repository and verification report.
 - Clarified that three sites are retained only for historical comparability; Section 5.3 reports the separate nested site-count experiment at 3, 5, 8, 10, 15, 20, and 50 sites.
 - Rebuilt the PDF to 11 pages. The main text still spans 10 pages through the conclusion; references begin on page 10 and continue on page 11. No experiments or research implementation changed.
+
+## 2026-12-11 — Revision 6: standalone-PDF cleanup
+
+- Removed internal repository-file references from the manuscript body, replacing the roadmap pointer with a self-contained future-work statement and the CSV path with a description of the audited cohort. Academic source citations remain.
+- Rebuilt the PDF successfully; page count and evidence are unchanged. The final manuscript can be read without opening another repository document.
