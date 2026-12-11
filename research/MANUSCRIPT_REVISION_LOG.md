@@ -35,3 +35,8 @@
 - Condensed the appendix artifact-map prose and AI-use disclosure so the disclosure remains with the 10-page submission body. The author is listed as Boyang Yan, Department of Computer Science, University of Virginia.
 - Rebuilt from the extended manuscript directory, copied the PDF beside its source, checked citation/reference resolution and page dimensions, and visually inspected all 12 pages in a contact sheet plus full-size views of the related-work table (p. 4) and final body/appendix page (p. 10). Ragged-right table columns removed the underfull-box warnings; the final build has no overfull/underfull boxes or unresolved references/citations. No research code, algorithms, parameters, or experimental evidence changed; no experiments were run.
 - Final source/PDF hashes and checkpoint are recorded in the latest verification-report section.
+
+## 2026-12-11 — Revision 4: AI-use disclosure removed
+
+- Removed the generative-AI disclosure paragraph from the active manuscript at the author's request. No other manuscript or research content was changed.
+- Rebuilt the PDF successfully; the references still begin on page 11, so the non-reference submission remains 10 pages with appendices included. Confirmed the disclosure text is absent from the generated PDF and recorded updated hashes in `VERIFICATION_REPORT.md`.
