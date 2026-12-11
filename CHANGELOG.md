@@ -119,3 +119,12 @@
 - Added reproducible configs, a formal exact small-instance unittest, repository verification report, and research codebase documentation. Poster regeneration now writes new results under `results/poster/`; preserved poster inputs remain unchanged.
 - Expanded `.gitignore` for caches, LaTeX auxiliaries, Maven output, and downloaded OAT event data. Kept result artifacts and manuscript PDFs available.
 - Stabilized reconstructed dependency-edge ordering after a hash-seed check found nondeterministic workflow JSON. The fix changes tie ordering for the legacy taskwise greedy baseline but leaves the core inspection policies unchanged; both reconstruction and 117-row simulation now match across hash seeds. The full run confirms all policies except `greedy_taskwise` match the saved seed-6111 outputs; 82 historical taskwise mappings still differ. The earlier 115-row mismatch is retained in the research log as the pre-fix observation.
+
+## 2026-12-11 — INTEG-01 workload economics integration
+
+- Added a trace-to-economics bridge that converts OAT workflow DAGs, token/API ledgers, and explicitly synthetic GPU states into enumerated route/state cost and deadline-violation matrices for the existing exact information-value solvers.
+- Added one-FCFS-GPU DAG scheduling, API parallelism, GPU compatibility pruning, component cost ledgers, and regression tests for co-location, sequential, parallel, fork-join, mixed API/GPU, and failure-fallback behavior.
+- Added exact randomized shared-chance policy analysis, placement-switch diagnostics, a horizon-one DP cross-check, and a preregistered nine-cell cost-only sensitivity.
+- Preserved superseded and failed intermediate results. The corrected base output and its evidence boundary are documented in `research/INTEGRATED_ECONOMICS_MODEL.md`; synthetic values are not claims of measured cloud savings or API/local quality equivalence.
+- Recorded Antigravity's static review and dispositions. Full validation passed: 91 tests, Python compilation, and `git diff --check`.
+- Installed and documented selected Orchestra Research Skills for bounded research management and manuscript writing; persistent autonomous loops were not enabled.

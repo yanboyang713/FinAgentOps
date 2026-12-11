@@ -1,0 +1,506 @@
+[
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.011235341825699815,
+    "perfect_information_cost_usd_proxy": 0.010328251078407315,
+    "evpi_usd_proxy": 0.0009070907472924997,
+    "noisy_observation_cost_usd_proxy": 0.011235341825699817,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.015389411036943983,
+    "shared_chance_observation_cost_usd_proxy": 0.011272663906289705,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.010328251078407315,
+    "shared_chance_gross_voi_usd_proxy": 0.004116747130654278,
+    "shared_chance_evpi_usd_proxy": 0.0050611599585366675,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "content-generation/run-0001",
+    "domain": "content-generation",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.00983338477260098,
+    "perfect_information_cost_usd_proxy": 0.009046781877620888,
+    "evpi_usd_proxy": 0.0007866028949800926,
+    "noisy_observation_cost_usd_proxy": 0.009795810717653234,
+    "gross_voi_usd_proxy": 3.7574054947746294e-05,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0004624259450522537,
+    "risk_neutral_placement_switch_probability": 0.245,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.013546360061137816,
+    "shared_chance_observation_cost_usd_proxy": 0.00990491807629238,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.009046781877620888,
+    "shared_chance_gross_voi_usd_proxy": 0.003641441984845435,
+    "shared_chance_evpi_usd_proxy": 0.004499578183516928,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0001-inv-split=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "market-research/run-0000",
+    "domain": "market-research",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.010394395553427518,
+    "perfect_information_cost_usd_proxy": 0.009781659215899186,
+    "evpi_usd_proxy": 0.0006127363375283326,
+    "noisy_observation_cost_usd_proxy": 0.010375684437939988,
+    "gross_voi_usd_proxy": 1.8711115487530378e-05,
+    "net_voi_at_scenario_fee_usd_proxy": -0.00048128888451246963,
+    "risk_neutral_placement_switch_probability": 0.245,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.013736465045869279,
+    "shared_chance_observation_cost_usd_proxy": 0.010583986538680888,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.009781659215899186,
+    "shared_chance_gross_voi_usd_proxy": 0.0031524785071883905,
+    "shared_chance_evpi_usd_proxy": 0.003954805829970093,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0000-inv-split=gpu,run-0000-inv-worker_a=gpu,run-0000-inv-worker_b=gpu,run-0000-inv-worker_c=gpu,run-0000-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "prior_optimal_cost_usd_proxy": 0.003581140679806759,
+    "perfect_information_cost_usd_proxy": 0.003394906861845185,
+    "evpi_usd_proxy": 0.00018623381796157397,
+    "noisy_observation_cost_usd_proxy": 0.0035811406798067595,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.0062264458150020924,
+    "shared_chance_observation_cost_usd_proxy": 0.003955617129977114,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.003394906861845185,
+    "shared_chance_gross_voi_usd_proxy": 0.0022708286850249785,
+    "shared_chance_evpi_usd_proxy": 0.0028315389531569073,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "domain": "ecommerce-product-enrichment",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "prior_optimal_cost_usd_proxy": 0.0025358934074069996,
+    "perfect_information_cost_usd_proxy": 0.0024845335775537593,
+    "evpi_usd_proxy": 5.135982985324033e-05,
+    "noisy_observation_cost_usd_proxy": 0.002535893407407,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0,
+    "shared_chance_no_info_cost_usd_proxy": 0.0025358934074069996,
+    "shared_chance_observation_cost_usd_proxy": 0.0025358934074069996,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.002492585463445333,
+    "shared_chance_gross_voi_usd_proxy": 0.0,
+    "shared_chance_evpi_usd_proxy": 4.330794396166645e-05,
+    "shared_chance_violation_probability_after_signal": 0.0,
+    "pointwise_cost_minimum_policy_violation_probability": 0.15,
+    "pointwise_cost_minimum_chance_feasible": false,
+    "best_prior_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "financial-analysis/run-0000",
+    "domain": "financial-analysis",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "prior_optimal_cost_usd_proxy": 0.005076587519257611,
+    "perfect_information_cost_usd_proxy": 0.004680212609199556,
+    "evpi_usd_proxy": 0.0003963749100580555,
+    "noisy_observation_cost_usd_proxy": 0.005071363810148004,
+    "gross_voi_usd_proxy": 5.223709109607351e-06,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0004947762908903927,
+    "risk_neutral_placement_switch_probability": 0.245,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.009050603450904018,
+    "shared_chance_observation_cost_usd_proxy": 0.005428542684100618,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.004680212609199556,
+    "shared_chance_gross_voi_usd_proxy": 0.0036220607668034,
+    "shared_chance_evpi_usd_proxy": 0.004370390841704462,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "legal-document-analysis/run-0000",
+    "domain": "legal-document-analysis",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "prior_optimal_cost_usd_proxy": 0.005108792604689093,
+    "perfect_information_cost_usd_proxy": 0.004880151290119926,
+    "evpi_usd_proxy": 0.0002286413145691675,
+    "noisy_observation_cost_usd_proxy": 0.005108792604689093,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.010738,
+    "shared_chance_observation_cost_usd_proxy": 0.005861278751090122,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.004967415738695852,
+    "shared_chance_gross_voi_usd_proxy": 0.004876721248909878,
+    "shared_chance_evpi_usd_proxy": 0.005770584261304147,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.15,
+    "pointwise_cost_minimum_chance_feasible": false,
+    "best_prior_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.008959412308749352,
+    "perfect_information_cost_usd_proxy": 0.008018197076989444,
+    "evpi_usd_proxy": 0.0009412152317599086,
+    "noisy_observation_cost_usd_proxy": 0.008959412308749352,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.01355835181078328,
+    "shared_chance_observation_cost_usd_proxy": 0.009079036901747366,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.008018197076989444,
+    "shared_chance_gross_voi_usd_proxy": 0.004479314909035914,
+    "shared_chance_evpi_usd_proxy": 0.005540154733793837,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "domain": "data-pipeline-debugging",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.008326119074545741,
+    "perfect_information_cost_usd_proxy": 0.007634553246583704,
+    "evpi_usd_proxy": 0.0006915658279620374,
+    "noisy_observation_cost_usd_proxy": 0.008326119074545741,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.0138809951381965,
+    "shared_chance_observation_cost_usd_proxy": 0.008843327084374932,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.007634553246583704,
+    "shared_chance_gross_voi_usd_proxy": 0.005037668053821567,
+    "shared_chance_evpi_usd_proxy": 0.006246441891612796,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "incident-response/run-0002",
+    "domain": "incident-response",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.011920399892670536,
+    "perfect_information_cost_usd_proxy": 0.010594319968972574,
+    "evpi_usd_proxy": 0.0013260799236979627,
+    "noisy_observation_cost_usd_proxy": 0.011881905652616641,
+    "gross_voi_usd_proxy": 3.849424005389519e-05,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0004615057599461048,
+    "risk_neutral_placement_switch_probability": 0.245,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.016564423475463986,
+    "shared_chance_observation_cost_usd_proxy": 0.011890058117972358,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.010594319968972574,
+    "shared_chance_gross_voi_usd_proxy": 0.004674365357491628,
+    "shared_chance_evpi_usd_proxy": 0.005970103506491412,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0002-inv-plan=gpu,run-0002-inv-research_task=gpu,run-0002-inv-code_task=gpu,run-0002-inv-review_task=gpu,run-0002-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.009067992743028353,
+    "perfect_information_cost_usd_proxy": 0.008258417868610297,
+    "evpi_usd_proxy": 0.0008095748744180557,
+    "noisy_observation_cost_usd_proxy": 0.009067992743028355,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_at_scenario_fee_usd_proxy": -0.0005,
+    "risk_neutral_placement_switch_probability": 0.0,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.012546082071266222,
+    "shared_chance_observation_cost_usd_proxy": 0.009152582870415722,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.008258417868610297,
+    "shared_chance_gross_voi_usd_proxy": 0.0033934992008505006,
+    "shared_chance_evpi_usd_proxy": 0.004287664202655925,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0003-inv-split=gpu,run-0003-inv-worker_b=gpu,run-0003-inv-worker_a=gpu,run-0003-inv-worker_c=gpu,run-0003-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  },
+  {
+    "workflow_id": "content-generation/run-0002",
+    "domain": "content-generation",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "prior_optimal_cost_usd_proxy": 0.01601792576607778,
+    "perfect_information_cost_usd_proxy": 0.014487418902911112,
+    "evpi_usd_proxy": 0.0015305068631666675,
+    "noisy_observation_cost_usd_proxy": 0.01599534795788649,
+    "gross_voi_usd_proxy": 2.2577808191290988e-05,
+    "net_voi_at_scenario_fee_usd_proxy": -0.000477422191808709,
+    "risk_neutral_placement_switch_probability": 0.245,
+    "shared_chance_deterministic_placement_switch_probability": 0.7550000000000001,
+    "shared_chance_no_info_cost_usd_proxy": 0.022982103156788926,
+    "shared_chance_observation_cost_usd_proxy": 0.016084719910638902,
+    "shared_chance_perfect_state_cost_usd_proxy": 0.014487418902911112,
+    "shared_chance_gross_voi_usd_proxy": 0.006897383246150024,
+    "shared_chance_evpi_usd_proxy": 0.008494684253877813,
+    "shared_chance_violation_probability_after_signal": 0.029999999999999992,
+    "pointwise_cost_minimum_policy_violation_probability": 0.0,
+    "pointwise_cost_minimum_chance_feasible": true,
+    "best_prior_action": "route:run-0002-inv-split=gpu,run-0002-inv-worker_a=gpu,run-0002-inv-worker_c=gpu,run-0002-inv-worker_b=gpu,run-0002-inv-aggregate=gpu",
+    "quality_equivalent": false,
+    "posterior_by_observation": {
+      "signal_0": {
+        "nominal": 0.9733840304182511,
+        "congested": 0.022813688212927754,
+        "unavailable": 0.003802281368821293
+      },
+      "signal_1": {
+        "nominal": 0.4897959183673469,
+        "congested": 0.4897959183673469,
+        "unavailable": 0.020408163265306128
+      },
+      "signal_2": {
+        "nominal": 0.4102564102564103,
+        "congested": 0.15384615384615383,
+        "unavailable": 0.4358974358974359
+      }
+    }
+  }
+]

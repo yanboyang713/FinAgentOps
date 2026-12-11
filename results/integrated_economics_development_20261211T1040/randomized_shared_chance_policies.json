@@ -1,0 +1,150 @@
+{
+  "chance_limit": 0.1,
+  "interpretation": "Exact finite LP oracle on fixed generated matrices; not empirical calibration.",
+  "workflows": [
+    {
+      "workflow_id": "academic-paper-review/run-0001",
+      "randomized_no_information_cost_usd_proxy": 0.012620031562781204,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.011250892692612268,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.010328251078407315,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0013691388701689358,
+      "randomized_full_state_gain_usd_proxy": 0.0022917804843738884,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "content-generation/run-0001",
+      "randomized_no_information_cost_usd_proxy": 0.01065084439673434,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.009795810717653232,
+      "randomized_noisy_signal_violation_probability": 0.029999999999999992,
+      "randomized_full_state_cost_usd_proxy": 0.009046781877620888,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0008550336790811072,
+      "randomized_full_state_gain_usd_proxy": 0.0016040625191134517,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "market-research/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.010638133930292643,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.010375684437939984,
+      "randomized_noisy_signal_violation_probability": 0.029999999999999992,
+      "randomized_full_state_cost_usd_proxy": 0.009781659215899186,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0002624494923526583,
+      "randomized_full_state_gain_usd_proxy": 0.000856474714393457,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.004462909058205204,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.0037371725340444063,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.003394906861845185,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0007257365241607975,
+      "randomized_full_state_gain_usd_proxy": 0.0010680021963600187,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "ecommerce-product-enrichment/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.0025358934074069996,
+      "randomized_no_information_violation_probability": 0.0,
+      "randomized_noisy_signal_cost_usd_proxy": 0.0025358934074069996,
+      "randomized_noisy_signal_violation_probability": 0.0,
+      "randomized_full_state_cost_usd_proxy": 0.002487217539517617,
+      "randomized_full_state_violation_probability": 0.1,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0,
+      "randomized_full_state_gain_usd_proxy": 4.867586788938252e-05,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "financial-analysis/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.00640125949647308,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.005220188340961593,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.004680212609199556,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.001181071155511487,
+      "randomized_full_state_gain_usd_proxy": 0.0017210468872735241,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "legal-document-analysis/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.006277237986878765,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.005319193959194114,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.004909239439645234,
+      "randomized_full_state_violation_probability": 0.1,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0009580440276846514,
+      "randomized_full_state_gain_usd_proxy": 0.0013679985472335307,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.01049239214276066,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.00900925588916519,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.008018197076989444,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0014831362535954705,
+      "randomized_full_state_gain_usd_proxy": 0.002474195065771217,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "data-pipeline-debugging/run-0000",
+      "randomized_no_information_cost_usd_proxy": 0.010177744429095994,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.008532098984425529,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.007634553246583704,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0016456454446704648,
+      "randomized_full_state_gain_usd_proxy": 0.00254319118251229,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "incident-response/run-0002",
+      "randomized_no_information_cost_usd_proxy": 0.013468407753601686,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.011885302513181522,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.010594319968972574,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0015831052404201643,
+      "randomized_full_state_gain_usd_proxy": 0.0028740877846291125,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0003",
+      "randomized_no_information_cost_usd_proxy": 0.010227355852440976,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.009103238629439755,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.008258417868610297,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0011241172230012208,
+      "randomized_full_state_gain_usd_proxy": 0.001968937983830679,
+      "ordering_validated_on_case": true
+    },
+    {
+      "workflow_id": "content-generation/run-0002",
+      "randomized_no_information_cost_usd_proxy": 0.017985361733217756,
+      "randomized_no_information_violation_probability": 0.1,
+      "randomized_noisy_signal_cost_usd_proxy": 0.016032586271533325,
+      "randomized_noisy_signal_violation_probability": 0.1,
+      "randomized_full_state_cost_usd_proxy": 0.014487418902911112,
+      "randomized_full_state_violation_probability": 0.0,
+      "randomized_noisy_gross_voi_usd_proxy": 0.0019527754616844306,
+      "randomized_full_state_gain_usd_proxy": 0.0034979428303066433,
+      "ordering_validated_on_case": true
+    }
+  ]
+}

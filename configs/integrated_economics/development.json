@@ -1,0 +1,51 @@
+{
+  "run_id": "INTEG-01-development-20261211",
+  "data_file": "results/open_agent_traces/workflows.jsonl",
+  "heldout_metadata": "results/site_scaling_corrected_20261211/metadata.json",
+  "maximum_workflows": 12,
+  "maximum_nodes": 5,
+  "deadline_factor": 1.15,
+  "arrival_rate_per_second": 0.0,
+  "chance_limit": 0.10,
+  "inspection_fee_usd_proxy": 0.0005,
+  "model": {
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_revision": "not_pinned",
+    "quality_class": "llama-3.1-8b-instruct",
+    "precision": "fp8",
+    "minimum_vram_gb": 8,
+    "recommended_vram_gb": 16,
+    "max_context_tokens": 8192
+  },
+  "gpu_endpoint": {
+    "endpoint_id": "synthetic-l4-scenario",
+    "mode": "self_hosted",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_revision": "not_pinned",
+    "precision": "fp8",
+    "gpu_memory_gb": 24,
+    "hourly_instance_usd": 0.706832276,
+    "billing_mode": "gpu_second",
+    "prefill_tokens_per_second": 6000.0,
+    "decode_tokens_per_second": 40.0,
+    "ttft_overhead_seconds": 0.05
+  },
+  "state_scenarios": [
+    {"name": "nominal", "probability": 0.80, "gpu_available": true, "throughput_multiplier": 1.0},
+    {"name": "congested", "probability": 0.15, "gpu_available": true, "throughput_multiplier": 0.30},
+    {"name": "unavailable", "probability": 0.05, "gpu_available": false, "throughput_multiplier": 1.0}
+  ],
+  "observation_likelihood": [
+    [0.80, 0.10, 0.05],
+    [0.15, 0.80, 0.10],
+    [0.05, 0.10, 0.85]
+  ],
+  "provenance": {
+    "api_costs_tokens_and_service_times": "Observed in OAT workflow trace; API model mix is GPT-4o and Claude 3.5 Sonnet.",
+    "gpu_model_memory_and_hourly_price": "L4/reference configuration inputs; the model revision is unpinned and price is a dated public list-price reference.",
+    "gpu_prefill_decode_rates_and_state_probabilities": "Synthetic scenario inputs, not benchmark measurements.",
+    "state_observations": "Synthetic likelihood matrix; no infrastructure telemetry calibration.",
+    "quality_comparison": "Not equivalent or validated: local Llama 3.1 8B vs trace API-model mixture.",
+    "gpu_billing": "Hourly list price converted into a per-request GPU-second cost proxy; not asserted to match provider billing."
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0012112048086751494,
+    "mean_gross_voi_usd_proxy": 6.484214032135276e-05,
+    "mean_net_voi_usd_proxy": -0.00043515785967864726,
+    "workflows_with_positive_gross_voi": 10,
+    "mean_placement_switch_probability": 0.15
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.00023522173814576638,
+    "mean_gross_voi_usd_proxy": 0.0,
+    "mean_net_voi_usd_proxy": -0.0005,
+    "workflows_with_positive_gross_voi": 0,
+    "mean_placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0,
+    "mean_gross_voi_usd_proxy": 2.168404344971009e-19,
+    "mean_net_voi_usd_proxy": -0.0004999999999999998,
+    "workflows_with_positive_gross_voi": 0,
+    "mean_placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.003633614426025447,
+    "mean_gross_voi_usd_proxy": 0.0018800258305942056,
+    "mean_net_voi_usd_proxy": 0.0013800258305942056,
+    "workflows_with_positive_gross_voi": 12,
+    "mean_placement_switch_probability": 0.32625
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0007056652144372994,
+    "mean_gross_voi_usd_proxy": 1.0215077315839038e-05,
+    "mean_net_voi_usd_proxy": -0.000489784922684161,
+    "workflows_with_positive_gross_voi": 5,
+    "mean_placement_switch_probability": 0.10208333333333332
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0,
+    "mean_gross_voi_usd_proxy": 0.0,
+    "mean_net_voi_usd_proxy": -0.0005,
+    "workflows_with_positive_gross_voi": 0,
+    "mean_placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.005095753652559006,
+    "mean_gross_voi_usd_proxy": 0.003173597153283294,
+    "mean_net_voi_usd_proxy": 0.002673597153283294,
+    "workflows_with_positive_gross_voi": 12,
+    "mean_placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0014113304288745983,
+    "mean_gross_voi_usd_proxy": 0.0005943435645691939,
+    "mean_net_voi_usd_proxy": 9.434356456919394e-05,
+    "workflows_with_positive_gross_voi": 12,
+    "mean_placement_switch_probability": 0.35124999999999995
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_count": 12,
+    "mean_evpi_usd_proxy": 0.0,
+    "mean_gross_voi_usd_proxy": 5.421010862427522e-19,
+    "mean_net_voi_usd_proxy": -0.0004999999999999995,
+    "workflows_with_positive_gross_voi": 0,
+    "mean_placement_switch_probability": 0.0
+  }
+]

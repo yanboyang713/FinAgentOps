@@ -1,0 +1,31 @@
+{
+  "captured_utc": "2026-12-11T16:03:02.288736+00:00",
+  "source_revision": "337b2ace32dc2ceabed06e3ce41e75249f38e44b",
+  "artifacts": {
+    "cost_violation_matrices.json": {
+      "sha256": "edf7ad5e1a8513736d20f093056dd7163a0396700de4e29afd69ce94f55046ed",
+      "bytes": 497983
+    },
+    "finite_horizon_crosscheck.json": {
+      "sha256": "d4ff501c745d80ef418674a28a5141cbbbaec8ee6d9afa4ce7c1943d981e8752",
+      "bytes": 642
+    },
+    "manifest.json": {
+      "sha256": "d80482a3ce991663ba8ea8da3e5d037a9ef01c8de03a321b6af9ba9a71ce4412",
+      "bytes": 1539
+    },
+    "randomized_shared_chance_policies.json": {
+      "sha256": "e59dffdf273461630b246c9ddd495cdf759b18c91d669226b938329c545980ce",
+      "bytes": 7756
+    },
+    "risk_neutral_switch_probability.json": {
+      "sha256": "2a9cf37f8154eb768ca2310c7047308ae1931e365aa15a58178d38883ce640d5",
+      "bytes": 8638
+    },
+    "workflow_voi.json": {
+      "sha256": "2d6bf5f9381a85ea4ea53fdc6128e5a9493e4adacb44c5abfedab88d2e9da33f",
+      "bytes": 22011
+    }
+  },
+  "note": "Hashes identify the final corrected output files. The generator manifest records dirty source/config/data hashes; this file does not assert that the source tree was clean."
+}

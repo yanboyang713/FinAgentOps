@@ -1,0 +1,36 @@
+{
+  "run_id": "INTEG-01-preregistered-synthetic-sensitivity",
+  "source_revision": "337b2ace32dc2ceabed06e3ce41e75249f38e44b",
+  "data_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "selected_workflows": [
+    "academic-paper-review/run-0001",
+    "content-generation/run-0001",
+    "market-research/run-0000",
+    "customer-support-triage/run-0000",
+    "ecommerce-product-enrichment/run-0000",
+    "financial-analysis/run-0000",
+    "legal-document-analysis/run-0000",
+    "code-review-pipeline/run-0000",
+    "data-pipeline-debugging/run-0000",
+    "incident-response/run-0002",
+    "academic-paper-review/run-0003",
+    "content-generation/run-0002"
+  ],
+  "grid": {
+    "congestion_probability": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "throughput_multiplier": [
+      0.15,
+      0.3,
+      0.6
+    ],
+    "unavailable_probability": 0.05
+  },
+  "state_action_evaluations": 7776,
+  "evidence": "trace-derived OAT workloads and costs; uncalibrated synthetic compute states/rates/observation channel",
+  "heldout_records_used": 0
+}

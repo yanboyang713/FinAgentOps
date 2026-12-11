@@ -1,0 +1,1082 @@
+[
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0015249223632780862,
+    "gross_voi_usd_proxy": 9.165529206864483e-05,
+    "net_voi_usd_proxy": -0.0004083447079313552,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0014024679906886432,
+    "gross_voi_usd_proxy": 0.00010800178216442691,
+    "net_voi_usd_proxy": -0.0003919982178355731,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0014020810114133957,
+    "gross_voi_usd_proxy": 7.413732028094602e-05,
+    "net_voi_usd_proxy": -0.000425862679719054,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00047273331139938276,
+    "gross_voi_usd_proxy": 8.207508797790017e-06,
+    "net_voi_usd_proxy": -0.00049179249120221,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0003008993953994444,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0007206773727970375,
+    "gross_voi_usd_proxy": 5.1243468588133e-05,
+    "net_voi_usd_proxy": -0.000448756531411867,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0006296786767538273,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0013569083845728401,
+    "gross_voi_usd_proxy": 3.517646853409828e-05,
+    "net_voi_usd_proxy": -0.00046482353146590173,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0011972896065719132,
+    "gross_voi_usd_proxy": 6.111423557291808e-05,
+    "net_voi_usd_proxy": -0.00043888576442708193,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0018354539189116056,
+    "gross_voi_usd_proxy": 0.00016690781089180075,
+    "net_voi_usd_proxy": -0.00033309218910819926,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.001308562042273951,
+    "gross_voi_usd_proxy": 3.158106361289721e-05,
+    "net_voi_usd_proxy": -0.0004684189363871028,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0023827836300416676,
+    "gross_voi_usd_proxy": 0.00015008073334457812,
+    "net_voi_usd_proxy": -0.0003499192666554219,
+    "placement_switch_probability": 0.18
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.00030236358243083267,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0002622009649933636,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0002042454458427781,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 6.20779393205248e-05,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 1.711994328441359e-05,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00013212497001935213,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 7.621377152305583e-05,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0003137384105866359,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.00023052194265401216,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.00044202664123265366,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.00026985829147268495,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0005101689543888892,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 8.673617379884035e-19,
+    "net_voi_usd_proxy": -0.0004999999999999991,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 1.734723475976807e-18,
+    "net_voi_usd_proxy": -0.0004999999999999983,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.05,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0045747670898342585,
+    "gross_voi_usd_proxy": 0.0023223170551441245,
+    "net_voi_usd_proxy": 0.0018223170551441245,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.004207403972065926,
+    "gross_voi_usd_proxy": 0.0021652675872361037,
+    "net_voi_usd_proxy": 0.0016652675872361037,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0042062430342401855,
+    "gross_voi_usd_proxy": 0.0018995390605434266,
+    "net_voi_usd_proxy": 0.0013995390605434266,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0014181999341981483,
+    "gross_voi_usd_proxy": 0.0006090282142984706,
+    "net_voi_usd_proxy": 0.00010902821429847062,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0009026981861983327,
+    "gross_voi_usd_proxy": 0.00027554636847546606,
+    "net_voi_usd_proxy": -0.00022445363152453395,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0021620321183911115,
+    "gross_voi_usd_proxy": 0.0011042409051766969,
+    "net_voi_usd_proxy": 0.0006042409051766969,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0018890360302614819,
+    "gross_voi_usd_proxy": 0.0006834411865312669,
+    "net_voi_usd_proxy": 0.0001834411865312669,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.004070725153718518,
+    "gross_voi_usd_proxy": 0.0023252522982479644,
+    "net_voi_usd_proxy": 0.0018252522982479644,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0035918688197157413,
+    "gross_voi_usd_proxy": 0.0018761619370910344,
+    "net_voi_usd_proxy": 0.0013761619370910344,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0055063617567348115,
+    "gross_voi_usd_proxy": 0.0032583224134302338,
+    "net_voi_usd_proxy": 0.0027583224134302337,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.003925686126821851,
+    "gross_voi_usd_proxy": 0.002075346387578102,
+    "net_voi_usd_proxy": 0.001575346387578102,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0071483508901249975,
+    "gross_voi_usd_proxy": 0.0039658465533775784,
+    "net_voi_usd_proxy": 0.0034658465533775784,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0009070907472924997,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0007866028949800926,
+    "gross_voi_usd_proxy": 3.7574054947746294e-05,
+    "net_voi_usd_proxy": -0.0004624259450522537,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0006127363375283343,
+    "gross_voi_usd_proxy": 1.8711115487532112e-05,
+    "net_voi_usd_proxy": -0.0004812888845124679,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00018623381796157397,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 5.1359829853240765e-05,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0003963749100580555,
+    "gross_voi_usd_proxy": 5.223709109607351e-06,
+    "net_voi_usd_proxy": -0.0004947762908903927,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00022864131456916664,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0009412152317599069,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0006915658279620374,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0013260799236979627,
+    "gross_voi_usd_proxy": 3.849424005389519e-05,
+    "net_voi_usd_proxy": -0.0004615057599461048,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0008095748744180557,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0015305068631666658,
+    "gross_voi_usd_proxy": 2.257780819128752e-05,
+    "net_voi_usd_proxy": -0.0004774221918087125,
+    "placement_switch_probability": 0.24499999999999997
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.15,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.006171444840986433,
+    "gross_voi_usd_proxy": 0.0036661847333170974,
+    "net_voi_usd_proxy": 0.0031661847333170974,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.005889750408414369,
+    "gross_voi_usd_proxy": 0.0036492260863765606,
+    "net_voi_usd_proxy": 0.0031492260863765606,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.006702286456380723,
+    "gross_voi_usd_proxy": 0.004208135399990718,
+    "net_voi_usd_proxy": 0.0037081353999907176,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0023550456299939538,
+    "gross_voi_usd_proxy": 0.0014854155082041675,
+    "net_voi_usd_proxy": 0.0009854155082041675,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.001766580128316611,
+    "gross_voi_usd_proxy": 0.0011022106288868113,
+    "net_voi_usd_proxy": 0.0006022106288868113,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.003016275242916629,
+    "gross_voi_usd_proxy": 0.0018562283682333341,
+    "net_voi_usd_proxy": 0.0013562283682333341,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.003610385742225713,
+    "gross_voi_usd_proxy": 0.002310712736382646,
+    "net_voi_usd_proxy": 0.0018107127363826462,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.005302957592456168,
+    "gross_voi_usd_proxy": 0.0033860417877026767,
+    "net_voi_usd_proxy": 0.0028860417877026767,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0049877651600409145,
+    "gross_voi_usd_proxy": 0.003109231298667619,
+    "net_voi_usd_proxy": 0.002609231298667619,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0065678433066048685,
+    "gross_voi_usd_proxy": 0.004056718939640238,
+    "net_voi_usd_proxy": 0.003556718939640238,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.005444917976634538,
+    "gross_voi_usd_proxy": 0.0034306586125624552,
+    "net_voi_usd_proxy": 0.0029306586125624552,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.15,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.009333791345737145,
+    "gross_voi_usd_proxy": 0.005822401739435202,
+    "net_voi_usd_proxy": 0.0053224017394352015,
+    "placement_switch_probability": 0.9999999999999998
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0018141814945849995,
+    "gross_voi_usd_proxy": 0.0008258279418928687,
+    "net_voi_usd_proxy": 0.0003258279418928687,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0015732057899601852,
+    "gross_voi_usd_proxy": 0.0007155920254355852,
+    "net_voi_usd_proxy": 0.0002155920254355852,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0012254726750566668,
+    "gross_voi_usd_proxy": 0.00047876414924763293,
+    "net_voi_usd_proxy": -2.1235850752367082e-05,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00037246763592314793,
+    "gross_voi_usd_proxy": 0.00013012307851470277,
+    "net_voi_usd_proxy": -0.00036987692148529724,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0001027196597064811,
+    "gross_voi_usd_proxy": 3.032806078413254e-07,
+    "net_voi_usd_proxy": -0.0004996967193921587,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.000792749820116111,
+    "gross_voi_usd_proxy": 0.00036823786833669117,
+    "net_voi_usd_proxy": -0.00013176213166330884,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.00045728262913833327,
+    "gross_voi_usd_proxy": 9.556352913476195e-06,
+    "net_voi_usd_proxy": -0.0004904436470865238,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0018824304635198137,
+    "gross_voi_usd_proxy": 0.0007539190774875932,
+    "net_voi_usd_proxy": 0.0002539190774875932,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.001383131655924073,
+    "gross_voi_usd_proxy": 0.000604793682433491,
+    "net_voi_usd_proxy": 0.00010479368243349095,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0026521598473959254,
+    "gross_voi_usd_proxy": 0.0012428090354176767,
+    "net_voi_usd_proxy": 0.0007428090354176767,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0016191497488361115,
+    "gross_voi_usd_proxy": 0.0006258749783824881,
+    "net_voi_usd_proxy": 0.00012587497838248808,
+    "placement_switch_probability": 0.34249999999999997
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.3,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0030610137263333316,
+    "gross_voi_usd_proxy": 0.00137632130416028,
+    "net_voi_usd_proxy": 0.0008763213041602801,
+    "placement_switch_probability": 0.44749999999999995
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 1.734723475976807e-18,
+    "net_voi_usd_proxy": -0.0004999999999999983,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0001",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "market-research/run-0000",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 1.734723475976807e-18,
+    "net_voi_usd_proxy": -0.0004999999999999983,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "customer-support-triage/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 4.336808689942018e-19,
+    "net_voi_usd_proxy": -0.0004999999999999996,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "financial-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "legal-document-analysis/run-0000",
+    "pattern": "sequential",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "code-review-pipeline/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 1.734723475976807e-18,
+    "net_voi_usd_proxy": -0.0004999999999999983,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 8.673617379884035e-19,
+    "net_voi_usd_proxy": -0.0004999999999999991,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "incident-response/run-0002",
+    "pattern": "supervisor",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "academic-paper-review/run-0003",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  },
+  {
+    "congestion_probability": 0.3,
+    "congested_throughput_multiplier": 0.6,
+    "workflow_id": "content-generation/run-0002",
+    "pattern": "parallel",
+    "evpi_usd_proxy": 0.0,
+    "gross_voi_usd_proxy": 0.0,
+    "net_voi_usd_proxy": -0.0005,
+    "placement_switch_probability": 0.0
+  }
+]

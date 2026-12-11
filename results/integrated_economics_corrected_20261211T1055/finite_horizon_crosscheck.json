@@ -1,0 +1,22 @@
+{
+  "workflow_id": "academic-paper-review/run-0001",
+  "horizon": 1,
+  "state_transition": "identity",
+  "source": "cost_violation_matrices.json generated from OAT trace and synthetic compute scenario",
+  "decisions": [
+    {
+      "inspection_fee_usd_proxy": 0.0,
+      "optimal_value_usd_proxy": 0.011235341825699817,
+      "inspect": null,
+      "action_index_if_no_inspection": 31,
+      "expected_inspections": 0.0
+    },
+    {
+      "inspection_fee_usd_proxy": 0.0005,
+      "optimal_value_usd_proxy": 0.011235341825699817,
+      "inspect": null,
+      "action_index_if_no_inspection": 31,
+      "expected_inspections": 0.0
+    }
+  ]
+}

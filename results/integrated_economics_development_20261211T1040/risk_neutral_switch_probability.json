@@ -1,0 +1,122 @@
+[
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "no_information_action": "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+      "signal_1": "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+      "signal_2": "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "content-generation/run-0001",
+    "no_information_action": "route:run-0001-inv-split=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0001-inv-split=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+      "signal_1": "route:run-0001-inv-split=api,run-0001-inv-worker_b=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+      "signal_2": "route:run-0001-inv-split=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.245
+  },
+  {
+    "workflow_id": "market-research/run-0000",
+    "no_information_action": "route:run-0000-inv-split=gpu,run-0000-inv-worker_a=gpu,run-0000-inv-worker_b=gpu,run-0000-inv-worker_c=gpu,run-0000-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-split=gpu,run-0000-inv-worker_a=gpu,run-0000-inv-worker_b=gpu,run-0000-inv-worker_c=gpu,run-0000-inv-aggregate=gpu",
+      "signal_1": "route:run-0000-inv-split=api,run-0000-inv-worker_a=api,run-0000-inv-worker_b=gpu,run-0000-inv-worker_c=gpu,run-0000-inv-aggregate=gpu",
+      "signal_2": "route:run-0000-inv-split=gpu,run-0000-inv-worker_a=gpu,run-0000-inv-worker_b=gpu,run-0000-inv-worker_c=gpu,run-0000-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.245
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "no_information_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_1": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_2": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "ecommerce-product-enrichment/run-0000",
+    "no_information_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_1": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_2": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "financial-analysis/run-0000",
+    "no_information_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_1": "route:run-0000-inv-research=api,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_2": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.245
+  },
+  {
+    "workflow_id": "legal-document-analysis/run-0000",
+    "no_information_action": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_1": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+      "signal_2": "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "no_information_action": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+      "signal_1": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+      "signal_2": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "data-pipeline-debugging/run-0000",
+    "no_information_action": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+      "signal_1": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+      "signal_2": "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "incident-response/run-0002",
+    "no_information_action": "route:run-0002-inv-plan=gpu,run-0002-inv-research_task=gpu,run-0002-inv-code_task=gpu,run-0002-inv-review_task=gpu,run-0002-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0002-inv-plan=gpu,run-0002-inv-research_task=gpu,run-0002-inv-code_task=gpu,run-0002-inv-review_task=gpu,run-0002-inv-aggregate=gpu",
+      "signal_1": "route:run-0002-inv-plan=api,run-0002-inv-research_task=gpu,run-0002-inv-code_task=gpu,run-0002-inv-review_task=gpu,run-0002-inv-aggregate=gpu",
+      "signal_2": "route:run-0002-inv-plan=gpu,run-0002-inv-research_task=gpu,run-0002-inv-code_task=gpu,run-0002-inv-review_task=gpu,run-0002-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.245
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "no_information_action": "route:run-0003-inv-split=gpu,run-0003-inv-worker_b=gpu,run-0003-inv-worker_a=gpu,run-0003-inv-worker_c=gpu,run-0003-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0003-inv-split=gpu,run-0003-inv-worker_b=gpu,run-0003-inv-worker_a=gpu,run-0003-inv-worker_c=gpu,run-0003-inv-aggregate=gpu",
+      "signal_1": "route:run-0003-inv-split=gpu,run-0003-inv-worker_b=gpu,run-0003-inv-worker_a=gpu,run-0003-inv-worker_c=gpu,run-0003-inv-aggregate=gpu",
+      "signal_2": "route:run-0003-inv-split=gpu,run-0003-inv-worker_b=gpu,run-0003-inv-worker_a=gpu,run-0003-inv-worker_c=gpu,run-0003-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.0
+  },
+  {
+    "workflow_id": "content-generation/run-0002",
+    "no_information_action": "route:run-0002-inv-split=gpu,run-0002-inv-worker_a=gpu,run-0002-inv-worker_c=gpu,run-0002-inv-worker_b=gpu,run-0002-inv-aggregate=gpu",
+    "action_by_signal": {
+      "signal_0": "route:run-0002-inv-split=gpu,run-0002-inv-worker_a=gpu,run-0002-inv-worker_c=gpu,run-0002-inv-worker_b=gpu,run-0002-inv-aggregate=gpu",
+      "signal_1": "route:run-0002-inv-split=gpu,run-0002-inv-worker_a=api,run-0002-inv-worker_c=gpu,run-0002-inv-worker_b=gpu,run-0002-inv-aggregate=gpu",
+      "signal_2": "route:run-0002-inv-split=gpu,run-0002-inv-worker_a=gpu,run-0002-inv-worker_c=gpu,run-0002-inv-worker_b=gpu,run-0002-inv-aggregate=gpu"
+    },
+    "risk_neutral_placement_switch_probability": 0.245
+  }
+]

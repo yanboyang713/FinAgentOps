@@ -1,0 +1,32 @@
+{
+  "run_id": "INTEG-01-development-20261211",
+  "source_revision": "337b2ace32dc2ceabed06e3ce41e75249f38e44b",
+  "data_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "config_sha256": "70177e510aad1bb33060e2ddcadbf5180b3960f81d08a9fd3c4aae8ccaf4f6da",
+  "heldout_id_count": 15,
+  "development_population": 388,
+  "eligible_development_population": 370,
+  "excluded_zero_output_workflows": 18,
+  "selected_workflows": [
+    "run-0001",
+    "run-0001",
+    "run-0000",
+    "run-0000",
+    "run-0000",
+    "run-0000",
+    "run-0000",
+    "run-0000",
+    "run-0000",
+    "run-0002",
+    "run-0003",
+    "run-0002"
+  ],
+  "selected_workflow_count": 12,
+  "state_count": 3,
+  "max_actions": 32,
+  "total_state_action_evaluations": 864,
+  "python": "3.14.10",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "evidence_status": "trace-ledger inputs + uncalibrated synthetic GPU/uncertainty scenario",
+  "quality_equivalence": false
+}

@@ -1,0 +1,62 @@
+{
+  "starting_checkpoint": "337b2ace32dc2ceabed06e3ce41e75249f38e44b",
+  "source_revision_was_dirty": true,
+  "current_source_hashes": {
+    "src/finagentops/simulation/workload_economics.py": "6bd071e1e664c7d746962b6de3852ac4b4e7e66197aa6efed26d607d2e306448",
+    "scripts/generate_workload_economic_instances.py": "fca9c2e74d19c73d517d8a3a4883a456a9b01e3af91fb71c27eeb3761a818e25",
+    "scripts/run_workload_economic_sensitivity.py": "a4b26e9ba37f9277bd39fc4f975eb0885d4acc9c7ce0c1649b596947ad0fb31f",
+    "scripts/check_integrated_dp_crosscheck.py": "a9fb2da116b5f7ffb3d9988606a72cd0695149ebd5dfba3ead78c87d0c677d3e",
+    "scripts/analyze_generated_chance_policies.py": "15ab421d5a3417d48e72864f6e28d90a4c747aa044fad7447d4aeee62470534e",
+    "tests/test_workload_economics.py": "006d6423cb60aa227cc650a524783eef4555f8a6379e1312b3e3251f9c999174",
+    "configs/integrated_economics/development.json": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6"
+  },
+  "selected_workflows": [
+    "academic-paper-review/run-0001",
+    "content-generation/run-0001",
+    "market-research/run-0000",
+    "customer-support-triage/run-0000",
+    "ecommerce-product-enrichment/run-0000",
+    "financial-analysis/run-0000",
+    "legal-document-analysis/run-0000",
+    "code-review-pipeline/run-0000",
+    "data-pipeline-debugging/run-0000",
+    "incident-response/run-0002",
+    "academic-paper-review/run-0003",
+    "content-generation/run-0002"
+  ],
+  "output_hashes": [
+    {
+      "path": "results/integrated_economics_development_20261211T1040/cost_violation_matrices.json",
+      "sha256": "668d03bfbb82ba1482c749472fa37fa9d56ee96f39f524258ab122741af21aa8"
+    },
+    {
+      "path": "results/integrated_economics_development_20261211T1040/finite_horizon_crosscheck.json",
+      "sha256": "d4ff501c745d80ef418674a28a5141cbbbaec8ee6d9afa4ce7c1943d981e8752"
+    },
+    {
+      "path": "results/integrated_economics_development_20261211T1040/manifest.json",
+      "sha256": "cc142ef76916a0bdcbf21c071ffbfcf8fc9ad2996831af54925de16186075eeb"
+    },
+    {
+      "path": "results/integrated_economics_development_20261211T1040/randomized_shared_chance_policies.json",
+      "sha256": "d9d18a67de388aca0580735786c3a3284d34ff08ac2951a3e9ece8ed0faa38be"
+    },
+    {
+      "path": "results/integrated_economics_development_20261211T1040/workflow_voi.json",
+      "sha256": "daf4d5574ea625c41684c6ce202f2390adda335c2d341df1b0d5765bdd8262e3"
+    },
+    {
+      "path": "results/integrated_economics_sensitivity_20261211T1045/manifest.json",
+      "sha256": "837f2fed128799ff7c33bba28e98c1b8605ba6c8162cf440201f0a4a47aea28b"
+    },
+    {
+      "path": "results/integrated_economics_sensitivity_20261211T1045/sensitivity_cells.json",
+      "sha256": "0b5578d1c92ba539cfe9951cf43f9c2d334b75794f338636396a98f7675427eb"
+    },
+    {
+      "path": "results/integrated_economics_sensitivity_20261211T1045/workflow_sensitivity.json",
+      "sha256": "3122a52afb9128a7ded6e2a33a0d5e05fefbef511da3851fed39dc6c98d5a186"
+    }
+  ],
+  "note": "Workflow-derived matrices were first generated before the final queue-overload regression was added; that code path is unused by the declared zero-arrival-rate configuration. Base output manifest had run-only IDs; this supplement records unambiguous domain/run IDs."
+}
