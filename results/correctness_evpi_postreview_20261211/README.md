@@ -1,0 +1,3 @@
+# Exact three-site correctness and information audit
+
+This audit enumerates all independent link and site-availability states and all 3-site placements for the listed small workflows. `candidate_voi.csv` reports one-step exact posterior score VOI for every physical link. Network EVPI reveals all link states while retaining site availability uncertainty; full-state EVPI also reveals site availability. `full_state_pi_expected_cost_usd` is a state-wise feasible recourse benchmark; it is the maximum under the ex-ante chance allowance only when the strict-feasibility diagnostic is true. All values are exact for the finite synthetic prior and current cost model, not provider data.

@@ -1,0 +1,37 @@
+{
+  "artifact": "BLIS CPU smoke run; simulator output, not a measured GPU result",
+  "limitations": [
+    "Five requests only; point output has no useful uncertainty estimate.",
+    "Token lengths and arrival schedule are synthetic fixed inputs, not Azure trace replay.",
+    "The H200 hardware profile is simulated; no GPU was present and no physical performance was measured.",
+    "No held-out validation against a physical H200 or independently measured latency dataset was conducted.",
+    "This demonstrates successful CPU execution of the external CLI only; it is not a FinAgentOps cost/placement experiment."
+  ],
+  "metrics": {
+    "e2e_mean_ms": 405.36,
+    "output_tok_s": 3.9598706706238973,
+    "request_throughput": 0.12374595845699679,
+    "tpot_mean_ms": 11.959,
+    "ttft_mean_ms": 34.631
+  },
+  "run": {
+    "arrival_rate_per_second": 0.1,
+    "host_reported_cpus": "4",
+    "input_tokens_each": 128,
+    "output_tokens_each": 32,
+    "reported_wall_clock_seconds": 0.108733132,
+    "requests": 5,
+    "result_sha256": "6fcde7366a5473d6419983eb3e6f810fc6b92c2646bd1e3e24b677636b35db09",
+    "scenario": "llama-3.1-70b-instruct-h200-tp4-4node.yaml",
+    "seed": 6111
+  },
+  "source": {
+    "binary_sha256": "8442b03151a4869845ba826974ec13a18526ed20e7e7c561b4e97ee655ce4446",
+    "build_command": "go build -buildvcs=false -o blis .",
+    "go_version": "go1.27.5-X:nodwarf5 linux/amd64",
+    "release": "v0.24.2",
+    "repository": "https://github.com/inference-sim/inference-sim",
+    "source_archive_sha256": "07762a18e1b327ef84261334583ea9431ac55a6be5ceb1a2dd03cd244bc2bca8",
+    "source_archive_url": "https://codeload.github.com/inference-sim/inference-sim/tar.gz/refs/tags/v0.24.2"
+  }
+}

@@ -40,3 +40,13 @@ cloudsim-fullmesh/target/
 # Downloaded raw OAT files; the pinned revision and license metadata are retained
 # in the repository and the dataset can be reconstructed with the documented command.
 data/raw/open-agent-traces/ocel/
+
+# Re-fetchable public LLM traces and benchmark source files. Their URLs,
+# licenses, checksums, and derived summaries are recorded in research docs.
+data/raw/azure_llm_2023/*.csv
+data/raw/mlperf_v5_1/*.json
+data/raw/mlperf_v5_1/details/*.txt
+
+# Bounded public FreeInference agent-trace samples; do not commit identifiers.
+# The rows endpoint is not revision-pinned; retain the local hash-described input.
+data/raw/freeinference_agentic_trace/

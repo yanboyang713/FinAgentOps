@@ -1,0 +1,130 @@
+{
+  "dataset": "harvardMadsys/freeinference_agentic_trace",
+  "dataset_paper_url": "https://doi.org/10.5281/zenodo.23903440",
+  "dataset_revision": "f65ece8f88f53e3d4e86766b565b8bc3f79344b1",
+  "dataset_revision_note": "Hub metadata commit observed during acquisition; the dataset-server rows endpoint does not expose a revision parameter. The raw preview SHA-256 pins the analyzed bytes.",
+  "evidence_type": "bounded preview from the published production agent-serving trace; descriptive schema audit only",
+  "generated_utc": "2026-12-11T10:55:19.482521+00:00",
+  "license": "CC-BY-4.0",
+  "limitations": [
+    "This is the first 100 returned session rows from one week split, not a random or representative sample.",
+    "The published trace reports application/provider response latency and TTFT, not GPU execution time or a separate queue-delay measurement.",
+    "Provider identifiers are anonymized and infrastructure/GPU configuration is not joined to these request records.",
+    "Separate FreeInference GPU telemetry has not been linked to these sessions; do not join without shared identifiers and verified temporal alignment.",
+    "No statistical or population inference is made from this schema preview."
+  ],
+  "observed_preview": {
+    "day_counts_in_top_level_sessions": {
+      "2026-05-17": 25,
+      "2026-05-18": 14,
+      "2026-05-19": 8,
+      "2026-05-20": 17,
+      "2026-05-21": 15,
+      "2026-05-22": 16,
+      "2026-05-23": 5
+    },
+    "distinct_anonymized_provider_label_count": 6,
+    "distinct_model_label_count": 5,
+    "duplicate_session_id_occurrence_count": 0,
+    "finish_reason_counts": {
+      "length": 1,
+      "stop": 1181,
+      "tool_calls": 9147
+    },
+    "invalid_or_incomplete_duration_pair_count": 0,
+    "invalid_timestamp_value_count": 0,
+    "invalid_token_value_count": 0,
+    "max_overlapping_observed_requests": 3,
+    "provider_cached_tokens_r7": {
+      "p50": 85920.0,
+      "p90": 141592.30000000002,
+      "p95": 169290.84999999977,
+      "p99": 192229.11999999988
+    },
+    "provider_completion_tokens_r7": {
+      "p50": 126.0,
+      "p90": 643.2000000000007,
+      "p95": 1055.6000000000004,
+      "p99": 2501.6799999999876
+    },
+    "provider_prompt_tokens_r7": {
+      "p50": 89849.0,
+      "p90": 141100.80000000005,
+      "p95": 168454.60000000003,
+      "p99": 193156.47999999998
+    },
+    "recursive_session_count_by_depth": {
+      "0": 100,
+      "1": 19
+    },
+    "request_count_including_nested_subagents": 10329,
+    "request_duration_ms_r7": {
+      "p50": 7652.0,
+      "p90": 20901.40000000001,
+      "p95": 31592.600000000006,
+      "p99": 63340.15999999939
+    },
+    "request_start_interarrival_ms_r7": {
+      "p50": 11140.5,
+      "p90": 50168.10000000008,
+      "p95": 126945.20000000001,
+      "p99": 867123.7699999985
+    },
+    "request_start_time_ms_min_max": [
+      1778977459236.0,
+      1779566188173.0
+    ],
+    "session_id_occurrence_count": 119,
+    "tool_call_count_including_nested_subagents": 10948,
+    "tool_category_counts": {
+      "*Build/Test": 83,
+      "*File Ops": 1079,
+      "*Git/VCS": 95,
+      "*Interpreter": 1163,
+      "*Network": 1630,
+      "*Packages": 52,
+      "*Search": 796,
+      "*Wait/Poll": 775,
+      "Ask User": 48,
+      "Browser": 132,
+      "Edit": 732,
+      "MCP": 32,
+      "Other": 1671,
+      "Read": 2399,
+      "Subagent": 22,
+      "Write": 239
+    },
+    "tool_latency_ms_r7": {
+      "p50": 3573.0,
+      "p90": 27688.0,
+      "p95": 40358.0,
+      "p99": 264052.3999999967
+    },
+    "top_level_harness_counts": {
+      "cline": 15,
+      "hermes": 16,
+      "kilo": 40,
+      "opencode": 24,
+      "pi": 5
+    },
+    "ttft_missing_request_count": 2,
+    "ttft_ms_r7": {
+      "p50": 6499.0,
+      "p90": 15536.8,
+      "p95": 22384.399999999998,
+      "p99": 44719.059999999976
+    },
+    "unique_session_id_count": 119
+  },
+  "schema_version": 1,
+  "source_api": "https://datasets-server.huggingface.co/rows?dataset=harvardMadsys%2Ffreeinference_agentic_trace&config=traces&split=week_2026_05_17&offset=0&length=100",
+  "source_preview": {
+    "input_sha256": "1ca6285f73ac9ce778c0925fa311b4993f9e5bae3786ddf051cec1e80aab5207",
+    "partial_response": false,
+    "requested_length": 100,
+    "requested_offset": 0,
+    "returned_top_level_sessions": 100,
+    "rows_per_page_reported": 100,
+    "week_split_rows_reported": 106
+  }
+}

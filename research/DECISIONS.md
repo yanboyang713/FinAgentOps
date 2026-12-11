@@ -2,6 +2,24 @@
 
 Durable choices are recorded here. New entries should include a date, rationale/evidence, alternatives considered, and consequences. This complements the evolving research plan and iteration log rather than copying them.
 
+## D-029 — Separate branchwise score deltas from certified expected-cost EVPI (2026-12-11)
+
+- **Decision:** For risk-neutral policy comparison, apply one chance constraint to total ex-ante violation probability across signal outcomes. Branchwise posterior score deltas are not EVPI. A full-state expected-cost recourse result may be identified with deterministic perfect-information EVPI only when the pointwise cost-minimum policy is feasible under the shared chance constraint and the prior action is feasible. The corrected certificate passes at all tested penalties, including zero. For genuinely noisy signals under chance constraints, deterministic PI is not necessarily an upper bound because signal noise can randomize the action; compare randomized policy classes or use the noiseless-partition special case. A finite randomized LP oracle is implemented and tested. Coherent CVaR/risk-score policy value remains open.
+- **Reason:** Posterior-by-posterior constraints can exclude a prior-feasible action after a rare observation, violating policy-set inclusion. Separately, a finite counterexample shows a noisy deterministic signal policy with cost 1.4 and violation 0.10 while deterministic full-state recourse costs 2; the signal's randomness acts as a lottery. A randomized full-state policy can emulate it, restoring Blackwell inclusion.
+- **Consequence:** Current-source reruns label branchwise outputs as `posterior_score_reduction`. On the 15-workflow/three-topology cohort, certified deterministic full-state EVPI is $0.00006330 at zero penalty (95% workflow-cluster CI [$0.00004803,$0.00008134]) and $0.00001909 at the historical $0.05 penalty (95% CI [$0.00001784,$0.00002034]); both lie below a one-shot $0.0005 fee. These are finite synthetic-cohort results, not claims about recurring or noisy compute information. The $0/$0.05/$0.50/$5 sensitivity remains uncalibrated. Exact shared-chance noisy link-policy analysis is recorded separately.
+
+## D-030 — Separate noisy-signal policies from deterministic perfect-state recourse (2026-12-11)
+
+- **Decision:** Under a shared ex-ante chance constraint, deterministic perfect-information recourse is not a universal upper bound for policies with stochastic observation channels: use randomized policy ordering or a noiseless partition. However, if statewise pointwise-minimum-cost recourse is itself feasible, it attains an unconstrained cost lower bound and therefore bounds every signal/randomized policy over the same state/action cost table. Keep stochastic observation likelihood and execution randomization semantically distinct.
+- **Evidence:** Independent AGY review supplied a two-state noisy-signal counterexample. Codex independently encoded it and validated the LP against 150 two-branch and 120 three-branch/action vertex cases. A second partial AGY review found a three-action floating-point hull ordering bug and partial-budget residual risk; both were fixed and regression-tested. The corrected workload certificate checks prior feasibility and aggregate feasibility of pointwise cost-minimum recourse.
+- **Consequence:** The previous zero-penalty statement “certificate fails” is invalidated. The corrected certificate passes at penalty 0 with EVPI $0.00006330 (95% paired workflow-cluster bootstrap CI [$0.00004803,$0.00008134]) and at $0.05 with EVPI $0.00001909 (CI [$0.00001784,$0.00002034]). Since the sufficient pointwise-minimum certificate passes on the evaluated cost tables, these bounds apply to any information policy on those same tables; compute extensions with changed costs/actions and CVaR policy EVPI require new analyses. The $0/$0.05/$0.50/$5 charges are uncalibrated sensitivity values.
+
+## D-031 — Stabilize the randomized finite-policy oracle numerics (2026-12-11)
+
+- **Decision:** Use exact rational comparisons of represented binary64 risk/cost coefficients for convex-hull bend tests and marginal-slope ordering, stop immediately after a fractional budget edge, and validate returned branch probability mass. Do not infer robustness from tests with only two actions.
+- **Evidence:** Antigravity's partial static review produced a constructive near-collinear 3-action counterexample where rounded cross-products and slope divisions disagree, plus a division/multiplication residual example. Codex reproduced both through targeted regressions. The solver now compares slopes using `Fraction` and explicitly consumes the fractional residual. Tests additionally cover 120 seeded 3-signal/3-action fractional-risk models against product-simplex vertex/edge enumeration. Reproducible independent checks with 3 signals/4 actions are retained in `scripts/validate_randomized_policy_lp.py`; 500 cases (seed 20261211) and 20,000 (seed 20261213) passed under scale-relative tolerance `1e-9 max(|J|, cost_scale*1e-12)`. The intermediate 5,000-case run used a looser tolerance floor. Full AGY review timed out; disposition is partial.
+- **Consequence:** The randomized LP is exact in real arithmetic and its current implementation is validated on the stated regression/randomized finite cases, not all floating-point inputs. The solver returns an arithmetic error if branch masses violate invariants. Cost/risk coefficients are still accumulated in binary64, so this is not a formal machine-arithmetic proof for arbitrarily ill-conditioned inputs.
+
 ## D-001 — Research title and objective (2026-12-11)
 
 Adopt **FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds**. “Cost-optimal” denotes the minimization objective and is not a claim of global optimality. Preserve the narrower course paper and historical results. See the claim-evidence matrix for validated vs proposed scope.
@@ -45,3 +63,112 @@ MODEL-01 starts from checkpoint `e225be6699e886a634fa8157e15bcca20a2f221b` with 
 ## D-011 — Treat reserved-GPU/API break-even as cost-only arithmetic (2026-12-11)
 
 The development screen uses 388 traces after excluding the 15 locked held-out `(domain, run_id)` records. At the listed USD 0.706832276/hour `g2-standard-4` L4 price, the cost-only mean/median API bill implies ~58.4/~66.2 workflows per hour to equal one reserved instance-hour. This is deterministic arithmetic, not an experiment on a self-hosted deployment: model versions/quality differ, and throughput, queues, capacity, startup, SLA, fallback, and disk/network charges are absent. No capacity or cost recommendation follows. Compute-side EVPI remains unmeasured until uncertain compute states affect a measured cost or feasibility decision.
+
+## D-012 — Overnight CPU-only research budget and evidence separation (2026-12-11)
+
+Overnight work starts from clean `c47c7b4` at 07:04 UTC and stops by 14:00 UTC (09:00 EST), reserving the final 30 minutes for validation, report, manuscript build, and a local Git checkpoint. Maximum analysis budget is 5h30 local CPU wall time, no paid cloud, no GPU/CUDA attempts, and no held-out workload tuning. Public measurements are imported only with benchmark/model/hardware/workload metadata; Vidur or another simulator is adopted only after checking actual CPU-only dependencies and calibration requirements. Any finite-state workload-level EVPI experiment must label assumed parameters synthetic and use exact oracles on small cases. Do not push the final checkpoint absent a separate explicit request.
+
+## D-013 — Keep public workloads, GPU benchmark points, and simulated serving separate (2026-12-11)
+
+The Azure LLM traces are arrival/token-shape inputs only; MLPerf summary rows are externally reported aggregate throughput under benchmark-specific model, hardware, precision, software, and load settings. Do not combine the two into request-level GPU latency or infer per-request TTFT/TPOT from aggregate tokens/s. Treat Vidur and BLIS as candidate upstream serving simulators with fidelity scoped to their own validated domains; do not build another full serving DES until a pinned external engine has been evaluated. No public trace or simulator result currently establishes FinAgentOps compute-side EVPI.
+
+## D-014 — Use Markov belief prediction for recurring inspection (2026-12-11)
+
+The new exact finite-state DP is a development oracle for noisy current-state observations, Markov state drift, switching costs, and one optional inspection per execution. It optimizes action plus continuation value, not a myopic immediate placement. The static perfect-observation break-even identity (`H * EVPI_1`) is valid only for a fixed latent state, fixed repeated action, no informative execution feedback, no switching/provisioning/discounting, and a single perfect inspection; do not generalize linear amortization to drifting states. Current synthetic sweeps are exploratory and do not upgrade validated claims. Independent AGY review is pending quota reset.
+
+### D-015 — Bounded trace replay with an explicit synthetic deployment mapping (2026-12-11)
+
+The Azure 2023 trace contains arrivals and token lengths but no model or serving hardware. We will only use it as workload input to a pinned CPU simulator under a named synthetic deployment profile. The development check is limited to 500 chronological conversation requests, one fixed seed, and 120 seconds of simulator runtime. No held-out inference-performance claim, calibration, model-quality comparison, or Azure service reconstruction may be inferred from this run. Keep source trace and serving profile provenance separate.
+
+### D-016 — Use MLPerf detail logs as aggregate performance evidence, not request traces (2026-12-11)
+
+The official v5.1 result directories publish small LoadGen detail logs with aggregate query-latency and first-token/token-time percentiles, beyond the summary CSV/JSON. Extract those metrics for one L40S and one H100 result, preserving exact source hashes and run IDs. They do not expose request-level rows or queue decomposition and use different achieved loads/configurations. Treat each as a separate empirical profile; do not pool or use them to calibrate BLIS and then call the same profile held out. CPU budget for this source-only step: two logs under 250 KB total, standard-library parser/tests, no serving simulation or parameter tuning.
+
+### D-017 — Bound the exact recurrent DP with a predeclared horizon scaling run
+
+- **Decision:** Profile one fixed two-state/two-action/noisy-sensor Markov model at horizons 1–20, at most 3 seconds per horizon in an isolated child process. Record timeout, wall time, and peak resident memory; do not tune model parameters based on results.
+- **Reason:** The exact belief tree can grow exponentially with horizon. A bounded diagnostic is needed before proposing a scalable approximation.
+- **Limit:** This is implementation-level synthetic complexity evidence, not a general complexity proof, GPU workload result, or accuracy/quality claim.
+- **Owner/files:** Codex; `scripts/benchmark_finite_horizon_dp.py`, `results/information_dp_development_20261211/scalability_solver_timeout.json`.
+
+### D-018 — Prioritize public production traces but keep workload and infrastructure evidence separate
+
+- **Decision:** Audit the newly released FreeInference agentic trace and Chutes LLM serving trace as candidate recurring workload sources. For an initial parser/schema check, request at most 100 session rows from one FreeInference week and preserve only that bounded preview and derived metadata. Do not download the multi-gigabyte full datasets in this iteration.
+- **Reason:** The public traces report session structure, requests, tool calls, timestamps, model/provider labels, token counts, and some observed latency, which is closer to the workload than generated OAT. Chutes includes per-request TTFT; FreeInference includes agent-session structure. A separate FreeInference GPU telemetry dataset exists, but row-level joins to requests have not been established.
+- **Limits:** Preview rows are not a random/representative sample; agent-trace TTFT/E2E do not expose GPU utilization, serving queue decomposition, or infrastructure state. Anonymized provider/model labels and dataset-version dependence remain. Do not combine the trace with separate telemetry or use latency as a GPU service profile absent a valid join.
+- **Owner/files:** Codex; `src/finagentops/evaluation/public_dataset_trace_audit.py`, tests, `research/PUBLIC_INFERENCE_BENCHMARK_AUDIT.md`, and `results/public_benchmarks_development_20261211/freeinference_preview_summary.json`; raw sample is ignored under `data/raw/`.
+
+### D-019 — Treat raw trace content hash as the actual dataset-slice pin (2026-12-11)
+
+- **Decision:** Record the FreeInference Hub revision observed during acquisition, but identify the exact raw response SHA-256 as the analyzed-data pin. Do not describe the dataset-server query as revision-pinned.
+- **Reason:** The official `/rows` API documents dataset, config, split, offset, and length parameters and does not expose `revision`. A revision field in metadata alone does not prove which snapshot served the row response.
+- **Consequence:** Summary and docs explicitly distinguish Hub metadata commit from the content hash; reproduction means parsing the retained/refetched byte-identical response, not assuming the API returns the same rows later.
+
+### D-020 — Use Blackwell garbling only as a gross-VOI ordering result (2026-12-11)
+
+- **Decision:** Document and test that a one-period signal that Blackwell-dominates another has weakly greater gross expected-cost VOI when both face the same state/action-cost decision problem.
+- **Reason:** The decision maker can garble the more informative signal and emulate any policy based on the coarser signal, so the richer signal's feasible policy set includes the coarser one.
+- **Limit:** Sensor fees can reverse net-value ordering; this says nothing by itself about recurrent switching, dynamic constraints, or FinAgentOps novelty. The test is illustrative; generality follows from the stated policy-inclusion proof.
+
+### D-021 — Treat CICS as the primary theoretical comparator (2026-12-11)
+
+- **Decision:** Update the related-work and novelty boundary to include Chawla et al., *Combinatorial Selection with Costly Information* (SODA 2026, DOI 10.1137/1.9781611978971.26) as the closest general costly-information/combinatorial-selection framework identified to date.
+- **Reason:** CICS directly models information-acquisition protocols as MDPs and proves approximation composition results under matroid feasibility. This substantially overlaps the broad FinAgentOps objective.
+- **Candidate distinction, unproven:** FinAgentOps inspections reveal shared latent infrastructure components that affect multiple placement alternatives, and feasibility includes DAG, deadline/chance and risk structure. Establishing that this yields a nontrivial new formulation or guarantee remains future work; the current heuristic has no approximation bound.
+- **Consequence:** No novelty claim is cleared by the repository's literature count or by agent agreement; direct mathematical comparison and a result beyond the current DP/greedy composition remain required.
+
+### D-022 — Bound a recurrent myopic-versus-exact policy comparison (2026-12-11)
+
+- **Question:** Does current-epoch gross VOI stopping miss value from persistent-state information over a recurrent horizon, and how large is the gap in the existing exact two-state prototype?
+- **Preregistered model/budget:** Keep the already-declared two-state, two-action costs `((0,10),(6,0))`, unit switching cost, symmetric Markov persistence `{0.5,0.8,0.95,0.99}`, one binary signal accuracy `0.8`, fees `{0,0.5,2}`, and horizons `{1,3,5,7}` for 48 cells. CPU only; no Monte Carlo, held-out workload, or parameter tuning. Run exact belief DP and evaluate deterministic myopic inspection policy under the same latent Markov model. Stop at 60 CPU seconds.
+- **Comparison rule:** Myopic policy inspects at an epoch iff the best immediate gross VOI exceeds its fee, then chooses the current posterior-minimum action; it ignores continuation value when selecting sensors/actions, but is evaluated over the full horizon with exact belief recursion. Exact DP is an oracle only for this synthetic model. A gap is descriptive of policy classes, not an empirical cloud effect or a general approximation bound.
+- **Stop/interpretation:** If no reproducible gap appears, do not tune costs; record and move on. If a gap appears, show its construction and limitations and validate with unit tests; do not call it novel before comparison with the cited sequential/costly-information literature.
+
+### D-023 — Do not assume singleton information value is submodular (2026-12-11)
+
+- **Decision:** Keep exact joint-signal checks in the method-development plan; do not use singleton net-VOI as a universally safe screening rule for combinations of compute/network observations.
+- **Evidence:** A finite four-state example with two independent uniform bits and four state-guess actions has gross VOI 0.25 for either one-bit perfect observation and 0.75 for the pair. The second signal's marginal value rises from 0.25 to 0.50 after the first. With fee 0.30 each, either signal alone has -0.05 net value, while the pair has +0.15. The derivation is in `research/FINITE_HORIZON_INFORMATION_MODEL.md`, with an executable exact test.
+- **Scope:** This is a mathematical counterexample, not a novelty claim or an empirical assertion about infrastructure states. The current recurrent DP supports only one sensor per epoch and does not implement batch bundle acquisition.
+- **Next check:** When multiple real observation types are integrated, measure interaction on exact small infrastructure/state instances before selecting greedy screening or a multi-sensor algorithm.
+
+### D-024 — Use Markov mixing to bound stale one-shot information (2026-12-11)
+
+- **Decision:** Add a conservative, model-conditional stale-information VOI upper bound to the exact-model toolkit.
+- **Result:** For one noisy observation at time zero, a fixed finite risk-neutral cost table used at a later decision, no intervening actions/signals/feedback, and row-stochastic transition matrix `P`, lag-t gross VOI is bounded by `R B δ(P)^t`, where `R` is maximum within-action state-cost span, `B=E_Y[TV(b^Y,b)]`, and `δ(P)=max_{i,j}TV(P_i,P_j)`. The implementation computes these bounds; proof and symmetric-chain test are in the finite-horizon model note.
+- **Reason:** This gives a direct fee break-even upper bound and models expiration without assuming an observation is valid indefinitely. It also becomes vacuous for a static state (`δ=1`), consistent with linear amortization.
+- **Limits:** Does not apply as written with switching, intermediate observations/actions, feedback, nonstationary costs, CVaR, or chance constraints. The contraction inequality is standard; no novelty or infrastructure-calibration claim is made.
+
+### D-025 — Prioritize Frontier for the next CPU replay simulator audit (2026-12-11)
+
+- **Decision:** Do not replace the completed BLIS smoke/replay yet. Prioritize an audit of Frontier's released CPU execution and profile catalog for a future held-out comparison.
+- **Reason:** Its primary paper and repository document stateful agent requests, co-located/disaggregated inference, CPU replay on precompiled profiles, and GPU-dependent creation of new profiles. The current repository README lists H800 and RTX PRO 6000 full-feature profiles; the 24-row MLPerf registry includes an 8x RTX PRO 6000 Blackwell/Llama 3.1 8B result, but the result uses FP4/TensorRT and has no parsed query-level details here. This is a potential device-family comparison only; matched model/precision/software/workload evidence must be found first.
+- **Evidence boundary:** Frontier's reported H800 accuracy is author-reported and not independently checked. Frontier is a serving simulator, not a costly-information or workflow placement method. No code or result from it was run this iteration.
+- **Exit criterion:** Pin source and profile hashes; first audit Frontier profile metadata against the MLPerf RTX PRO 6000 row, and proceed only if hardware/model/precision/software/workload semantics can be aligned. Compare on an untouched external measurement and publish discrepancies before using outputs in FinAgentOps economics.
+
+### D-027 — Gate inspection on expected expenditure reduction (2026-12-11)
+
+- **Decision:** For the scalable simulator's economic inspection gate, define gross monetary VOI as current expected operating expenditure minus the signal-probability-weighted posterior expected operating expenditure. Keep the reduction in nested conditional mean/CVaR score as a separate risk-score diagnostic.
+- **Reason:** Conditional CVaR is convex in the loss distribution. Conditioning can reduce expected posterior CVaR for a fixed placement, even when expected monetary expenditure and placement are unchanged. A fee-funded score reduction is not necessarily cost saving and the current posterior-nested score is not an ex-ante coherent policy risk measure.
+- **Compatibility:** Preserve all historical outputs. Existing `gross_voi_score_usd`/terminal-score metrics remain score diagnostics. Corrected adaptive-policy development runs need a new result directory and must report score VOI, expected-cost VOI, switches, inspection expenditure, and realized cost separately.
+- **Limit:** This gate makes the inspection expenditure test monetary but does not resolve the simulator's risk preference, conditional chance-feasibility, solver approximation, or policy-level risk consistency. A future risk-aware acquisition policy needs an explicit ex-ante risk functional including the signal and fee.
+
+### D-028 — Treat failure-penalty levels as sensitivity scenarios, not calibrated estimates (2026-12-11)
+
+- **Question:** Do exact placement and information conclusions on the audited OAT cohort depend on the fixed `$0.05` per-workflow failure/SLO penalty?
+- **Protocol:** Add an explicit exact-solver penalty parameter with historical default `$0.05`. Re-evaluate the same 15 selected workflows and three topologies under `$0.00`, `$0.05`, `$0.50`, and `$5.00`, preserving all other priors, costs, chance limits, observation rules, and seeds. Use exact worlds and all mappings. These values are an illustrative sensitivity grid, not external valuations; no level is selected as correct and no algorithm tuning or policy change is permitted.
+- **Metrics:** Placement mapping, expected operating cost, violation probability, score/cost VOI, switch probability, and whether a failing placement is cheaper than a safe one. Keep bootstrap resampling paired by workflow; note that intervals capture only workflow-cluster variation, not uncertainty about the penalty valuation.
+- **Interpretation:** The sensitivity diagnoses dependence on an unsupported model input. It cannot validate a failure penalty or be presented as calibrated economic evidence.
+
+### D-026 — Treat LLMSched and Herschel as close novelty comparators (2026-12-11)
+
+- **Decision:** Include LLMSched and Herschel in the nearest-work review before asserting novelty for information acquisition in AI workflow/inference orchestration.
+- **Evidence:** LLMSched (arXiv:2504.03444) ranks compound-workflow stages partly by modeled uncertainty reduction and schedules to reduce job completion time. Herschel (arXiv:2609.40247) selectively performs costly-overhead production profiling and uses evidence for serving-stack optimization.
+- **Distinction to test, not assume:** LLMSched's information arrives via workflow execution; Herschel targets diagnosis and engine/kernel optimization. FinAgentOps intends to purchase measurements before choosing hybrid placement using expected economic cost. These distinctions do not clear novelty: timing, shared latent state, decision recourse, measurement price, and objective need direct source-level comparison.
+- **Consequence:** No novelty claim; require systematic closest-work comparison or reformulate if an equivalent decision problem is already covered.
+
+### D-027 — Treat two-state alpha vectors as an exact small-model comparator, not a contribution claim (2026-12-11)
+
+- **Decision:** Add a two-state finite-horizon alpha-vector solver as an alternative exact oracle for the abstract recurring-inspection model; do not replace the general belief-tree solver or claim new POMDP theory.
+- **Evidence:** The sorted-slope lower-envelope implementation matches the belief-tree solver through horizon 10 on the fixed synthetic benchmark and 25 seeded cases through horizon 4. It completed horizons 11–12 within 10 seconds where the belief-tree implementation was censored; both were censored at 13–14. The initial cubic hull/pruning attempt failed by horizon 5 and is preserved.
+- **Reason:** The vector form reuses finite-horizon POMDP structure and can reduce repeated reachable-belief computation at moderate horizons for this two-state instance. It loses at horizons 1–7, uses about 113 MiB at horizon 12, and does not make 50–1,000 epochs tractable.
+- **Limits:** One arbitrary synthetic case, no workload/inference integration, no multi-state pruning, and no performance confidence intervals. Exact POMDP alpha-vector methods are established literature. Full derivation and per-horizon artifacts are in research/ALPHA_VECTOR_EXPERIMENT.md.

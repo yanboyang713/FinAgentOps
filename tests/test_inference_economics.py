@@ -106,6 +106,58 @@ def test_noisy_observation_is_bounded_by_perfect_information():
     assert vals.posterior_by_observation["fast_signal"]["fast"] == pytest.approx(6 / 7)
 
 
+def test_garbling_a_signal_cannot_increase_gross_voi():
+    prior = {"fast": .6, "slow": .4}
+    costs = {"api": {"fast": 8.0, "slow": 8.0},
+             "gpu": {"fast": 3.0, "slow": 11.0}}
+    informative = {"x0": {"fast": .8, "slow": .2},
+                   "x1": {"fast": .2, "slow": .8}}
+    # Independently flip the informative binary signal with probability .25.
+    garbled = {"y0": {"fast": .75 * .8 + .25 * .2,
+                      "slow": .75 * .2 + .25 * .8},
+               "y1": {"fast": .25 * .8 + .75 * .2,
+                      "slow": .25 * .2 + .75 * .8}}
+    refined_value = exact_information_values(prior, costs, informative).gross_voi
+    garbled_value = exact_information_values(prior, costs, garbled).gross_voi
+    assert garbled_value <= refined_value
+
+
+def test_joint_information_can_be_complementary_and_defeat_greedy_screening():
+    """Two bits jointly reveal the optimal action although each has lower VOI."""
+    states = ("00", "01", "10", "11")
+    prior = {state: 0.25 for state in states}
+    costs = {
+        f"guess_{guess}": {state: float(guess != state) for state in states}
+        for guess in states
+    }
+    sensor_a = {
+        bit: {state: float(state[0] == bit) for state in states}
+        for bit in "01"
+    }
+    sensor_b = {
+        bit: {state: float(state[1] == bit) for state in states}
+        for bit in "01"
+    }
+    joint = {
+        f"{a}{b}": {state: float(state == f"{a}{b}") for state in states}
+        for a in "01" for b in "01"
+    }
+    value_a = exact_information_values(prior, costs, sensor_a).gross_voi
+    value_b = exact_information_values(prior, costs, sensor_b).gross_voi
+    value_joint = exact_information_values(prior, costs, joint).gross_voi
+
+    assert value_a == pytest.approx(0.25)
+    assert value_b == pytest.approx(0.25)
+    assert value_joint == pytest.approx(0.75)
+    # The marginal value of B rises from 0.25 to 0.50 after observing A;
+    # hence set-valued gross VOI is not submodular here. A fee of 0.30
+    # makes either source alone unattractive but the two-source package
+    # yields 0.75 - 2*0.30 = 0.15 net units.
+    assert value_joint - value_a > value_b
+    assert value_a < 0.30 and value_b < 0.30
+    assert value_joint - 0.60 == pytest.approx(0.15)
+
+
 def test_information_about_state_independent_cost_has_zero_value():
     vals = exact_information_values(
         {"fast": .2, "slow": .8},

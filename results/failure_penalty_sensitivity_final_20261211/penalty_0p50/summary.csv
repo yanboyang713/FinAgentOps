@@ -1,0 +1,7 @@
+metric,mean,ci95_low,ci95_high,workflow_clusters,bootstrap_samples,bootstrap_seed
+coordinate_feasible_score_gap_usd,0.0,0.0,0.0,15,2000,7331
+network_posterior_score_reduction_usd,0.0,0.0,0.0,15,2000,7331
+full_state_posterior_score_reduction_usd,0.001343163024848232,0.001336418636524936,0.0013501306747782285,15,2000,7331
+risk_neutral_cost_saving_vs_full_state_pi_usd,0.00024397261120976101,0.00024275636197688386,0.00024520328674461605,15,2000,7331
+risk_mapping_cost_saving_vs_full_state_pi_usd,0.00024397261120976101,0.00024277742161309316,0.0002451773519181373,15,2000,7331
+full_state_pi_violation_probability,2.499999999999448e-07,2.499999999999448e-07,2.499999999999448e-07,15,2000,7331

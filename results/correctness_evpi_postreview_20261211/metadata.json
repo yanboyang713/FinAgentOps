@@ -1,0 +1,38 @@
+{
+  "command": [
+    "python3",
+    "/home/yanboyang713/projects/FinAgentOps/src/finagentops/evaluation/audit_scalable_model.py",
+    "--workflows-per-pattern",
+    "5",
+    "--workflow-offset",
+    "10",
+    "--coordinate-rounds",
+    "1",
+    "--bootstrap-samples",
+    "2000",
+    "--bootstrap-seed",
+    "7331",
+    "--output-dir",
+    "results/correctness_evpi_postreview_20261211"
+  ],
+  "source_revision": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "working_tree_dirty": true,
+  "runtime_seconds": 39.887,
+  "site_count": 3,
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "inspection_cost_usd": 0.0005,
+  "coordinate_rounds": 1,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "world_enumeration": "exact independent categorical link and site availability prior",
+  "placement_enumeration": "exact all mappings; coordinate search compared at configured rounds"
+}

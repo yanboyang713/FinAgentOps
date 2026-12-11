@@ -1,0 +1,47 @@
+{
+  "command": [
+    "python3",
+    "/home/yanboyang713/projects/FinAgentOps/src/finagentops/evaluation/audit_scalable_model.py",
+    "--workflows-per-pattern",
+    "5",
+    "--workflow-offset",
+    "10",
+    "--coordinate-rounds",
+    "1",
+    "--bootstrap-samples",
+    "2000",
+    "--bootstrap-seed",
+    "7331",
+    "--failure-penalty-usd",
+    "0.05",
+    "--output-dir",
+    "results/failure_penalty_sensitivity_final_20261211/penalty_0p05"
+  ],
+  "source_revision": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "audit_scalable_model.py": "13b2a1af5361fa9caa1257fdd989e4a5a98ff66c6ba43c161708ad841f44ecd4",
+    "scalable_experiment.py": "0cc59933170c0fc4ff922525ac6d5cddcb6c1ccbf8b363ff3286b32c69335fbe"
+  },
+  "python_version": "3.14.10",
+  "runtime_seconds": 45.083,
+  "site_count": 3,
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "inspection_cost_usd": 0.0005,
+  "failure_penalty_usd": 0.05,
+  "coordinate_rounds": 1,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "world_enumeration": "exact independent categorical link and site availability prior",
+  "placement_enumeration": "exact all mappings; coordinate search compared at configured rounds",
+  "risk_information_semantics": "posterior score reductions reapply chance constraints branchwise and are not ex-ante policy-level EVPI; expected-cost recourse is not maximal under an ex-ante chance constraint"
+}

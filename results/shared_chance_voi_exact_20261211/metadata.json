@@ -1,0 +1,48 @@
+{
+  "command": [
+    "python3",
+    "src/finagentops/evaluation/audit_scalable_model.py",
+    "--workflows-per-pattern",
+    "5",
+    "--workflow-offset",
+    "10",
+    "--coordinate-rounds",
+    "1",
+    "--bootstrap-samples",
+    "2000",
+    "--bootstrap-seed",
+    "7331",
+    "--shared-chance-voi",
+    "--output-dir",
+    "results/shared_chance_voi_exact_20261211"
+  ],
+  "source_revision": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "audit_scalable_model.py": "a52ac604ed558cd385c6cca2683aa5fdfd252d92b9c378baae0f8f341d98a4ef",
+    "scalable_experiment.py": "0cc59933170c0fc4ff922525ac6d5cddcb6c1ccbf8b363ff3286b32c69335fbe"
+  },
+  "python_version": "3.14.10",
+  "runtime_seconds": 45.598,
+  "site_count": 3,
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "inspection_cost_usd": 0.0005,
+  "failure_penalty_usd": 0.05,
+  "shared_chance_voi": true,
+  "coordinate_rounds": 1,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "world_enumeration": "exact independent categorical link and site availability prior",
+  "placement_enumeration": "exact all mappings; coordinate search compared at configured rounds",
+  "risk_information_semantics": "posterior score reductions reapply chance constraints branchwise and are not ex-ante policy-level EVPI; full-state expected-cost savings are certified only when the pointwise unconstrained cost-minimum policy is ex-ante feasible; optional exact link-signal policies share one ex-ante chance budget",
+  "full_state_cost_certificate": "no-information action and pointwise minimum-cost state recourse both satisfy the shared ex-ante chance limit"
+}

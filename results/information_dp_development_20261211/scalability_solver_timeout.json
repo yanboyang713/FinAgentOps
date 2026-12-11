@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-11T08:14:42.694304+00:00",
+  "repository_head": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "worktree_dirty": true,
+  "solver_source_sha256": "ca25d9a141f45a2639bb65e1b0f7aaa29227b78d4e91623305f41b29025e0f11",
+  "runner_source_sha256": "5504466f3177319c1fad00994d1f8ad16601e1702d6e56a118e279e849950748",
+  "environment": {
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+    "cpu_count_visible": 4,
+    "process_isolation": "spawn child per horizon; startup excluded from solver timeout",
+    "timeout_seconds_each": 3.0,
+    "peak_rss_unit": "KiB (resource.ru_maxrss on Linux)"
+  },
+  "model": {
+    "states": 2,
+    "actions": 2,
+    "sensors": 1,
+    "sensor_accuracy": 0.8,
+    "persistence": 0.95,
+    "inspection_fee": 0.5,
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "operating_costs_action_by_state": [
+      [
+        0.0,
+        10.0
+      ],
+      [
+        6.0,
+        0.0
+      ]
+    ],
+    "switching_costs": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "evidence_type": "synthetic arbitrary cost units"
+  },
+  "measurements": [
+    {
+      "horizon": 1,
+      "status": "completed",
+      "value": 2.1,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 1.0,
+      "solver_seconds": 0.0004212140011077281,
+      "peak_rss_kib": 37024
+    },
+    {
+      "horizon": 2,
+      "status": "completed",
+      "value": 3.9010000000000002,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 1.5,
+      "solver_seconds": 0.0007544959989900235,
+      "peak_rss_kib": 37024
+    },
+    {
+      "horizon": 3,
+      "status": "completed",
+      "value": 5.485250000000001,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 1.669,
+      "solver_seconds": 0.0016923770017456263,
+      "peak_rss_kib": 37072
+    },
+    {
+      "horizon": 4,
+      "status": "completed",
+      "value": 7.025926500000001,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 2.41845,
+      "solver_seconds": 0.006048164999810979,
+      "peak_rss_kib": 37120
+    },
+    {
+      "horizon": 5,
+      "status": "completed",
+      "value": 8.450909975000002,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 2.9553135,
+      "solver_seconds": 0.013528425002732547,
+      "peak_rss_kib": 37000
+    },
+    {
+      "horizon": 6,
+      "status": "completed",
+      "value": 9.960126163250003,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 3.3700401250000005,
+      "solver_seconds": 0.03995921699970495,
+      "peak_rss_kib": 37392
+    },
+    {
+      "horizon": 7,
+      "status": "completed",
+      "value": 11.397790348737503,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 4.32117137575,
+      "solver_seconds": 0.12884834600117756,
+      "peak_rss_kib": 37944
+    },
+    {
+      "horizon": 8,
+      "status": "completed",
+      "value": 12.881095710818503,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 4.827952237450001,
+      "solver_seconds": 0.3816407859994797,
+      "peak_rss_kib": 39940
+    },
+    {
+      "horizon": 9,
+      "status": "completed",
+      "value": 14.330864408711285,
+      "first_inspection": "binary_80pct",
+      "expected_inspections": 5.348757387895626,
+      "solver_seconds": 1.144669024997711,
+      "peak_rss_kib": 45548
+    },
+    {
+      "horizon": 10,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59996
+    },
+    {
+      "horizon": 11,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 60004
+    },
+    {
+      "horizon": 12,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 60240
+    },
+    {
+      "horizon": 13,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 60008
+    },
+    {
+      "horizon": 14,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59996
+    },
+    {
+      "horizon": 15,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 60152
+    },
+    {
+      "horizon": 16,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59632
+    },
+    {
+      "horizon": 17,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 60012
+    },
+    {
+      "horizon": 18,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59840
+    },
+    {
+      "horizon": 19,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59472
+    },
+    {
+      "horizon": 20,
+      "status": "timeout",
+      "observed_peak_rss_kib_before_termination": 59976
+    }
+  ],
+  "interpretation": "Implementation-specific runtime and memory diagnostic for one synthetic model. Timeouts are censored and are not estimates of completion time."
+}

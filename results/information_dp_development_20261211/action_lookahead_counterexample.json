@@ -1,0 +1,47 @@
+{
+  "action_lookahead_gap": 3.868522167822677,
+  "evidence_type": "exploratory synthetic counterexample; not a performance sample",
+  "exact_expected_total_cost": 14.664534573491649,
+  "first_hit_trial_zero_based": 3,
+  "first_inspections": {
+    "exact": null,
+    "myopic": null,
+    "sensor_myopic_action_lookahead": null
+  },
+  "horizon": 5,
+  "inspection_fee": 0.952236545844729,
+  "limitations": [
+    "Parameter search is exploratory and selected on a positive policy gap.",
+    "Costs/probabilities are arbitrary synthetic values; no cloud inference follows.",
+    "The separate fixed-parameter unit test is the concise regression artifact."
+  ],
+  "myopic_expected_total_cost": 18.533056741314326,
+  "operating_cost_by_action_and_state": [
+    [
+      0.0,
+      11.42629321190308
+    ],
+    [
+      4.89903763732355,
+      0.0
+    ]
+  ],
+  "prior": [
+    0.804131592039674,
+    0.195868407960326
+  ],
+  "seed": 314159,
+  "sensor_accuracy": 0.7030828439370225,
+  "sensor_myopic_action_lookahead_cost": 14.664534573491649,
+  "state_persistence": 0.6945155869161852,
+  "switching_cost": [
+    [
+      0.0,
+      3.237193219750708
+    ],
+    [
+      3.237193219750708,
+      0.0
+    ]
+  ]
+}

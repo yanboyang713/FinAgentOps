@@ -1,0 +1,67 @@
+{
+  "adapter": {
+    "data_sha256": "d4b4b06dd577f51aa2c77fa69a4c8e3218185e4607b1931cb4b022a390f1fed2",
+    "format": "BLIS TraceV4",
+    "header_sha256": "65189dbdb2b95739d1b39b21766e3d9a8c9cf43fba686051ed43b5b1637b2c77",
+    "implementation": "src/finagentops/evaluation/azure_to_blis_trace.py",
+    "preserved": [
+      "ContextTokens -> input_tokens",
+      "GeneratedTokens -> output_tokens",
+      "timestamp -> arrival_time_us"
+    ],
+    "seed": 6111,
+    "synthetic_or_missing": [
+      "model identity left blank; scenario supplies Llama 3.1 70B profile",
+      "hardware profile is H200",
+      "deadline is unset",
+      "BLIS-required client, tenant, and status fields are synthetic",
+      "response outcome timestamps are zero because source has none"
+    ],
+    "timestamp_handling": "sort ascending; preserve interarrival gaps at microsecond precision relative to first selected request"
+  },
+  "evidence_type": "trace-driven CPU simulator output; not empirical GPU performance",
+  "interpretation": [
+    "The input trace has no model identity; pairing it with this 70B/H200 scenario is an explicit synthetic mapping, not reconstruction of the Azure service.",
+    "All latency, queue, capacity, and throughput values are BLIS-generated predictions. The reported model/profile and coefficient assumptions have not been independently validated against physical H200 measurements in this work.",
+    "No calibration, held-out validation, confidence interval, cloud cost, SLO benefit, or FinAgentOps placement/inspection value is established.",
+    "The single 500-request prefix is a development smoke only and does not represent the full trace or a confirmatory workload."
+  ],
+  "result": {
+    "file": "results/public_benchmarks_development_20261211/azure_conv_500_blis_result.json",
+    "metrics": {
+      "e2e_mean_ms": 4753.076148,
+      "e2e_p95_ms": 9124.2334,
+      "output_tok_s": 985.8198689995228,
+      "request_throughput": 3.719064514545191,
+      "tpot_mean_ms": 17.45079468732742,
+      "ttft_mean_ms": 127.46324,
+      "ttft_p95_ms": 271.90115
+    },
+    "requests": 500,
+    "sha256": "f41cde5ce15acae69868c0efbf114dfe205652d1af8961ba4e459265bdd51542",
+    "simulator_reported_engine_busy_share": 0.9552307195680982,
+    "simulator_reported_scheduling_delay_p99_ms": 200.19989
+  },
+  "simulator": {
+    "binary_sha256": "8442b03151a4869845ba826974ec13a18526ed20e7e7c561b4e97ee655ce4446",
+    "command": "/tmp/finagentops-blis-v0242/blis replay --trace-header results/public_benchmarks_development_20261211/azure_conv_500.yaml --trace-data results/public_benchmarks_development_20261211/azure_conv_500.csv --scenario llama-3.1-70b-instruct-h200-tp4-4node.yaml --scenarios /tmp/finagentops-blis-v0242/testdata/scenarios --seed 6111 --trace-level none --output results/public_benchmarks_development_20261211/azure_conv_500_blis_result.json --format json",
+    "host_reported_cpu_count": "4",
+    "reported_wall_clock_seconds": 0.732073777,
+    "repository": "https://github.com/inference-sim/inference-sim",
+    "scenario": "llama-3.1-70b-instruct-h200-tp4-4node.yaml",
+    "scenario_sha256": "aa2f332f6dbc76115802d0e1586e40f53927125df76c757acae68b9539bf9e79",
+    "seed": 6111,
+    "source_archive_sha256": "07762a18e1b327ef84261334583ea9431ac55a6be5ceb1a2dd03cd244bc2bca8",
+    "version": "v0.24.2"
+  },
+  "source_trace": {
+    "dataset": "Azure Public Dataset 2023 conversation sample",
+    "model_and_hardware_fields": "absent from source",
+    "records_selected": 500,
+    "selection": "first 500 requests after timestamp sort",
+    "source_file": "AzureLLMInferenceTrace_conv.csv",
+    "source_sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+    "source_url": "https://github.com/Azure/AzurePublicDataset/blob/master/data/AzureLLMInferenceTrace_conv.csv"
+  },
+  "study_id": "AZURE-TRACE-BLIS-CPU-DEV-20261211"
+}

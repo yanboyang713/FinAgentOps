@@ -1,0 +1,17 @@
+{
+  "input_root": "results/failure_penalty_sensitivity_final_20261211",
+  "penalties_usd": [
+    0.0,
+    0.05,
+    0.5,
+    5.0
+  ],
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "source_sha256": {
+    "analyze_failure_penalty_sensitivity.py": "027a7b244867117daea9f5ac61304a3c747513cb149d4dcef904b5cc6e1b3bf3",
+    "audit_scalable_model.py": "13b2a1af5361fa9caa1257fdd989e4a5a98ff66c6ba43c161708ad841f44ecd4"
+  },
+  "output": "results/failure_penalty_sensitivity_final_20261211/summary.csv",
+  "interpretation": "illustrative uncalibrated penalty sensitivity; not a penalty estimate"
+}

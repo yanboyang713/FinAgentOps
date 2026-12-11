@@ -1,0 +1,58 @@
+{
+  "command": [
+    "python3",
+    "src/finagentops/evaluation/audit_scalable_model.py",
+    "--workflows-per-pattern",
+    "5",
+    "--workflow-offset",
+    "10",
+    "--coordinate-rounds",
+    "1",
+    "--bootstrap-samples",
+    "2000",
+    "--bootstrap-seed",
+    "7331",
+    "--failure-penalty-usd",
+    "0.05",
+    "--output-dir",
+    "results/chance_certificate_v4_20261211/penalty_0p05"
+  ],
+  "source_revision": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "audit_scalable_model.py": "43abf12badfec34c14e41d7ef6bfb5d1c776b458a2da6a2a5dfa2ca5798a9833",
+    "scalable_experiment.py": "0cc59933170c0fc4ff922525ac6d5cddcb6c1ccbf8b363ff3286b32c69335fbe",
+    "chance_constrained_information.py": "6557e97607ee02330bb785a51ac5aaaa2c808d2ffe78c2f65923a0cc8e21e13a"
+  },
+  "input_paths": {
+    "workflow_data": "results/open_agent_traces/workflows.jsonl",
+    "site_catalog": "configs/site_catalog.csv"
+  },
+  "input_sha256": {
+    "workflow_data": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+    "site_catalog": "87578fa7e98836a8350e5be9915c57f71d12559c0cc2c308ca02a457d6816dc7"
+  },
+  "python_version": "3.14.10",
+  "runtime_seconds": 64.352,
+  "site_count": 3,
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "inspection_cost_usd": 0.0005,
+  "failure_penalty_usd": 0.05,
+  "shared_chance_voi": false,
+  "coordinate_rounds": 1,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "world_enumeration": "exact independent categorical link and site availability prior",
+  "placement_enumeration": "exact all mappings; coordinate search compared at configured rounds",
+  "risk_information_semantics": "posterior score reductions reapply chance constraints branchwise and are not ex-ante policy-level EVPI; full-state expected-cost savings are certified only when the pointwise unconstrained cost-minimum policy is ex-ante feasible; optional exact link-signal policies share one ex-ante chance budget",
+  "full_state_cost_certificate": "no-information action and pointwise minimum-cost state recourse both satisfy the shared ex-ante chance limit"
+}

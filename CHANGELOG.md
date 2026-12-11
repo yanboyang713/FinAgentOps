@@ -1,5 +1,70 @@
 # Changelog
 
+## 2026-12-11 — Shared-chance EVPI certificate and LP numerical audit
+
+- Corrected the finite-model all-information certificate: feasibility of pointwise statewise minimum-cost recourse, together with an ex-ante feasible no-information policy, suffices to bound every information/randomization policy over the same cost table. It passes 45 cases at each of four penalty levels.
+- Added paired common-draw cluster-bootstrap sensitivity outputs and exact shared-budget link/all-link signal optimization. For this finite network cohort, all 105 physical-link candidates and 45 all-link cases have zero expected-cost gross VOI and zero placement switches.
+- Added randomized shared-chance policy optimization and strengthened numerical validation after Antigravity's partial static review identified near-collinear hull and fractional-budget residual risks. The review timed out; findings were checked with regression tests, not represented as independent experimental validation.
+- Added an independent LP vertex/edge stress harness; 20,000 seeded three-signal/four-action cases passed. Added a log-scale EVPI and inspection-fee figure with cluster-bootstrap intervals to the extended paper.
+- Added a finite-state proposition and inspection-fee no-go corollary to the extended theory section, with assumptions and proof; no novelty claim is made for this elementary bound.
+- Preserved historical outputs; latest provenance-complete artifacts are `results/chance_certificate_v4_20261211/` and `results/shared_chance_voi_exact_v3_20261211/`.
+- Final validation: 80 tests pass, Python source compilation and diff checks pass, the extended paper compiles to 21 pages, and the preserved course paper compiles to 10 pages. Added a reproducible fee-sensitivity plot to the extended paper. A local Git checkpoint remains subject to the final permissions check; no push is authorized.
+
+## 2026-12-11 — Ex-ante chance-constrained benchmark and penalty sensitivity
+
+- Added a finite deterministic signal-policy oracle with one shared ex-ante chance constraint and tests for policy-set inclusion and a branchwise negative-EVPI counterexample.
+- Corrected interpretation of the prior risk-score deltas: posterior conditional-CVaR reductions are score changes under branchwise feasibility, not policy-level risk EVPI.
+- Certified the historical `$0.05` full-state expected-cost recourse as exact risk-neutral EVPI for the finite audited cohort using exhaustive per-world/per-placement safe-versus-failing checks and aggregate feasibility. Its mean is `$0.00001909/workflow`, with a 95% workflow-cluster interval below the `$0.0005` single-inspection fee.
+- Added a four-level ($0, $0.05, $0.50, $5) source-hashed failure-penalty sensitivity. The certificate fails at zero; non-default levels remain explicitly synthetic and uncalibrated.
+- Updated the extended paper, research log, evidence matrix, verification report and README. The course paper and historical results remain preserved.
+- Validation: 71 tests pass; compileall and diff checks pass. Final manuscript compilation and Antigravity review disposition remain pending.
+
+## 2026-12-11 — Independent review corrections and VOI accounting
+
+- Completed one authenticated Antigravity read-only review of the current dirty tree after a quota-blocked first attempt; saved response and Codex disposition separately. The review did not execute tests or builds.
+- Corrected scalable adaptive inspection economics: expected-cost VOI is the monetary gate, while conditional mean/CVaR score reduction remains a separate diagnostic. Added cost-VOI candidate columns without overwriting historical results.
+- Repaired site-down transit routing, partial fork-join transfer billing, and legacy API fallback when no task executes; removed unused conditional link availability constant and documented categorical operational/down states.
+- Corrected finite-horizon perfect-information handling of prior placement, relative comparison tolerance at small USD scales, diagonal switching-fee validation, DP operation upper bound and Bellman posterior notation.
+- Corrected top-level FreeInference day/harness counts and regenerated the derived JSON from the local raw input. The old 119 recursive-session count was mislabeled as a top-level count; root count is 100.
+- Added regression coverage and reran an exact three-site, 15-workflow post-review audit with source hashes. It reproduces zero single-link score/cost VOI and switches in this cohort, zero network EVPI, and the previous finite-model perfect-information benchmarks. This does not resolve failure-cost calibration, failed-workflow latency, rare-event accuracy, or compute EVPI.
+- Extended paper now compiles to 19 pages; the preserved course paper remains 10 pages. Final local test suite reports 67 passing tests; compileall and diff checks pass. A local checkpoint remains pending.
+
+## 2026-12-11 — Exact recurring-inspection solver comparison
+
+- Added a CPU-only, two-state alpha-vector finite-horizon solver with sorted-slope lower-envelope pruning and partial cross-sum pruning.
+- Added randomized lower-envelope preservation tests, fixed and seeded solver comparisons, and a process-isolated runtime/memory benchmark with raw per-horizon records and source hashes.
+- Preserved the initial cubic-pruner timeout output as an unsuccessful attempt; the optimized comparator is faster only at horizons 8–12 on one synthetic model and does not validate workload economics or scale to long horizons.
+- Added standard POMDP references and explicitly made no novelty claim for alpha-vector methods.
+
+## 2026-12-11 — CPU-only production-trace and information-theory audit
+
+- Added a hash-identified, privacy-preserving recursive parser and focused regression tests for a bounded FreeInference production agent-trace preview. Derived outputs report nested sessions, tool calls, provider-reported latency, token counts, interval overlap and malformed fields while omitting IDs and model/provider label values; the raw preview remains ignored and exact-input reproduction requires that local artifact.
+- Audited Chutes year-long request traces and separate FreeInference GPU telemetry as future data sources. Kept workload and infrastructure telemetry separate because no request-level join was verified; no large dataset was downloaded.
+- Inspected the Chutes dataset card's schema, license, timestamp normalization, metadata coverage and file-size description. Marked it as a strong replay candidate but not a performance calibration source because hardware identity and queue/service decomposition are absent.
+- Updated public benchmark and inference parameter audits, literature matrix, claim-evidence matrix, research plan/log, README and extended-paper related work with source-qualified findings. The course manuscript and historical results were preserved.
+- Added a Blackwell garbling monotonicity argument for one-period gross VOI and a regression example. The result compares gross information quality, not net value after sensor prices, and is standard decision theory rather than a novelty claim.
+- Identified Chawla et al.'s SODA 2026 CICS framework and Xie et al.'s NeurIPS 2024 Pandora-Gittins BO method as close theoretical competitors; updated the literature/evidence matrices and extended paper to distinguish shared-state infrastructure information and DAG/chance/risk constraints without claiming novelty or approximation guarantees.
+- Added IPCO 2019 Markovian Price of Information as a further close recurring-state/combinatorial-recourse competitor; updated the novelty boundary and extended related work accordingly.
+- Corrected the research task queue rows for the completed bounded trace audit and DP scaling profile.
+- Added exact policy evaluators for a myopic current-epoch VOI inspection rule and its sensor-myopic/action-lookahead ablation. In the preregistered 48-cell synthetic grid, the action-lookahead gap is zero throughout; exact recurrent inspection wins strictly in 25 cases (max 8.4311 arbitrary units). This model-specific result is not cloud evidence or a general guarantee.
+- Added two exact counterexamples: continuation-aware action choice can lower synthetic five-period cost from 18.5331 to 14.6645 in a seeded-discovery case; and two independent one-bit information sources have gross VOI 0.25 each but 0.75 jointly, violating submodularity and making singleton net-VOI screening miss a profitable bundle at fee 0.30 each. Neither result is cloud evidence or a novelty claim.
+- Retained the fixed-seed exploratory parameter search for the action-lookahead counterexample in `scripts/search_myopic_action_counterexample.py`; its search-selected nature is labeled and the specific case is also fixed in regression tests.
+- Added 50-case seeded DP bound stress checks; an exploratory run of 100 varied finite models satisfied free-perfect/no-information value bounds.
+- Derived a Dobrushin-contraction upper bound `R B δ(P)^t` on the gross value of one stale signal under a fixed-cost, no-intervening-feedback model; added a helper, tight two-state example, and 30 seeded direct-enumeration checks. This standard contraction result is a restricted diagnostic, not a claim for the full risk-aware simulator.
+- Validation at 09:51 UTC: full `PYTHONPATH=src python3 -m pytest -q` passed 53 tests; `python3 -m compileall -q src scripts tests` and `git diff --check` passed. The extended paper compiled twice at 18 pages after all current additions, with no undefined citations after the second pass. Final full validation and the unchanged course-paper rebuild remain scheduled for the closing window.
+- Added a literature and simulator audit for Frontier (arXiv:2605.21312 and its official repository): a Vidur-based DES with stateful workloads, disaggregated modes, and CPU execution on precompiled profiles. Author-reported 16-H800 validation is explicitly unverified here. Updated the simulator follow-up priority, targeted literature count (36), README, and extended related work; no Frontier results are claimed.
+- Expanded the closest-work review with LLMSched (arXiv:2504.03444) on uncertainty-reducing compound-workflow scheduling and Herschel (arXiv:2609.40247) on overhead-aware on-demand LLM profiling. Added source-verified preprint references, a focused related-work paragraph, and explicit novelty qualifications. The targeted paper pool is now 38; no claims that these systems solve FinAgentOps' exact objective are made.
+- Added exact two-state alpha-vector DP, a sorted-slope lower-envelope pruner, five regression/property tests, and a paired finite-horizon runtime profile against the belief-tree implementation. The optimized method wins only at horizons 8–12 on the fixed synthetic instance; both hit the cap at 13–14. Added Smallwood–Sondik and Cassandra–Littman–Zhang references, and state explicitly that this is standard POMDP machinery rather than a novelty claim. Targeted literature pool: 40 academic works/preprints plus nine other source records.
+- Current validation after the alpha-vector tests: 58 tests pass; compileall and diff hygiene passed; extended manuscript is 18 pages and course paper is 10 pages. Final post-review validation remains pending.
+
+## 2026-12-11 — CPU-only public benchmark registry and recurrent information DP
+
+- Added a provenance-preserving registry builder for Azure LLM request traces, MLPerf Inference v5.1 summary records, and two official LoadGen detail logs with aggregate E2E/TTFT/per-output-token percentiles. Downloaded raw data remains ignored; derived output includes source hashes, filters, conditions, coverage and limitations.
+- Audited public serving simulators Vidur, BLIS, LLMServingSim, LLMServingSim2.0, and LLM-Emu. Built pinned BLIS v0.24.2, added a stdlib Azure-to-TraceV4 adapter, and replayed a 500-request public workload sample on CPU; preserved full result and provenance while explicitly making no Azure model reconstruction, GPU measurement, or calibration claim. The other four were not installed/run; no second serving DES was implemented.
+- Implemented an exact small finite-state Markov belief DP for noisy current-state inspections, continuation-aware actions, switching costs, and repeated executions. Added hand-calculated, belief-tree, and direct latent-trajectory/deterministic-policy enumeration checks, a one-period EVPI zero-value condition, and a 48-cell synthetic development sweep.
+- Generalized the static-state break-even identity to one noisy signal: `H * VOI_1(Y)` for a fixed action/state and no feedback, with `H * EVPI_1` as the perfect-signal case. Added a bounded exact-DP horizon profile; H=10–20 timed out at 3 seconds in one synthetic setting. Added new simulator and knowledge-gradient literature records, evidence limitations, README instructions, and extended-manuscript discussion. Synthetic positive VOI results are clearly separated from the still-unmeasured workload-level compute EVPI.
+- Preserved 2023 raw downloads under ignored paths, avoided downloading the ~1.8 GB 2024 trace files, and left held-out OAT workloads untouched.
+
 ## 2026-12-11 — Self-hosted inference economics prototype
 
 - Added a separate model/billing/latency utility layer, exact noisy-signal expected-cost VOI/EVPI calculation, M/D/1 queue baseline, and finite information-validity amortization utility.

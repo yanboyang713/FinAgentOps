@@ -72,7 +72,9 @@ def summarize(rows: list[dict], bootstrap_samples: int = 2000, seed: int = 7331)
                 "placement_switch_rate": statistics.fmean(switches) if switches else 0.0,
                 "mean_predicted_slo_violation_rate": statistics.fmean(float(r["predicted_slo_violation_rate"]) for r in method_rows),
                 "mean_policy_search_seconds": statistics.fmean(float(r["policy_search_seconds"]) for r in method_rows),
-                "mean_net_voi_usd": statistics.fmean(float(r["mean_accepted_net_voi_usd"]) for r in method_rows),
+                "mean_net_voi_usd": statistics.fmean(
+                    float(r.get("mean_accepted_net_expected_cost_voi_usd",
+                                r["mean_accepted_net_voi_usd"])) for r in method_rows),
                 "bootstrap_samples": bootstrap_samples,
                 "bootstrap_seed": seed,
             })

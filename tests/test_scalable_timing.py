@@ -4,6 +4,8 @@ import sys
 import unittest
 from unittest.mock import patch
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -102,6 +104,26 @@ class ScalableTimingRegressionTest(unittest.TestCase):
         self.assertAlmostEqual(components["egress_cost_usd"], 0.0)
         self.assertAlmostEqual(components["failure_penalty_usd"], .05)
 
+    def test_latency_is_conditional_on_workflow_completion(self):
+        wf = workflow([("a", 10, .01), ("b", 20, .02)], [("a", "b")])
+        infra = Infrastructure([site("s0"), site("s1")], "full_mesh")
+        route = {1000.0: _route_matrices(infra, (0,), 1000.0)}
+        worlds = [World((0,), (False, True), route),
+                  World((0,), (True, True), route)]
+        solver = PlacementSolver(wf, infra, worlds, .5, .9, .9, [.5, .5])
+        _, _, violation, completion_latency = solver.evaluate((0, 0))
+        self.assertEqual(violation, .5)
+        self.assertAlmostEqual(completion_latency, 30.0)
+        self.assertAlmostEqual(solver.component_cache[(0, 0)]["completion_probability"], .5)
+
+    def test_latency_is_undefined_when_no_world_completes(self):
+        wf = workflow([("a", 10, .01)], [])
+        infra = Infrastructure([site("s0"), site("s1")], "full_mesh")
+        route = {1000.0: _route_matrices(infra, (0,), 1000.0)}
+        solver = PlacementSolver(wf, infra, [World((0,), (False, True), route)],
+                                 .5, .9, .9)
+        self.assertIsNone(solver.evaluate((0,))[3])
+
     def test_site_outage_blocks_execution_and_task_specific_charges(self):
         wf = workflow([("a", 10, .01), ("b", 20, .02)], [("a", "b")])
         infra = Infrastructure([site("s0"), site("s1")], "full_mesh")
@@ -114,6 +136,54 @@ class ScalableTimingRegressionTest(unittest.TestCase):
         self.assertEqual(solver.cache[(0, 1)][2], 1.0)
         self.assertAlmostEqual(components["api_cost_usd"], .01)
         self.assertAlmostEqual(components["compute_cost_usd"], .000001)
+
+    def test_down_hub_cannot_be_used_as_transit(self):
+        infra = Infrastructure([site("hub"), site("left"), site("right")], "hub_and_spoke")
+        routes = _route_matrices(infra, (0, 0), 1000.0, (False, True, True))
+        self.assertTrue(np.isinf(routes[0][1, 2]))
+        self.assertTrue(np.isinf(routes[1][1, 2]))
+
+    def test_legacy_api_fallback_is_not_charged_when_no_task_executes(self):
+        wf = workflow([("a", 10, 0.01)], [])
+        wf["nodes"] = [{"id": "a", "step_id": "a", "service_ms": 10}]
+        infra = Infrastructure([site("s0"), site("s1")], "full_mesh")
+        world = World((0,), (False, True),
+                      {1000.0: _route_matrices(infra, (0,), 1000.0, (False, True))})
+        solver = PlacementSolver(wf, infra, [world], .5, .9, .1)
+        solver.evaluate((0,))
+        self.assertEqual(solver.component_cache[(0,)]["api_cost_usd"], 0.0)
+
+    def test_failure_penalty_is_explicit_and_preserves_historical_default(self):
+        wf = workflow([("a", 10, .01)], [])
+        infra = Infrastructure([site("s0"), site("s1")], "full_mesh")
+        route = {1000.0: _route_matrices(infra, (0,), 1000.0)}
+        world = World((0,), (False, True), route)
+        historical = PlacementSolver(wf, infra, [world], .5, .9, .1)
+        explicit = PlacementSolver(wf, infra, [world], .5, .9, .1,
+                                    failure_penalty_usd=.5)
+        self.assertAlmostEqual(historical.evaluate((0,))[1], .05)
+        self.assertAlmostEqual(explicit.evaluate((0,))[1], .5)
+        with self.assertRaisesRegex(ValueError, "finite and nonnegative"):
+            PlacementSolver(wf, infra, [world], .5, .9, .1,
+                            failure_penalty_usd=float("nan"))
+
+    def test_partial_fork_join_transfer_is_still_billed(self):
+        wf = workflow(
+            [("root", 1, 0), ("left", 1, 0), ("right", 1, 0), ("join", 1, 0)],
+            [("root", "left"), ("root", "right"),
+             ("left", "join"), ("right", "join")],
+        )
+        wf["edges"][2]["payload_bytes"] = 1_000_000_000.0
+        wf["edges"][3]["payload_bytes"] = 1_000_000_000.0
+        sites = [site(f"s{i}", egress=1.0) for i in range(4)]
+        infra = Infrastructure(sites, "full_mesh")
+        states = tuple(2 if (link.a, link.b) == (2, 3) else 0 for link in infra.links)
+        routes = {payload: _route_matrices(infra, states, payload)
+                  for payload in (1000.0, 1_000_000_000.0)}
+        world = World(states, (True,) * 4, routes)
+        solver = PlacementSolver(wf, infra, [world], .5, .9, .1)
+        solver.evaluate((0, 1, 2, 3))
+        self.assertGreater(solver.component_cache[(0, 1, 2, 3)]["egress_cost_usd"], 0.0)
 
     def test_link_posterior_clamping_preserves_other_latent_states(self):
         infra = Infrastructure([site("s0", availability=.9),
@@ -133,6 +203,21 @@ class ScalableTimingRegressionTest(unittest.TestCase):
         self.assertAlmostEqual(empirical_upper_cvar(list(range(10)), .75), 8.2)
         self.assertAlmostEqual(empirical_upper_cvar([0.0, 10.0], .9, [.9, .1]), 10.0)
         self.assertAlmostEqual(empirical_upper_cvar([0.0, 10.0], .8, [.9, .1]), 5.0)
+        with self.assertRaisesRegex(ValueError, "values must be finite"):
+            empirical_upper_cvar([0.0, float("nan")], .9)
+        with self.assertRaisesRegex(ValueError, "weights must be finite"):
+            empirical_upper_cvar([0.0, 1.0], .9, [float("inf"), 1.0])
+
+    def test_conditional_cvar_score_drop_is_not_expected_cost_voi(self):
+        # One fixed deployment has losses 0/10 with equal probability. A
+        # perfect state signal changes no action and cannot lower mean cost,
+        # but posterior CVaR averages 5 instead of prior CVaR 10.
+        prior_mean = 5.0
+        prior_cvar = empirical_upper_cvar([0.0, 10.0], .5)
+        prior_score = .5 * prior_mean + .5 * prior_cvar
+        expected_posterior_score = .5 * 0.0 + .5 * 10.0
+        self.assertEqual(prior_mean - prior_mean, 0.0)  # no placement recourse
+        self.assertEqual(prior_score - expected_posterior_score, 2.5)
 
     def test_exact_world_prior_is_normalized_and_matches_state_marginals(self):
         infra = Infrastructure([site("s0", availability=.9),

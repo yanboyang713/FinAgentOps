@@ -1,0 +1,20 @@
+{
+  "instances": "results/failure_penalty_sensitivity_final_20261211/penalty_0p05/instances.csv",
+  "instances_sha256": "5ef26679f7e85994d765f0cde4556d07d245c2f91067e54a63c1018cd826685a",
+  "audit_metadata_sha256": "13f165a71f12cbcaaf5545d0231980dea030529d2393d1809d5ac2fa3465491b",
+  "script_sha256": "995e392dc552ea99c043b3242c9e390ecc8572b5468c40f53e2be757014579df",
+  "fee_usd": 0.0005,
+  "horizons": [
+    1,
+    10,
+    25,
+    50,
+    100,
+    500,
+    1000
+  ],
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "output": "results/failure_penalty_sensitivity_final_20261211/static_evpi_amortization.csv",
+  "interpretation": "exact H-times-EVPI arithmetic conditional on fixed latent state, repeated identical workflow/action costs, no feedback, switching, provisioning, discounting or expiry; perfect-information upper bound, not achievable value of any named noisy inspection"
+}

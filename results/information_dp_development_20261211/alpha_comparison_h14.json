@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-11T10:03:11.519474+00:00",
+  "repository_head": "c47c7b43bea429392ea5cb32495f5b8e1a72407a",
+  "environment": {
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+    "timeout_seconds_each": 10.0,
+    "process_startup_excluded": true,
+    "timeout_interpretation": "right-censored solver duration, not completion-time estimate"
+  },
+  "model": {
+    "states": 2,
+    "actions": 2,
+    "sensors": 1,
+    "prior": [
+      0.5,
+      0.5
+    ],
+    "transition": [
+      [
+        0.95,
+        0.05
+      ],
+      [
+        0.05,
+        0.95
+      ]
+    ],
+    "operating_costs": [
+      [
+        0.0,
+        10.0
+      ],
+      [
+        6.0,
+        0.0
+      ]
+    ],
+    "switching_costs": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "sensor_fee": 0.5,
+    "sensor_likelihood": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.2,
+        0.8
+      ]
+    ],
+    "evidence_type": "synthetic arbitrary units; exact algorithm comparison only"
+  },
+  "measurements": [
+    {
+      "solver": "belief_tree",
+      "horizon": 1,
+      "value": 2.1,
+      "status": "completed",
+      "solver_seconds": 0.0011696939982357435,
+      "peak_rss_kib": 33636
+    },
+    {
+      "solver": "alpha",
+      "horizon": 1,
+      "value": 2.1,
+      "candidate_vectors": [
+        15
+      ],
+      "retained_vectors": [
+        9
+      ],
+      "status": "completed",
+      "solver_seconds": 0.0008100090017251205,
+      "peak_rss_kib": 33732
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 2,
+      "value": 3.9010000000000002,
+      "status": "completed",
+      "solver_seconds": 0.0007515040015277918,
+      "peak_rss_kib": 33692
+    },
+    {
+      "solver": "alpha",
+      "horizon": 2,
+      "value": 3.9010000000000007,
+      "candidate_vectors": [
+        15,
+        33
+      ],
+      "retained_vectors": [
+        9,
+        17
+      ],
+      "status": "completed",
+      "solver_seconds": 0.0026092719999724068,
+      "peak_rss_kib": 33692
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 3,
+      "value": 5.485250000000001,
+      "status": "completed",
+      "solver_seconds": 0.0017330320006294642,
+      "peak_rss_kib": 33640
+    },
+    {
+      "solver": "alpha",
+      "horizon": 3,
+      "value": 5.485250000000001,
+      "candidate_vectors": [
+        15,
+        33,
+        69
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36
+      ],
+      "status": "completed",
+      "solver_seconds": 0.004381030001241015,
+      "peak_rss_kib": 33720
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 4,
+      "value": 7.025926500000001,
+      "status": "completed",
+      "solver_seconds": 0.005580839999311138,
+      "peak_rss_kib": 33640
+    },
+    {
+      "solver": "alpha",
+      "horizon": 4,
+      "value": 7.025926500000001,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66
+      ],
+      "status": "completed",
+      "solver_seconds": 0.010620671000651782,
+      "peak_rss_kib": 33860
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 5,
+      "value": 8.450909975000002,
+      "status": "completed",
+      "solver_seconds": 0.013746489999903133,
+      "peak_rss_kib": 33884
+    },
+    {
+      "solver": "alpha",
+      "horizon": 5,
+      "value": 8.450909975,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102
+      ],
+      "status": "completed",
+      "solver_seconds": 0.029239463998237625,
+      "peak_rss_kib": 34068
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 6,
+      "value": 9.960126163250003,
+      "status": "completed",
+      "solver_seconds": 0.045880205998400925,
+      "peak_rss_kib": 33940
+    },
+    {
+      "solver": "alpha",
+      "horizon": 6,
+      "value": 9.96012616325,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153
+      ],
+      "status": "completed",
+      "solver_seconds": 0.07206089600003907,
+      "peak_rss_kib": 34740
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 7,
+      "value": 11.397790348737503,
+      "status": "completed",
+      "solver_seconds": 0.12996149899845477,
+      "peak_rss_kib": 34520
+    },
+    {
+      "solver": "alpha",
+      "horizon": 7,
+      "value": 11.3977903487375,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225
+      ],
+      "status": "completed",
+      "solver_seconds": 0.1532038610021118,
+      "peak_rss_kib": 36060
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 8,
+      "value": 12.881095710818503,
+      "status": "completed",
+      "solver_seconds": 0.3818853400007356,
+      "peak_rss_kib": 36740
+    },
+    {
+      "solver": "alpha",
+      "horizon": 8,
+      "value": 12.881095710818501,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429,
+        645
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225,
+        312
+      ],
+      "status": "completed",
+      "solver_seconds": 0.31597166700157686,
+      "peak_rss_kib": 38780
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 9,
+      "value": 14.330864408711285,
+      "status": "completed",
+      "solver_seconds": 1.1414201280022098,
+      "peak_rss_kib": 42176
+    },
+    {
+      "solver": "alpha",
+      "horizon": 9,
+      "value": 14.330864408711282,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429,
+        645,
+        879
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225,
+        312,
+        456
+      ],
+      "status": "completed",
+      "solver_seconds": 0.6246078129988746,
+      "peak_rss_kib": 42940
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 10,
+      "value": 15.8116591751134,
+      "status": "completed",
+      "solver_seconds": 3.442637193998962,
+      "peak_rss_kib": 59500
+    },
+    {
+      "solver": "alpha",
+      "horizon": 10,
+      "value": 15.811659175113398,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429,
+        645,
+        879,
+        1284
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225,
+        312,
+        456,
+        606
+      ],
+      "status": "completed",
+      "solver_seconds": 1.2815641180022794,
+      "peak_rss_kib": 53352
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 11,
+      "status": "timeout_censored"
+    },
+    {
+      "solver": "alpha",
+      "horizon": 11,
+      "value": 17.26325571493164,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429,
+        645,
+        879,
+        1284,
+        1743
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225,
+        312,
+        456,
+        606,
+        912
+      ],
+      "status": "completed",
+      "solver_seconds": 2.4257890609987953,
+      "peak_rss_kib": 69200
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 12,
+      "status": "timeout_censored"
+    },
+    {
+      "solver": "alpha",
+      "horizon": 12,
+      "value": 18.739676531059285,
+      "candidate_vectors": [
+        15,
+        33,
+        69,
+        114,
+        195,
+        312,
+        429,
+        645,
+        879,
+        1284,
+        1743,
+        2580
+      ],
+      "retained_vectors": [
+        9,
+        17,
+        36,
+        66,
+        102,
+        153,
+        225,
+        312,
+        456,
+        606,
+        912,
+        1263
+      ],
+      "status": "completed",
+      "solver_seconds": 4.990001529000438,
+      "peak_rss_kib": 112572
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 13,
+      "status": "timeout_censored"
+    },
+    {
+      "solver": "alpha",
+      "horizon": 13,
+      "status": "timeout_censored"
+    },
+    {
+      "solver": "belief_tree",
+      "horizon": 14,
+      "status": "timeout_censored"
+    },
+    {
+      "solver": "alpha",
+      "horizon": 14,
+      "status": "timeout_censored"
+    }
+  ],
+  "interpretation": "Single fixed synthetic instance. Exactness is checked separately by tests. Timing is environment-specific and no infrastructure economic claim follows."
+}

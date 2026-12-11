@@ -1,0 +1,20 @@
+{
+  "input_root": "results/chance_certificate_v3_20261211",
+  "penalties_usd": [
+    0.0,
+    0.05,
+    0.5,
+    5.0
+  ],
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 7331,
+  "bootstrap_resampling": "one seed-driven workflow-cluster resample set reused across all penalty levels for paired cost deltas and EVPI intervals",
+  "source_sha256": {
+    "analyze_failure_penalty_sensitivity.py": "80f7588c7491780b9d38d6eaf7319fc9aae7bda7d07ff9bafa1a98cf757cac2f",
+    "audit_scalable_model.py": "2d910fefa92330d94375c40d83a2fe5c3f2e1b978c38ea75cee7c7c33c7e3fab",
+    "chance_constrained_information.py": "6557e97607ee02330bb785a51ac5aaaa2c808d2ffe78c2f65923a0cc8e21e13a",
+    "scalable_experiment.py": "0cc59933170c0fc4ff922525ac6d5cddcb6c1ccbf8b363ff3286b32c69335fbe"
+  },
+  "output": "results/chance_certificate_v3_20261211/penalty_sensitivity.csv",
+  "interpretation": "illustrative uncalibrated penalty sensitivity; not a penalty estimate"
+}
