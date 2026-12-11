@@ -60,3 +60,32 @@ Bounded checks against primary SIAM, Springer, IEEE, MLCommons, MLSys, and arXiv
 - Both PDFs were built with `latexmk -g -pdf -interaction=nonstopmode -halt-on-error` into `/tmp` and then copied to the manuscript tree. Extended output contains 31 bibliography entries and the existing penalty-sensitivity figure. The PDF review is a layout check, not evidence validation beyond the frozen artifacts.
 - Evidence-to-table/figure paths are indexed in `research/CLAIM_EVIDENCE_MATRIX.md`. The scientific evidence freeze remains `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`; the subsequent manuscript-only changes are checkpointed locally in commit `781ef49` and were not pushed.
 - Deferred for future research: quality-matched serving calibration, workload-level compute EVPI, resource-constrained concurrent inference, network/compute joint inspection, recurrence with expiry on generated workload matrices, and held-out confirmation.
+
+
+## Revision 2 — single-paper consolidation and algorithmic objective correction
+
+This section supersedes Revision 1's status on an actively maintained course manuscript. At the author's direction, `manuscripts/extended/extended-paper.tex` is now the sole primary paper. The prior course source, compiled PDF, and LaTeX build artifacts were moved to `manuscripts/archive/course-submission-2026/`; the original remains recoverable through Git history. The archive is historical, not an actively maintained second version. The intended end contribution is a novel mathematical algorithm with demonstrated improvements; the current paper does not claim to deliver that algorithm.
+
+### Research freeze and verified evidence
+
+- All changes after the cutoff checkpoint `928737f` are manuscript, bibliography, figures, research-record, README, and archive operations. No experiments, algorithms, simulation models, parameters, or experimental outputs were changed. The roadmap explicitly remains blocked pending the owner's authorization to resume experiments.
+- Re-read `results/chance_certificate_v4_20261211/penalty_0p05/instances.csv`: 45 rows, all 45 certificates pass; certified full-state EVPI minimum is `$0.000015600977`, maximum `$0.000022757271`. Every audited value is below the modeled `$0.0005` inspection fee.
+- Re-read the 12 integrated development JSON records. Mean risk-neutral gross/net noisy VOI are `$0.0000102151/−$0.0004897849`, positive net in `0/12`; deterministic shared-chance means are `$0.0038468758/$0.0033468758`, positive net in `11/12`; randomized shared-chance means are `$0.0012706449/$0.0007706449`, positive net in `11/12`. Each row uses its own no-signal baseline. All are exact on synthetic/uncalibrated scenario matrices, not measured or calibrated cloud savings.
+- Failure-penalty text is corrected: at `$0.50`, mean EVPI `$0.0002439726` is below the fee; only the `$5.00` sensitivity (`$0.0024928476`) exceeds it.
+- The paper now labels the legacy posterior risk-score greedy/DP, the corrected scalable expected-operating-cost inspection gate with risk-based placement, and exact deterministic/randomized shared ex-ante chance-constrained cost oracles separately. It uses `C_0,C_PI` for unconstrained risk-neutral cost and `V_0^{ε,χ},V_s^{ε,χ}` for chance-constrained policy values.
+
+### Manuscript and literature changes
+
+- Reframed the narrative around three evidence-supported insights: uncertainty alone does not imply valuable information; posterior risk-score reduction is not expected monetary saving; shared service constraints and admitted contingent policies change information value. The results are motivation and validated foundation for the planned algorithm, not the final central algorithmic contribution.
+- Added a conceptual scope diagram distinguishing evaluated finite components from proposed research; retained the existing penalty-sensitivity figure and scaling table; added a gross/net VOI table traced to the frozen JSON artifacts.
+- Added a compact closest-work table and source-verified metadata/scope for CICS, M-PoI, LLMSched, Herschel, HCOC, CherryPick, and constrained POMDPs. Novelty remains unresolved, with CICS and constrained POMDPs principal risks. No standard DP/POMDP or Pandora's Box machinery is claimed as novel.
+- Created `research/ALGORITHMIC_RESEARCH_ROADMAP.md`, prioritizing one candidate: shared-state, risk-budgeted, non-myopic receding-horizon placement and inspection, with decision-aware screening as a possible component. The exact risk-budget recurrence, safe screening result, novelty, and performance advantage remain hypotheses. Strong baselines, falsifiable hypotheses, gates, metrics, stop rules, and no-experiment-until-authorization status are specified.
+
+### Review and validation
+
+- Antigravity was not invoked because its CLI conversation-state location is known to be non-writable in this environment; a prior attempt failed to persist state. No permission workaround or retry was made. The blocker and review handoff are recorded in `research/collaboration/reviews/agy_MANUSCRIPT-02_REVIEW_BLOCKED_20261211.md` and `research/collaboration/handoffs/MANUSCRIPT-02_review_request.md`. Independent review remains outstanding.
+- The primary PDF compiled successfully in three pdfLaTeX passes to 12 pages. Final log has resolved citations/references and no overfull or underfull box warnings in the final run. All pages were checked in a contact sheet and key scope, results, figure, and reference pages at readable scale. A page-break split in the VOI discussion was corrected and rechecked.
+- The archived course PDF/source remain the historical revision-1 artifacts and were not rebuilt; their known duplicate sentence is retained only in the archive. Useful evidence and formulations have been consolidated into the primary manuscript.
+- No full software/experiment suite was rerun because the research implementation is frozen; pre-cutoff verification remains the applicable software evidence. `git diff --check`, direct artifact audit, citation-key checks, and final PDF checks are part of revision-2 closeout.
+
+Final primary artifacts: `manuscripts/extended/extended-paper.tex` SHA-256 `f87ec35f9875c0dfbbd4b3296db4e8f7819aa13eba77acea76828f05f39432d1`; `manuscripts/extended/extended-paper.pdf` SHA-256 `814445628c57d05c4f991e8828644e8c7877e425557a58f898424a76f87a406f`. The PDF is 12 letter pages. A local manuscript-only revision-2 Git checkpoint follows the validation recorded here; the evidence cutoff remains `928737f`.

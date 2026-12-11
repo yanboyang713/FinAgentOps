@@ -52,3 +52,16 @@ No population confidence interval or significance test is appropriate: the 12 wo
 This integration closes a software interface gap: workflow-level DAG/token/API records generate action/state economic and SLO matrices consumed by existing exact oracles. It does **not** establish deployment-quality inference economics, API/local equivalence, joint network/compute value, optimal repeated inspection, or general scalability. Under the modeled zero-cost instant failover, the unavailable state is action-independent and carries zero VOI; congestion drives the synthetic state-dependent decision effects. The chance-constrained result is also limited by two cases where pointwise minimum cost is infeasible. The current cost-only sensitivity suggests noisy VOI is often below the scenario fee, while shared-chance randomized decisions can value observations for violation-budget allocation. All these effects require calibrated state, observation and serving data before operational interpretation.
 
 The scientific conclusion at this checkpoint is conditional: infrastructure information can matter mathematically when state-dependent execution costs or feasibility change decisions, but this trace-to-endpoint prototype cannot yet establish that such value exists in a real heterogeneous cloud. Continue only after matched model quality and serving profiles, valid inference-task treatment for zero-output/tool nodes, resource/queue/network costs, persistent-state model validation, and broader preregistered workload evaluation are available.
+
+
+## Manuscript-phase exact class comparison (frozen artifact audit)
+
+The following summaries were read from `results/integrated_economics_corrected_20261211T1055/workflow_voi.json` and `randomized_shared_chance_policies.json`; no simulation was rerun. They average the same 12 fixed development matrices. The gross and net values are relative to each policy class's own no-signal baseline (not a common baseline):
+
+| Decision class | No-signal mean | Noisy-signal mean | Gross VOI | Fee | Net VOI | Positive net |
+|---|---:|---:|---:|---:|---:|---:|
+| Unconstrained risk-neutral expected cost | $0.0085047822 | $0.0084945671 | $0.0000102151 | $0.0005000 | -$0.0004897849 | 0/12 |
+| Deterministic shared ex-ante chance policy | $0.0125629279 | $0.0087160521 | $0.0038468758 | $0.0005000 | $0.0033468758 | 11/12 |
+| Randomized shared ex-ante chance policy | $0.0098574974 | $0.0085868525 | $0.0012706449 | $0.0005000 | $0.0007706449 | 11/12 |
+
+These are exact means over generated synthetic matrices, not measured or calibrated cloud savings. The matrix class, SLO constraints, and randomization permissions differ, so the gross VOI rows are not a direct algorithm ranking. The contrast supports the methodological point that service constraints and admitted contingent policies change the economic value calculation. It does not establish real compute EVPI.

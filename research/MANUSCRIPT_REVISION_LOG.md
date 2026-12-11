@@ -17,3 +17,14 @@
 - Visual PDF inspection detected a `\\bottomrule` row-termination typo in the extended primary results table; corrected it, rebuilt, and visually rechecked the table. Compact bibliography formatting moved all 31 references onto the final page without unresolved citation/reference warnings.
 - Builds: extended 10 pages; course 10 pages. No experiments, algorithms, simulator models, or new data were created after the cutoff.
 - Section review task `MANUSCRIPT-01-SECTION-01` was submitted to Antigravity CLI 1.5.28 in read-only plan mode on the dirty working tree at base commit `928737f`. The CLI made repeated attempts to write its conversation state under the read-only `/home/yanboyang713/.gemini/antigravity-cli/` path, produced no valid review response, and exited 143. The blocked attempt is documented at `research/collaboration/reviews/agy_MANUSCRIPT-01-SECTION-01_20261211T171745Z.md`; no workaround or repeated retry was made.
+
+
+## 2026-12-11 — Revision 2: objective correction and single-paper consolidation
+
+- Starting manuscript checkpoint `dac4959`; evidence freeze `928737f`. No new experiments or source/algorithm changes.
+- Made `manuscripts/extended/extended-paper.tex` the sole active paper and archived the course TeX/PDF/build artifacts at `manuscripts/archive/course-submission-2026/`.
+- Reframed the narrative around three findings: infrastructure uncertainty need not repay inspection; posterior risk-score reduction differs from expected monetary savings; and a shared ex-ante service constraint can materially alter finite-model VOI. Added the separate no-information baselines, gross/net costs, and positive-net counts for all three policy classes.
+- Corrected the fee sensitivity: `$0.50` mean EVPI `$0.0002440` is below `$0.0005`; only `$5.00` (`$0.0024928`) exceeds. Added direct 45-instance EVPI range `$0.00001560–$0.00002276`, all below fee.
+- Replaced ambiguous `J_0` notation with `C_0,C_PI` for unconstrained risk-neutral cost and `V_0^{ε,χ},V_s^{ε,χ}` for deterministic/randomized shared-chance policy values. Explicitly labeled legacy score heuristic/DP, corrected scalable monetary gate, and exact shared-chance oracles.
+- Added conceptual implemented-vs-proposed scope figure and closest-work comparison, verified bibliographic details for CICS, M-PoI, LLMSched, Herschel, HCOC, CherryPick, and constrained POMDPs. The algorithm roadmap now prioritizes one shared-state risk-budgeted receding-horizon direction and identifies novelty as unresolved.
+- Reviewer request not run because the Antigravity conversation-state path is known to be read-only. No review response is represented. Final two-pass-plus stabilization build produced 12 pages; citation/reference checks, direct frozen-artifact checks, visual review of every page, and `git diff --check` passed. The manuscript-only local checkpoint is the final closeout action; no push is performed.

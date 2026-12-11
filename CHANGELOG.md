@@ -128,3 +128,12 @@
 - Preserved superseded and failed intermediate results. The corrected base output and its evidence boundary are documented in `research/INTEGRATED_ECONOMICS_MODEL.md`; synthetic values are not claims of measured cloud savings or API/local quality equivalence.
 - Recorded Antigravity's static review and dispositions. Full validation passed: 91 tests, Python compilation, and `git diff --check`.
 - Installed and documented selected Orchestra Research Skills for bounded research management and manuscript writing; persistent autonomous loops were not enabled.
+
+
+## 2026-12-11 — Primary manuscript and algorithm roadmap
+
+- Consolidated project writing around one active publication manuscript, `manuscripts/extended/extended-paper.tex`; archived prior course source, PDF, and build artifacts under `manuscripts/archive/course-submission-2026/`.
+- Corrected failure-fee interpretation and recorded the verified 45-instance EVPI range and 12-matrix objective-specific gross/net VOI values.
+- Distinguished legacy posterior-score policies, the scalable monetary inspection gate, and exact shared-chance policy oracles; introduced separate risk-neutral and chance-constrained value notation.
+- Added a conceptual scope figure, source-verified related-work comparison, and `research/ALGORITHMIC_RESEARCH_ROADMAP.md` for the intended future algorithmic contribution.
+- No scientific code, algorithms, experiments, or experimental evidence changed; research remains frozen at `928737f` pending explicit authorization. Antigravity manuscript review remains blocked by non-writable CLI session state.

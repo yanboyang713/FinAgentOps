@@ -60,7 +60,7 @@ The Antigravity COLLAB-01 review suggested comparing stochastic programming, kno
 | Azure Public Dataset (2023), “Azure LLM inference trace 2023”; associated with Patel et al., “Splitwise,” ISCA 2024. [Dataset schema and license](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md) | Public dataset | Sampled request timestamps and context/output token counts; CC-BY Attribution; no prompt content or serving-performance fields. | Suitable workload arrival/length input, not a service-time or uncertainty calibration source. Sample date in docs and timestamps in released files differ and are documented in `research/PUBLIC_INFERENCE_BENCHMARK_AUDIT.md`. |
 | MLCommons, “MLPerf Inference v5.1 Llama 3.1 8B benchmark,” 2025. [Benchmark report](https://mlcommons.org/2025/09/small-llm-inference-5-1/), [results](https://github.com/mlcommons/inference_results_v5.1) | Benchmark specification / result artifact | Defines workload and TTFT/TPOT targets; summaries contain configuration-specific aggregate tokens/s and accuracy; linked LoadGen detail logs publish aggregate query-latency, TTFT and per-output-token percentiles. | A useful externally measured capacity reference only when preserving each submission configuration. Even with detail logs, no individual query rows or separate queue measurements are available, and these benchmark runs cannot be pooled into a controlled hardware comparison. |
 
-These three 2026 agentic scheduling papers surfaced in the current search (dated 2026-12-10) and change the novelty assessment materially. Related work in the course paper must explicitly compare against them; the current trimmed draft has not yet integrated those citations, so its literature section is incomplete.
+These three 2026 agentic scheduling papers surfaced in the current search (dated 2026-12-10) and change the novelty assessment materially. The primary extended manuscript now distinguishes these adjacent scheduling directions; this does not establish novelty. The algorithm roadmap requires a source-level formulation and guarantee comparison before making any novelty claim.
 
 ## Additional foundational decision-planning sources
 
@@ -80,3 +80,16 @@ These three 2026 agentic scheduling papers surfaced in the current search (dated
 - Herschel title, authors, date, and abstract scope checked against arXiv: https://arxiv.org/abs/2609.40247 . It is treated as a 2026 preprint, not a peer-reviewed result.
 - MLPerf Inference v5.1 and the Llama 3.1 8B benchmark description checked against MLCommons: https://mlcommons.org/2025/09/mlperf-inference-v5-1-results/ and https://mlcommons.org/2025/09/small-llm-inference-5-1/ . These establish benchmark scope, not parameter calibration for FinAgentOps.
 - Vidur title, authors, publication venue and scope checked against MLSys proceedings: https://proceedings.mlsys.org/paper_files/paper/2024/hash/b74a8de47d2b3c928360e0a011f48351-Abstract-Conference.html . Reported simulator error claims are author results; no independent reproduction is asserted here.
+
+
+## Focused source verification for revision 2
+
+- CICS was checked at the SIAM proceedings record (SODA 2026, authors Chawla, Christou, Harlev, Scully, pp. 664--717, DOI `10.1137/1.9781611978971.26`). The source states an MDP model of costly information acquisition over stochastic variables and approximation results for matroid-feasible classes.
+- M-PoI was checked against Springer and the author-affiliation record (IPCO 2019, LNCS 11480, pp. 233--246, DOI `10.1007/978-3-030-17953-3_18`); it studies Markov-chain-revealed combinatorial inputs.
+- LLMSched metadata and abstract were checked in IEEE Xplore (ICDCS 2025, DOI `10.1109/ICDCS63083.2025.00058`). It profiles uncertain compound-LLM DAG stages and schedules for average JCT. `manuscripts/references.bib` now uses the proceedings record rather than classifying it only as an arXiv preprint.
+- Herschel was checked at arXiv `2609.40247`; the paper is treated as a preprint about on-demand production serving-stack profiling/optimization.
+- HCOC metadata were checked at Springer: *Journal of Internet Services and Applications* 2, pp. 207--227 (2011), DOI `10.1007/s13174-011-0032-0`.
+- CherryPick author, objective, venue, and pages were checked at USENIX NSDI 2017 (pp. 469--482). It uses adaptive cloud-configuration trials for recurring analytics job cost/performance, rather than a shared latent component state across DAG placements.
+- Constrained-POMDP comparison was checked against Ho et al., “Recursively-Constrained Partially Observable Markov Decision Processes,” UAI 2024, PMLR 244, pp. 1658--1680. It provides a point-based dynamic-programming method; standard constrained-POMDP machinery is not a FinAgentOps contribution. The bib record is included in the primary paper and working bibliography.
+
+These checks support bibliographic metadata and scope descriptions only. They do not clear a novelty claim; the research roadmap retains CICS and constrained POMDPs as principal overlap risks.
