@@ -38,12 +38,12 @@ Our research objective is a generalized cost-minimization framework for AI-agent
 
 The paper contributes (i) a consistent finite-state account of three distinct inspection objectives, including a sufficient certificate for a shared ex-ante chance-constrained expected-cost policy; (ii) an exact finite audit showing no value for the tested network signals and a certified full-state bound below the modeled fee in every default-penalty instance; and (iii) a tested software bridge from workflow ledgers to synthetic state/action cost and violation matrices, which exposes how the service constraint and policy class change computed VOI. These contributions are finite-model and software results. They do not establish a new general algorithm, calibrated cloud economics, model-quality parity, or a globally optimal orchestration system.
 
-Figure~\ref{fig:scope} separates the finite components evaluated here from the proposed algorithmic research program. In particular, the architecture is a roadmap boundary, not a claim that the currently implemented modules form a fully integrated production orchestrator.
+Figure~\ref{fig:workload-space} summarizes the trace-derived DAG patterns and task-to-site search space. It is a workload and model schematic, not a claim that the evaluated finite components form a fully integrated production orchestrator.
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/finagentops_scope.pdf}
-\caption{FinAgentOps scope and placement-space illustration. The simple dependency chain and numbered sites are schematic. With $N$ tasks and $M$ sites, $M^N$ counts unconstrained task-to-site mappings before feasibility restrictions. Solid boxes summarize implemented finite models and evaluated evidence; dashed boxes mark proposed components and validation requirements.}
-\label{fig:scope}
+\caption{Trace-derived workflow patterns and placement space. Pattern counts summarize 403 conformant DAGs from 500 generated Open Agent Traces runs \cite{agenttraces}: 170 sequential (3 tasks), 113 supervisor (5 tasks), and 120 parallel (5 tasks). Graphs are schematic. $M^N$ counts raw task-to-site assignments before feasibility restrictions; the historical reference has $M=3$, while the scaling experiment covers 3--50 sites.}
+\label{fig:workload-space}
 \end{figure}
 
 The central research questions are: (RQ1) when does infrastructure information alter a cost-effective feasible placement enough to repay its price? (RQ2) how do heterogeneous inference architectures and finite resources alter this value when output quality is held comparable? (RQ3) how should information be reused, expired, or reacquired across recurring workflows? RQ1 is partially addressed for a synthetic network-only model; RQ2 and RQ3 remain open at workload level. The present results set design requirements for the intended algorithmic contribution: a non-myopic, service-constraint-aware optimizer that jointly values information and placement under shared resource limits. That algorithm and its performance advantage are research objectives, not contributions claimed in this paper.

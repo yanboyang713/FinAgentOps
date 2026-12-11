@@ -56,3 +56,9 @@
 
 - Adapted the presentation's task-to-site mapping and combinatorial-size concept into the existing scope figure, redrawing it as a vector diagram. The figure labels $M^N$ as the number of unconstrained assignments for $N$ tasks and $M$ sites; it does not imply all assignments are feasible or report an experiment.
 - Clarified in the paper that the three-site environment is the historical reference, while the separate site-count evaluation covers 3 through 50 sites. The schematic and paper build were visually checked; no presentation cost/savings charts were imported because those figures are not evidence in the frozen evaluation.
+
+## 2026-12-11 — Revision 8: integrate audited workflow figures
+
+- Replaced the scope-only diagram with a vector redraw combining the presentation's sequential/supervisor/parallel workflow visuals and task-to-site mapping formula. Cross-checked counts against the frozen OAT audit: 403 conformant runs from 500 generated traces (170 sequential, 113 supervisor, 120 parallel); audited task counts are 3, 5, and 5 respectively. Corrected the presentation's parallel-task label from six to five.
+- Kept the general $M^N$ count explicitly labeled as unconstrained mappings and identified the historical $M=3$ case alongside the 3–50-site scaling set. Excluded the presentation's old cost/savings plots because those are not the validated evidence reported in the manuscript.
+- Recompiled the single PDF to 11 pages and visually inspected the revised figure in context. No experiments, algorithm changes, or new results were introduced.
