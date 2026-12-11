@@ -13,6 +13,7 @@
 - Source and PDF SHA-256 values: extended TeX `20c545787f2173b9efb7fb61151e4bbea4320b3af118111c670bcc6295aa7ae3`; extended PDF `3fd83956d7d7b30c511e0758a3c1452973fbb3b906218fafbe6a9c6512638efd`; course TeX `992e0d981ae674b8fa0382535ad084af31cd483bdeea5ac76855f5d97dd0aad4`; course PDF `69064b8183d290e56fc0d1cf12631827d0a890073f75bfe77dfbf7d6fe987914`.
 - No code, simulation, algorithm, data, or experiment was changed or run after the noon checkpoint. The pre-cutoff 91-test suite remains the applicable software validation.
 - Antigravity section-review invocation returned no review response because its state files could not be written under the managed sandbox's read-only home directory; the invocation exited 143. This is recorded as an incomplete review, not a pass. A full independent manuscript review remains outstanding.
+- Manuscript-only checkpoint: local commit `781ef49` (`docs: consolidate FinAgentOps manuscripts with validated evidence`); no push was performed.
 
 ## INTEG-01 corrected integration verification (authoritative pre-noon cutoff)
 
