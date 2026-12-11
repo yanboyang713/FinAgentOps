@@ -17,6 +17,7 @@ finagentops-plot = "finagentops.visualization.plot_adaptive:main"
 finagentops-scale = "finagentops.simulation.scalable_experiment:main"
 finagentops-analyze-scale = "finagentops.evaluation.analyze_scaling:main"
 finagentops-plot-scale = "finagentops.visualization.plot_scaling:main"
+finagentops-audit-scale = "finagentops.evaluation.audit_scalable_model:main"
 
 [project.optional-dependencies]
 plots = ["matplotlib>=3.7"]

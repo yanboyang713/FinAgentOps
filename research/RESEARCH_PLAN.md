@@ -1,7 +1,7 @@
 # Research plan
 
 ## Objective
-Determine whether paid infrastructure-state inspection improves hybrid-cloud DAG placement enough to justify its cost, and identify a defensible contribution beyond a Pandora's Box analogy. The saved simulator, trace reconstruction, and generated outputs are the evidence; the manuscript is a draft.
+Develop FinAgentOps as a mathematically rigorous framework for cost-efficient AI-agent orchestration under infrastructure uncertainty and costly information acquisition. The objective is to minimize end-to-end expenditure jointly over agent placement, inference architecture/placement, communication, and information actions subject to explicit quality, compatibility, resource, availability, and service-risk constraints. “Cost-optimal” names this objective and does not promise a global optimizer. Pandora's Box is the primary theoretical foundation, while methodological development may use other exact, approximation, stochastic-optimization, or learning-based methods when justified. Existing simulator outputs remain the evidence for the narrower validated link-inspection baseline; the broader joint framework is proposed work.
 
 ## Audit findings (2026-12-10)
 - The active simulator is `integrated_experiment.py`; it enumerates all site mappings for three sites and DAGs of 3 or 5 tasks, routes handoffs over one of three physical topologies, and models independent three-state links.
@@ -15,9 +15,9 @@ Determine whether paid infrastructure-state inspection improves hybrid-cloud DAG
 ## Ranked research gaps
 | Rank | Gap | Scientific importance | Information gain | Cost |
 |---|---|---:|---:|---:|
-| 1 | Reproduction and manuscript/code/evidence reconciliation | Critical | Very high | Low/medium |
-| 2 | Clarify objective mismatch: posterior nested CVaR vs ex-ante policy cost/risk; define what exact DP certifies | Critical | High | Medium |
-| 3 | Proper held-out scenario and paired multi-seed test; distinguish model objective from realized sample outcomes | High | High | Medium |
+| 1 | Correctness of execution timing, failure-dependent costs, CVaR, and information benchmarks | Critical | Very high | Medium |
+| 2 | Redesign placement-dependent inference economics (API, self-hosted GPU, hybrid) with quality constraints | Critical | High | High |
+| 3 | Clarify objective mismatch: posterior nested CVaR vs ex-ante policy cost/risk; define what exact DP certifies | Critical | High | Medium |
 | 4 | Novelty gate against stochastic optimization and information acquisition literature | High | High | Medium |
 | 5 | Sensitivity regimes and break-even inspection prices, with locked cohort | High | High | Medium |
 | 6 | Noisy/correlated/stale observations and inspection latency | Medium/high | High | High |
@@ -51,3 +51,38 @@ Determine whether paid infrastructure-state inspection improves hybrid-cloud DAG
 3. Calibrate the synthetic site/link catalog against measured public-cloud prices and inter-region latency/bandwidth, with date-stamped provenance; retain uncertainty ranges and do not treat list prices as quotes.
 4. Extend cluster/seed replication and include transfer-heavy cases where co-location is not automatically optimal. Preserve SLO and API/compute/egress cost decomposition.
 5. Finish the systematic closest-work review and baseline source-provenance investigation before claiming novelty.
+
+## Updated priorities after correctness and exact EVPI audit (2026-12-11)
+1. The previous scalable site-count pilot and confirmatory outputs are invalidated for timing, SLO/chance, failure-cost, CVaR, VOI, and runtime interpretation. Preserve their files and use `results/site_scaling_corrected_20261211/` for corrected scaling evidence.
+2. The one-link exact network EVPI and score VOI are zero on the current audited three-site cohort, where the screen includes every link. Antigravity review plus an independent catalog check found a fastest/lowest-effective-cost site in each synthetic site prefix, with no capacity or queue constraints; this dominance can explain the result even if API cost is removed. Do not attribute the null solely to fixed API charges, and do not treat the 45 coordinate-descent matches as informative gap validation.
+3. Develop an explicit three-mode economic model: external API (existing reference), self-hosted inference, and hybrid. Require a quality/capability constraint, avoid API/GPU double-counting, account for heterogeneous accelerator throughput/cost, availability, and queueing. Keep all profiles labeled synthetic until supported by measured/procurement data.
+4. Add compute/endpoint/queue information states and recurrent executions with validity horizons only after the new execution economics are separately unit-tested. Evaluate cost amortization and expiry as distinct mechanisms.
+5. Then run candidate-pool sizes 3/5/10/20/50/all and compare hash, decision-aware dependency/critical-path screening, and exhaustive VOI. Use the new economics and independently selected workloads; include exact solver at small N and equal-budget placement methods.
+6. Remaining urgent audit work: directed path billing semantics, Monte Carlo uncertainty for rare availability with 32 samples, and site capacity/queueing. The current model assumes unlimited parallelism on each site.
+
+## Research direction and staged roadmap (2026-12-11)
+
+**Title:** *FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds*.
+
+### Research questions
+1. When does paid information about networks, computing, inference throughput/queues, endpoints, and availability change the feasible orchestration decision enough to repay its direct and delay costs?
+2. How do external API, self-hosted, and hybrid inference architectures change placement-dependent end-to-end economics when model quality and capability are held equivalent or explicitly constrained?
+3. Which exact and approximate combinatorial optimizers deliver useful solution quality and runtime as agent, model, site, and inspection choices grow?
+4. How do recurring executions, information validity horizons, and staleness alter sequential inspection and amortization decisions?
+
+### Evidence boundary
+- **Validated baseline:** regression-tested corrections for co-located precedence, blocked node-level task charges, and fractional empirical CVaR; exact finite 3-site comparisons; and synthetic 3–50-site run outputs. Antigravity’s independent static review found model semantics still needing correction/specification (link-state availability, failure/transfer accounting edge cases, rare-event MC, and catalog dominance). Treat reported zero network EVPI as conditional on the catalog/workload and the 45 exact solver matches as uninformative about nontrivial search gaps.
+- **Proposed extensions:** placement-dependent API/self-hosted/hybrid inference; heterogeneous CPU/GPU capacity, throughput, queueing and availability; joint compute/inference/network inspection; recurring runs and information expiry; new scalable optimization methods and guarantees. These are research hypotheses, not current results.
+
+### Staged evaluation gates
+1. Specify a common quality/capability eligibility rule and cost ledger for API, self-hosted and hybrid modes. Prevent duplicate API and local inference billing. Unit-test components and retain the API-only model as reference.
+2. Add heterogeneous CPU/GPU resources, capacity, throughput, queueing and availability; validate timing/cost accounting against exact small instances. Keep uncalibrated profiles labeled synthetic.
+3. Add compute, inference, endpoint and network information actions with explicit observation noise, cost, duration and validity. Compare each information type separately before combining them.
+4. Add recurring workflow episodes and expiry/staleness. Compare amortized policy cost against no information and perfect-information bounds.
+5. On paired development and held-out workloads, compare exact enumeration, multi-start coordinate descent, group-based local search and other justified methods under equal runtime/evaluation budgets. Report solver gaps and workflow-cluster uncertainty.
+6. Only after action sensitivity exists, compare hash screens, dependency/critical-path/economic screens, and exhaustive candidate evaluation at pool sizes 3/5/10/20/50/all where feasible. Do not tune on held-out outcomes.
+7. Reassess novelty against a systematic literature review before making publication or priority claims. If expected-cost EVPI remains negligible under empirically credible economics, reformulate the research question rather than tuning inspection policy parameters.
+
+### Integration of independent Antigravity review (2026-12-11)
+
+The complete review and Codex disposition are in `research/collaboration/reviews/`. Static findings verified from code/data include the dominant-site prefixes, non-informative coordinate-descent starts, three-domain held-out cohort, rare-event blindness of 32 worlds, and a risk-score EVPI decomposition. Further simulator edge cases are queued as SIM-01/02/03; no major method/code redesign was made before the review was captured. The review's manuscript equation claim is qualified because the equation describes the legacy simulator; the paper must distinguish it from the scalable model instead of retroactively changing historical semantics.

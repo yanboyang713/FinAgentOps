@@ -1,7 +1,7 @@
 {
   "site_catalog": "configs/site_catalog.csv",
   "data_file": "results/open_agent_traces/workflows.jsonl",
-  "output_dir": "results/site_scaling_confirmatory",
+  "output_dir": "results/site_scaling_corrected_20261211",
   "site_counts": "3,5,8,10,15,20,50",
   "topologies": "full_mesh,hub_and_spoke,selective_peering",
   "workflows_per_pattern": 5,

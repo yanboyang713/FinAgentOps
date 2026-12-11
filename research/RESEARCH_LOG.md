@@ -1,5 +1,26 @@
 # Iterative research log
 
+## Iteration 5 — Independent correctness review and checkpoint hygiene
+
+**Date:** 2026-12-11. **Question:** Do the corrected DAG/EVPI results and their reported computational comparisons survive an independent audit of the current working tree?
+
+### Independent validation
+- Submitted a bounded read-only task to Antigravity CLI 1.5.28 against `HEAD=fb30a1f62493766caef8e72725cc50927248e8c1`, `worktree_dirty_at_start=true`. The first invocation returned CLI `SUCCESS` with an empty body and is explicitly not counted as a review. A concise retry completed after 343 seconds; its full response and provenance are in `research/collaboration/reviews/agy_VALIDATION-01-retry_20261211T061044Z.md`.
+- The reviewer verified the co-located precedence fix, task failure propagation under per-node API charges, fractional weighted upper CVaR, finite prior normalization, independent link conditioning, and separation between planning worlds and the realized world. This was static review only; it did not run tests or independently reproduce a simulation.
+- Material finding accepted: `run_episode` reused `PlacementSolver` objects across policies, so shared memoization and score-call counters contaminated historical policy timing/call-count comparisons. Historical `policy_search_seconds` and `optimizer_score_calls` in the corrected scaling output are now marked invalid. Cost/SLO outcomes are not changed by that instrumentation issue.
+- The reviewer also identified ambiguity between the risk-neutral mean-cost baseline and the risk-score-optimal mapping’s expected cost. The exact audit now emits separate expected-cost savings against full-state recourse for both baselines. Nested posterior CVaR score improvement remains distinct from expected-dollar savings; no claim of ex-ante dynamic consistency is made.
+- Other model concerns (unused link-state availability, transit/routing and billing semantics, join partial transfers, failed-run latency, flat fallback billing, catalog dominance, and workload/statistical limits) remain qualified and owned by SIM-01/02/03, OBJ-01, EVAL-02, and MODEL tasks. They do not block a correctness-only baseline checkpoint, but no confirmatory economic claims should rely on them.
+
+### Repairs and validation
+- Removed cross-policy solver-instance reuse while retaining posterior-world reuse. Added an integration regression that counts fresh solver evaluators across one episode; it fails under prior shared-cache behavior.
+- Added `working_tree_dirty` to exact-audit metadata; ignored non-finite workflow metrics in bootstrap resampling; separated risk-neutral and risk-score-mapping expected-cost savings; marked the metadata-free preliminary exact audit superseded.
+- Small exact audit smoke: `PYTHONPATH=src python3 -m finagentops.evaluation.audit_scalable_model --output-dir results/checkpoint_validation_20261211 --workflows-per-pattern 1 --topologies full_mesh,hub_and_spoke,selective_peering --bootstrap-samples 200` completed 9 exact cases (72/216 worlds; 27/243 mappings). Direct checks confirmed both cost-baseline columns, six finite summaries, and dirty-tree provenance.
+- `python3 -m pytest -q`: 18 passed, including the solver-cache isolation regression. `python3 -m compileall -q src tests *.py` and `git diff --check` passed. A bare `python -m` audit initially failed because the package is not installed; rerun with the documented `PYTHONPATH=src` passed. The small exact audit completed 9 topology/workflow cases, and direct checks verified both cost-baseline columns, finite summaries, and `working_tree_dirty=true`. The extended paper compiled twice with pdfLaTeX to 13 pages in `/tmp`; existing underfull-box warnings remain. A local Git checkpoint is the next action.
+
+### Limitations and next stage
+- A previously running reference reproduction completed 403 workflows and wrote 15,717 rows to `results/restructure_reproduction_seed6111_20261210`; no unnecessary rerun was made.
+- Once this validation state is committed, proceed to MODEL-01: specify same-model quality constraints and a no-double-counting API/self-hosted/hybrid ledger. Use published benchmark and official pricing data as ranges, explicitly separating source measurements from synthetic scenario assumptions. Then add a small finite compute-state/noisy-observation model and compute-only EVPI before any advanced acquisition policy. Recurring-workflow DP is gated on measurable compute-side value and a tractable persistence model.
+
 ## Iteration 1 — Repository audit, baseline reproduction, and claim correction
 
 **Date:** 2026-12-10
@@ -125,8 +146,79 @@ The complete run yielded 15,717 rows. Five core policies match saved results wit
 - **Optimization:** exactness was intentionally preserved only at the original three-site reference. Coordinate descent plus candidate screening restricts conclusions about globally optimal placement and global VOI.
 - **Experimental methods:** paired data and clustered intervals show a small compute-cost gain and exact null inspection delta in this cohort. Fifteen clusters and 2 state seeds imply limited external validity; no multiplicity-adjusted family of claims is made.
 
+### Retraction note added 2026-12-11
+The site-scaling results above were generated by a defective scalable evaluator and are superseded. Do not use its timing, SLO, chance-feasibility, cost-under-failure, CVaR, or VOI claims. The directories remain intact with an `INVALIDATED.md`; see Iteration 3 for corrected output and diagnosis. The matching aggregate no-failure cost figures in the corrected rerun do not rehabilitate affected measures from the original run.
+
+## Iteration 3 — Correct timing/failure semantics and exact information benchmarks
+
+**Date:** 2026-12-11
+**Question:** Did the prior null inspection result reflect genuinely low network information value, the three-link hash screen, solver inaccuracy, inspection price, or an implementation error?
+
+### Hypotheses locked before corrective rerun
+- H1: co-located children must wait for predecessor completion; restoring precedence changes workflow makespans and potentially SLO feasibility/placement decisions.
+- H2: charging only successfully executed task costs changes failure-state expected expenditure; the correction must not charge downstream tasks whose parents or sites failed.
+- H3: fractional-tail CVaR changes risk scores when the tail mass is nonintegral.
+- H4: exact three-site link EVPI may identify whether the earlier no-inspection outcome was caused by the three-link candidate screen or coordinate descent.
+- The 15-workflow held-out cohort (offset 10) and seeds/sites/topologies from `configs/site_scaling.json` were retained. No profile, inspection fee, workload, or algorithm parameter was tuned to the outcomes. Corrected full-scale outputs went to a new directory.
+
+### Correctness changes and regression evidence
+- Fixed `PlacementSolver.evaluate()`: for a same-site predecessor, child start is updated to `max(start, finish[parent])`; only transfer delay and transfer cost are omitted.
+- Reworked per-world execution to propagate site/link/parent failure. A task charges node-level API and compute only if it executes; a handoff incurs egress only if the target starts after all required parents and its route is available. One workflow failure penalty is charged once.
+- Introduced weighted empirical upper-tail CVaR with fractional tail mass, avoiding the prior upward rounding; added normalized world probabilities for exact finite enumeration and validated risk/CVaR/chance parameters and mapping dimensions.
+- Added `solve_exact()` with a configurable mapping-count guard and exact enumeration of all independent categorical link states and site availabilities for small infrastructure.
+- Added 11 timing/model regression checks beyond the previous suite: sequential co-located and distributed, parallel roots, fork-join co-located/distributed, failed transfer and failed target-site propagation/charges, posterior clamping of only observed links, exact prior normalization/marginals, fractional/weighted CVaR, and exact placement comparison. Total suite: 17 passed.
+- Audited remaining model semantics: the simulator assumes static independent site/link states, independent parallel task execution with unlimited site capacity, deterministic shortest-delay routing (egress billed over selected route edges), no queueing, no inspection duration, and task-level OAT API charges. These are explicit modeling assumptions, not deployment facts.
+
+### Exact three-site solver and VOI audit
+- Command: `python3 audit_scalable_model.py --workflows-per-pattern 5 --workflow-offset 10 --coordinate-rounds 1 --bootstrap-samples 2000 --bootstrap-seed 7331 --output-dir results/correctness_evpi_heldout_audit_20261211`.
+- Exact enumeration included 15 held-out workflows x 3 topologies = 45 cases, each with 27 placements (3-task sequential) or 243 placements (5-task workflows), and 72/216 possible nonzero-probability infrastructure states. Coordinate descent at the same one-round setting matched exact placement/objective in all 45; objective gap 0. This is evidence for these small cases only.
+- Exact one-link posterior evaluation covered every physical link: 105 link/workflow/topology candidates. Gross VOI on the current posterior risk-score objective was zero to numerical precision for all candidates; expected placement-switch probability was zero; net VOI was -$0.0005 each at the configured fee. The exact full-link network EVPI is zero for this cohort. Thus neither the fixed hash screen nor the coordinate heuristic caused the three-site network-information null result on these cases.
+- Full-state information also reveals site availability. Exact mean risk-score EVPI was $0.00010578/workflow; 15-workflow cluster bootstrap 95% CI [$0.00009903,$0.00011274]. The expected-cost perfect-information recourse policy saves $0.00001909/workflow relative to the exact risk-aware baseline; CI [$0.00001787,$0.00002032]. This policy satisfies the ex-ante .10 chance limit, and no state had a lower-cost failing placement than its best safe placement, so it is the maximum feasible expected-cost saving under the enumerated finite prior. It remains roughly 26x below the $0.0005 price of one inspection. This is a finite model result; bootstrap uncertainty describes only sampled workflow variation, not infrastructure-prior uncertainty.
+- This separates two conclusions: network inspection has no decision value in the tested co-location-dominated workflows; compute/site availability information has a small, nonzero but uneconomic bound. The original API-dominated economics are a fundamental research limitation.
+
+### Corrected full scaling rerun
+- Command: `python3 scalable_experiment.py --config configs/site_scaling.json --output-dir results/site_scaling_corrected_20261211`; same 630 episode settings and 4,410 policy rows as the earlier run, completed in 534.461 s. Analysis used 2,000 workflow-cluster bootstrap resamples, seed 7331.
+- All 1,830 candidate evaluations had gross VOI at or below numerical zero, no positive net VOI, no accepted inspection, and no placement switch. Realized SLO misses were zero in the cohort. This is consistent with the exact three-site result, but remains limited by the existing workload and coordinate search at larger site counts.
+- No-inspection costs remained $0.01147093 through 10 sites and $0.01141597 at 15–50 sites; API share was 97.91% and 98.38%, respectively. So the small cost decrease from adding a cheaper compute profile survives correction for this matched cohort. The old timing comparison is invalid: corrected full-mesh adaptive planning ranges from 0.084 s at 3 sites to 3.331 s at 50; hub-and-spoke and selective-peering 50-site means are 1.584 and 1.761 s.
+- Preserved original outputs under `results/site_scaling_confirmatory/` and `results/site_scaling_development_pilot/`; added local invalidation notices. New machine-readable candidate outcomes are in `candidate_diagnostics.csv` and end-to-end rows in `episodes.csv`.
+
+### Critical reassessment and next research direction
+- Candidate-pool sweeps and a new heuristic screening algorithm are deferred. **Revised by iteration 4:** exact evaluation of all three links establishes the null only for the 3-site cases. It does not validate the 50-site hash screen. The wider site catalog's dominant co-location profile likely suppresses decisions even under exhaustive inspection; this must be checked after correcting the infrastructure frontier/capacity model.
+- Next priority is a separate economic formulation with external API, self-hosted inference, and hybrid modes. It must encode equivalent quality/capability eligibility, accelerator profiles and throughput, queueing, availability, and nonduplicated costs. Keep external API tasks and their legitimate cost as a reference, and label self-hosted/GPU prices and throughput as scenario inputs until calibrated.
+- Then measure information about GPU/endpoint availability, throughput/queueing, and links under recurrent workloads with finite information validity. Only after placement-dependent inference economics create plausible action sensitivity should we compare hash, decision-aware, and exhaustive link/cross-resource candidate pools. Keep the current corrected experiment as the baseline ablation.
+- Outstanding correctness questions: validate directed/route-based transfer billing against a clearly specified cloud billing abstraction; quantify Monte Carlo error for rare availability under 32 worlds; add solver optimality audits at five sites and profile; model per-site concurrency/queues before claiming realistic parallel makespans; verify that the chance constraint is interpreted consistently under sequential observations and CVaR is not presented as dynamically consistent ex-ante risk.
+
 ### Remaining cleanup
 - Historical results retain different schemas and need per-experiment metadata audits before any pooling.
 - Poster metric generation is still coupled to the two historical run directories.
 - Full visual inspection of all PDF pages and author verification of citations/policy statements remain open.
 - System Python environment conflicts are external to this repository; a project virtual environment is recommended.
+# Direction update — generalized FinAgentOps framework (2026-12-11)
+
+Adopted the research title **FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds**. This is a change in research scope, not a retroactive reinterpretation of results. The objective now covers joint AI-agent and LLM inference placement, external API/self-hosted/hybrid architectures, heterogeneous CPU/GPU resources, placement-dependent compute/inference/communication costs, costly observations across compute/inference/network state, sequential decisions, and recurring executions with information expiry.
+
+Pandora's Box remains the primary theory for inspection economics, but it does not constrain method development to the classical index or current greedy VOI rule. Exact DP, stochastic programming, decision-focused Bayesian optimization, decomposition, and approximation methods are candidate tools, subject to structural fit and evidence. The objective is cost minimization under explicit constraints; no global optimality is implied absent a proof.
+
+Evidence boundary: corrected timing/cost/CVaR audits, exact small-instance solver/EVPI comparisons, and the synthetic 3–50-site link-information study are validated baseline results. The multi-architecture inference economics, joint compute/inference inspections, recurrent amortization, queueing, and scalable method guarantees are proposed research, not implemented findings. The course paper and historic outputs remain unchanged. The next iteration should specify equivalent model-quality eligibility and a non-duplicative cost ledger before implementing execution modes.
+
+## Iteration 4 — Cross-agent infrastructure and independent simulator review
+
+**Date:** 2026-12-11. **Task:** Establish shared Codex/Antigravity coordination and obtain an independent technical review before substantial new methods.
+
+### Integration validation
+- Added `AGENTS.md`, task queue, decision log, handoff/review/proposal directories, and `scripts/delegate_review.py`; documented roles and commands in README.
+- Local `agy` version is 1.5.28; `agy login --status` returned authenticated Google OAuth. Official headless print/JSON, plan-mode, and sandbox interfaces were verified from Google Antigravity CLI docs.
+- Wrapper dry-run and `py_compile` succeeded. The first live run inside the Codex filesystem sandbox could not persist AGY's conversation state beneath `$HOME/.gemini`; this was not bypassed. After approval for the CLI process to write its required local session data, the bounded task completed successfully with AGY plan mode/terminal sandbox requested and permission bypass disabled.
+- Full response: `research/collaboration/reviews/agy_COLLAB-01_20261211T053849Z.md`. Task ID COLLAB-01; CLI SUCCESS; commit `fb30a1f62493766caef8e72725cc50927248e8c1`; working tree dirty. Antigravity states it made no edits and ran no commands/tests, so this is static independent advice, not an experiment reproduction.
+
+### Independent findings and Codex disposition
+- Recalculated `hourly_usd / cpu_factor` across catalog prefixes: `s01` is both lowest effective compute cost and fastest through 10 sites; `s11` has these properties from 15 sites. Highest site availability is tied at 0.9995. With unlimited site capacity, the modeled cost/latency objective favors all-task co-location, structurally removing network sensitivity. This is a major alternative to the previous API-cost-only explanation.
+- The 45 coordinate/exhaustive matches are numerically real but not informative solver-gap validation: the solver starts include the same dominant homogeneous site. At 50 sites, the policy evaluates three of 1,225 full-mesh links; the 3-site all-link audit alone cannot validate this screen. Dominance indicates the current catalog may make even exhaustive 50-site VOI irrelevant, but a non-dominated regime is needed to test that mechanism.
+- Exact full-state risk-score EVPI is $0.00010578; expected-cost recourse saving is $0.00001909. Difference $0.00008669 (82.0%) is conditional-CVaR premium reduction when state uncertainty collapses, which may occur without a placement switch. The dollar-cost recourse bound, not the risk-score EVPI, is the comparable benchmark to the $0.0005 fee. Future work must select an ex-ante time-consistent risk criterion and report both score and economic VOI.
+- The 15-workflow sample contains one domain per pattern, and the 32-world MC misses a 0.0005 site outage with probability `0.9995^32 = 0.9841`. Bootstrap intervals therefore do not establish domain-general workload effects or infrastructure-prior uncertainty.
+- Static source review found further audit questions: unused scalable `STATE_AVAILABILITY`; ambiguous routing through failed hubs and per-hop egress semantics; transfer cost at partially completed joins; legacy aggregate API fallback with zero tasks executed; zero makespan for total nonexecution; and incomplete run provenance on exact-audit metadata. These are owned by SIM-01/02/03 and related queue tasks, not yet fixed.
+- Codex independently checked catalog arithmetic, selected-domain counts, the risk-score/cost-score decomposition, and relevant implementation references. One review claim that the paper's all-task cost equation was simply stale is qualified: it matches the legacy three-site simulator, while the problem is that the manuscript did not label the legacy/scalable semantic difference. This distinction is recorded in the disposition.
+
+### Research decision
+- Keep the review as advice and preserve its complete text. Do not adopt every proposal as fact. The immediate next implementation is correctness/model semantics (SIM-01/02/03), then a genuine solver-gap and diverse-workload protocol (OPT-02/EVAL-02), followed by inference economics and decision-consistent VOI. Candidate-screen sweeps wait until placement decisions can depend on inspected infrastructure.
+- The extended paper and verification report now qualify catalog dominance, risk-score EVPI, and legacy/scalable differences. The course-submission manuscript and historical experimental artifacts remain unchanged.

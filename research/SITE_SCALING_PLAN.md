@@ -1,5 +1,7 @@
 # Site-count scaling study: protocol and model scope
 
+> **Correction notice (2026-12-11):** This protocol predates a simulator correctness audit. The initial pilot and confirmatory outputs are preserved but invalidated; see their `INVALIDATED.md` files and Iteration 3 in `research/RESEARCH_LOG.md`. The corrected run reuses the locked cohort/configuration with corrected precedence, failure expenditure, and CVaR semantics. Future reruns must use the updated output paths in `configs/site_scaling*.json`.
+
 ## Question and hypotheses
 
 The study asks whether restricting placement to three sites is the principal reason inspection produced modest gains in the prior experiment. It separates (a) the benefit of adding placement alternatives without inspection from (b) the incremental benefit of paying to observe uncertain links at a fixed site count.
@@ -44,3 +46,6 @@ The catalog is an explicit synthetic scenario, not a list of deployed VMs. Repre
 - [Azure measured inter-region RTT statistics](https://learn.microsoft.com/en-us/azure/networking/azure-network-latency)
 
 The published price pages change over time; the values in the catalog are parameter snapshots/anchors and must not be presented as current procurement quotes.
+# Post-review qualification (2026-12-11)
+
+The initial scalable catalog is not a meaningful heterogeneous trade-off frontier for optimization: `s01` is fastest and has lowest hourly price per CPU factor for prefixes through 10 sites, and `s11` for 15–50, with availability tied at the best value. Because the simulator has unlimited site capacity and no queueing, placements co-locate at a dominant site. The observed zero network VOI and the 45 coordinate/exact matches therefore do not establish the effect of site count, candidate screening, or solver quality under distributed placements. The selected 15 workflows also span only one domain per pattern, and the 32 sampled worlds have poor resolution for 0.0005 availability events. Preserve this study as a conditional baseline; next scaling studies require a justified non-dominated catalog, finite capacity/queues, stratified held-out workloads, rare-event handling, and exact small-instance gap checks. See the Antigravity review and disposition in `research/collaboration/reviews/`.

@@ -1,0 +1,6 @@
+metric,mean,ci95_low,ci95_high,workflow_clusters,bootstrap_samples,bootstrap_seed
+coordinate_feasible_score_gap_usd,0.0,0.0,0.0,15,2000,7331
+network_evpi_terminal_score_usd,0.0,0.0,0.0,15,2000,7331
+full_state_evpi_terminal_score_usd,0.00010577577654468727,9.903139871274238e-05,0.000112743360339646,15,2000,7331
+risk_baseline_cost_saving_vs_full_state_pi_usd,1.9085362906105277e-05,1.78691698743726e-05,2.0315969991252282e-05,15,2000,7331
+full_state_pi_violation_probability,2.499999999999448e-07,2.499999999999448e-07,2.499999999999448e-07,15,2000,7331

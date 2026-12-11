@@ -1,16 +1,28 @@
-# FinAgentOps: risk-aware multi-cloud agent workflow placement
+# FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
-FinAgentOps is a research simulator for assigning tasks in AI-agent workflow DAGs to private and public cloud sites. It studies whether paid, pre-execution observations of uncertain network links change the best chance-constrained placement enough to justify their inspection cost. The codebase supports trace reconstruction, topology-aware simulation, baseline and adaptive inspection policies, statistical analysis, figures, and two manuscript versions.
+FinAgentOps is a research framework for cost-efficient AI agent orchestration under infrastructure uncertainty and costly information acquisition. Its objective is to minimize end-to-end expenditure over agent placement, inference placement/architecture, communication, and information actions subject to quality, resource, availability, and service constraints. “Cost-optimal” describes this objective; it does not imply that the current heuristics or the general problem have a global-optimality guarantee.
 
 The workload source is Open Agent Traces (OAT), a generated benchmark rather than production telemetry. Cloud prices, availability, link capacities, latency distributions, and failure penalties are modeled scenario inputs. CloudSim Plus contributes relative compute speed factors only; this repository does not claim production-cloud calibration or validation.
 
-## Research question and formulation
+## Research objectives and questions
+
+The research direction jointly considers (i) placement of interdependent AI agents, (ii) external API, self-hosted, and hybrid LLM inference, and (iii) whether to acquire information about computing performance, GPU availability, inference throughput, queueing, endpoint availability, and networks. The intended economic model includes placement-dependent inference, compute, communication, and inspection costs, while enforcing equivalent model-quality/capability requirements when execution architectures are compared. Recurring executions and finite information-validity periods are part of the planned sequential-decision model.
+
+The main research questions are: when does an inspection change an economically meaningful orchestration decision enough to repay its cost; how do API, self-hosted, and hybrid execution alter that value under quality constraints; which exact or approximate combinatorial methods preserve decision quality as the action space grows; and how do repeated runs amortize inspection cost before information becomes stale? Pandora’s Box remains the primary theoretical foundation for costly sequential inspection, but method selection is open to dynamic programming, stochastic programming, decision-focused Bayesian optimization/knowledge gradient, decomposition, and approximation methods when justified by the structure and scale.
+
+### Validated baseline and proposed extensions
+
+Validated repository evidence is narrower than the framework direction: the current simulator models synthetic trace-derived agent DAGs, a placement-independent external API charge, heterogeneous site compute prices/speeds, uncertain network links, and paid link-state inspection. The corrected 3–50-site study and exact small-instance EVPI audit are documented below. An independent review found that the synthetic catalog has a fastest/lowest-effective-compute-cost site in each prefix and no finite capacity/queueing, structurally favoring co-location. The zero network-VOI result is therefore conditional on this catalog and workload, not evidence that site count or API charges alone explain the result. This negative result is retained as the baseline.
+
+Proposed, not yet validated, extensions include quality-constrained API/self-hosted/hybrid inference, heterogeneous CPU/GPU capacity and queueing, placement-dependent inference costs, compute/inference/network inspections, information validity over recurring executions, and scalable optimization with explicit optimality-gap reporting. See the [research plan](research/RESEARCH_PLAN.md) for staged hypotheses and evaluation gates.
+
+## Existing mathematical formulation and results
 
 The reference simulator assigns tasks among the original three sites, routes communication over three network topologies, and exhaustively evaluates placements. It is preserved for reproducing the original study. A separate scalable simulator accepts nested site catalogs of 3, 5, 8, 10, 15, 20, or 50 sites and Full Mesh, Hub-and-Spoke, or Selective Peering graphs. It retains the cost, nested posterior mean/CVaR score, and chance constraint, but uses approximate coordinate descent and sampled worlds at larger scales; do not conflate its results with exact enumeration.
 
 Information acquisition is modeled as a paid, noiseless reveal of a link's categorical good/degraded/failed state. The one-step policy inspects a link only when its expected posterior score improvement exceeds the inspection price. The exact adaptive policy is a finite dynamic-programming oracle for expected accumulated inspection charges plus terminal posterior score on the small modeled topology. Neither policy is established as a general method for reducing realized cost or optimizing ex-ante CVaR of total policy cost.
 
-The core empirical setting has 403 conformant generated traces, three topologies, and 13 policies. Existing paired two-seed comparisons do not establish a general realized-cost benefit from inspection; their workflow-clustered intervals include zero. See the [results summary](docs/project/RESULTS.md), [research plan](research/RESEARCH_PLAN.md), [evidence matrix](research/CLAIM_EVIDENCE_MATRIX.md), and [research log](research/RESEARCH_LOG.md).
+The historical core empirical setting has 403 conformant generated traces, three topologies, and 13 policies. Existing paired comparisons do not establish a general realized-cost benefit from inspection. See the [results summary](docs/project/RESULTS.md), [research plan](research/RESEARCH_PLAN.md), [evidence matrix](research/CLAIM_EVIDENCE_MATRIX.md), and [research log](research/RESEARCH_LOG.md).
 
 ## Repository layout
 
@@ -116,19 +128,21 @@ The analysis pairs policies on shared workflow/state draws and bootstraps by wor
 
 The separate `scalable_experiment.py` engine preserves the reference experiment and supports arbitrary catalog prefixes up to 50 sites. Profiles span private datacenters and AWS, Azure, and Google Cloud region/AZ scenarios. Prices, performance, availability, latency, bandwidth, and transfer charges are scenario inputs; approximate locations and links are synthetic. The catalog is not provider benchmarking. The adaptive policy screens three candidate links at each scale, so its VOI is not globally optimized across all links. Large-site mapping uses deterministic coordinate descent, not exhaustive search.
 
-The locked primary config runs a paired cohort (15 workflows, 2 seeds, 32 sampled worlds, 3 topologies, 7 site counts) and writes 4,410 policy rows:
+The locked primary config runs a paired cohort (15 workflows, 2 seeds, 32 sampled worlds, 3 topologies, 7 site counts) and writes 4,410 policy rows. The initially published `results/site_scaling_confirmatory/` and `results/site_scaling_development_pilot/` are preserved but **superseded**: their evaluator omitted same-site predecessor completion times, charged compute/API for tasks blocked by failures, and used a rounded-tail CVaR estimator. Do not use those runs for timing, failure-cost, chance-feasibility, or VOI claims. Corrected outputs are in `results/site_scaling_corrected_20261211/`.
 
 ```bash
 python3 scalable_experiment.py --config configs/site_scaling.json \
-  --output-dir results/site_scaling_confirmatory
-python3 analyze_scaling.py results/site_scaling_confirmatory \
-  --output results/site_scaling_confirmatory/summary.csv \
+  --output-dir results/site_scaling_corrected_20261211
+python3 analyze_scaling.py results/site_scaling_corrected_20261211 \
+  --output results/site_scaling_corrected_20261211/summary.csv \
   --bootstrap-samples 2000 --seed 7331
-python3 plot_scaling.py results/site_scaling_confirmatory/summary.csv \
-  --output results/site_scaling_confirmatory/site_scaling.svg
+python3 plot_scaling.py results/site_scaling_corrected_20261211/summary.csv \
+  --output results/site_scaling_corrected_20261211/site_scaling.svg
+python3 audit_scalable_model.py --workflows-per-pattern 5 --workflow-offset 10 \
+  --coordinate-rounds 1 --output-dir results/correctness_evpi_heldout_audit_20261211
 ```
 
-`configs/site_scaling_pilot.json` is development-only and uses an overlapping, smaller cohort. Keep its outputs separate from confirmatory results. Each run writes metadata including the command, revision, seeds, workflow IDs, model limits, and runtime. The checked-in `results/site_scaling_confirmatory/` directory contains the current run, paired bootstrap summary, and figure. Its 50-site result uses a 1,225-edge Full Mesh; the all-physical-inspection baseline charges for every link and is included as an overhead counterfactual.
+`audit_scalable_model.py` enumerates every link/site-availability state and every placement for the three-site model, then reports one-link VOI and network/full-state EVPI. It is exact for the finite synthetic prior and small workload instances. Each corrected scaling run writes per-candidate gross/net VOI and placement-switch diagnostics alongside episode rows. The corrected 50-site Full Mesh contains 1,225 edges; exhaustive VOI evaluation over all such edges is not included in the primary run.
 
 Additional checked-in scenario configurations include `configs/payload_stress.json` and `configs/inspection_cost_low.json`. Their default output paths correspond to historical experiments; override `--output-dir` before rerunning to protect those results.
 
@@ -174,9 +188,43 @@ The exact small-instance test checks a two-link complementarity example against 
 
 The package organization and configuration layer are infrastructure changes; they do not alter the placement algorithm. A seed-6111 rerun reproduced five core comparison policies within `1e-12`, while `greedy_taskwise` initially differed in 115 of 1,209 mappings. A follow-up removed hash-order nondeterminism; the final rerun differs from the historical result in 82 mappings. Its source revision is still missing, so the remaining discrepancy is unresolved. The initial literature review found close agent-workflow scheduling work; a systematic 30–50 paper review and novelty assessment remain open.
 
-The site-count study found a small paired placement-cost decrease from 15 to 50 sites, driven by a newly available lower-compute-cost site; API charges still account for 97.9–98.4% of total cost. Adaptive VOI selected no inspections in this cohort at the configured fee, so wider site choice alone did not reveal an information-acquisition benefit. This negative result is conditional on the synthetic catalog, three screened candidate links, two seeds, 15 workflows, and approximate solver. Planning time rose with site count, reaching about 3.15 s per adaptive decision at 50 sites in the Full Mesh. See [site-scaling protocol](research/SITE_SCALING_PLAN.md), [paired results](results/site_scaling_confirmatory/summary.csv), [figure](results/site_scaling_confirmatory/site_scaling.svg), and [verification report](VERIFICATION_REPORT.md).
+The corrected run reproduces the small paired placement-cost decrease at 15–50 sites, with API charges at 97.9–98.4% of total. It finds no adaptive inspections or placement switches. The exact three-site audit finds zero one-link gross VOI across 105 candidates and zero all-link network EVPI in 45 workflow/topology cases. Mean full-state terminal risk-score EVPI is about $0.000106 per workflow, but roughly $0.0000867 (82%) is conditional-CVaR premium reduction under perfect information and can occur without a placement switch. Perfect information saves about $0.000019 in expected cost versus the exact risk-aware baseline, below the $0.0005 cost of one inspection. The three-site audit evaluated every link, but the site catalog structurally favors co-location; it does not validate screening under a non-dominated/capacity-constrained regime or validate coordinate descent gaps. Evidence remains conditional on the synthetic profiles, 15 workflow clusters, two scenario seeds for the scale run, and current cost model. See [corrected scaling results](results/site_scaling_corrected_20261211/summary.csv), [candidate diagnostics](results/site_scaling_corrected_20261211/candidate_diagnostics.csv), [exact EVPI audit](results/correctness_evpi_heldout_audit_20261211/summary.csv), [figure](results/site_scaling_corrected_20261211/site_scaling.svg), and [verification report](VERIFICATION_REPORT.md).
 
-Priority work includes replacing synthetic profiles with calibrated traces, expanding held-out workflows and scenario seeds, measuring gross VOI over candidate links, testing a richer communication-heavy workload mix, benchmarking coordinate descent against exact enumeration at small sizes, and resolving the historical `greedy_taskwise` provenance gap. The current evidence does not support provider-performance, general cost-saving, or global VOI scalability claims.
+An independent review found that the saved corrected-scale cost and SLO outcomes are unaffected by cross-policy optimizer-cache reuse, but historical `policy_search_seconds` and `optimizer_score_calls` are contaminated and must not be used for runtime comparisons. The cache isolation fix and a regression test are in the current checkpoint. New exact-audit output separates cost savings for risk-neutral and risk-score-optimal mappings and records dirty-tree provenance. See [the review disposition](research/collaboration/reviews/VALIDATION-01_DISPOSITION.md) and [checkpoint smoke output](results/checkpoint_validation_20261211/).
+
+The highest-value next work is to audit the scalable model's link availability, rare-event handling, and failure/transfer edge cases, then add a non-dominated resource frontier, finite capacity/queueing, and diverse held-out workloads. The existing exact three-site all-link null is structurally explained by a dominant co-location site; hash-screen quality and nontrivial solver gaps remain untested. After restoring decision sensitivity, specify the quality-constrained API/self-hosted/hybrid economic model and revisit compute/network information. The current evidence does not support provider-performance or general cost-saving claims.
+
+## Multi-agent research collaboration
+
+The shared working title is **FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds**. Codex initially leads simulator/code, experiments, architecture, reproducibility, and integration. Google Antigravity (AGY) initially provides independent mathematical, literature, statistical, protocol, and implementation review. Both may challenge any claim. These roles do not make either agent authoritative: validate mathematical statements with derivations/tests and literature with primary sources.
+
+Collaboration records live in `AGENTS.md` (shared rules), `research/TASK_QUEUE.md` (owner, dependencies, status, completion criteria), `research/DECISIONS.md` (durable choices), and `research/collaboration/{handoffs,reviews,proposals}/`. Significant outcomes should also update the existing research log, evidence matrix, literature matrix, research plan, and verification report where appropriate; do not copy their contents wholesale into the new coordination files.
+
+### Check AGY availability and run a bounded review
+
+Install and authenticate the official Antigravity CLI separately. This repository does not install or authenticate AGY for you. Check its version/session:
+
+```bash
+agy --version
+agy login --status
+```
+
+The headless integration uses the official [single-prompt/print interface](https://antigravity.google/docs/cli/headless/) and [CLI flags](https://antigravity.google/docs/cli/reference/). From the repository root, review the current initial handoff and save a provenance-stamped response:
+
+```bash
+python3 scripts/delegate_review.py --dry-run
+python3 scripts/delegate_review.py --task-id COLLAB-01 --timeout 900
+```
+
+The wrapper invokes `agy --print` with `--mode plan --sandbox --output-format json`, records UTC time, CLI version, Git `HEAD`, and whether the checkout was dirty, and writes a report under `research/collaboration/reviews/`. It does not bypass permissions or apply recommendations. It intentionally omits CLI stderr from saved reports because diagnostics can contain local details. Review output is untrusted advice; inspect it before use. Do not ask an unauthenticated agent to reveal or modify credentials. Use manual Markdown handoffs if AGY is unavailable, the sandbox/permissions block a task, or headless mode fails.
+
+### Concurrent changes and review cycle
+
+Claim a queue item and list owned files before work. For review-only tasks, prefer the wrapper and avoid changing the files under review until the response is captured. For concurrent implementation, preserve/commit current work and create separate branches or worktrees from a clean, recorded commit; this checkout may contain pending local research changes, so do not branch from it until those changes are handled. Do not edit the same files or write into the same result directory concurrently. Review diffs and evidence before integration; run relevant checks, update provenance/evidence records, and merge only after independent validation. Never execute arbitrary commands copied from an agent response.
+
+Record wall-clock and local compute caps, solver/experiment budgets, held-out access, and allowed review rounds in each handoff. The initial collaboration task had a 900-second Antigravity cap (596 seconds used). The next simulator audit is initially capped at four hours wall time, two local CPU hours, exact cases up to 10,000 mappings, no full scaling rerun, and two revision rounds; expansion requires a decision-log entry.
+
+The first cross-agent task is COLLAB-01, a read-only audit of DAG timing, simulator accounting, EVPI/VOI, candidate selection, solver gaps, and the next inference economics. Its brief and response are retained in `research/collaboration/handoffs/` and `research/collaboration/reviews/`. The initial review completed under `agy 1.5.28` with an authenticated Google OAuth session. Its report is `research/collaboration/reviews/agy_COLLAB-01_20261211T053849Z.md`; Codex’s independent evidence check and disposition are in `COLLAB-01_DISPOSITION.md`. It found important simulator/evaluation gaps now tracked in the task queue. AGY version/authentication availability is environment-specific and should be rechecked when delegating.
 
 ## References and citation
 
@@ -184,4 +232,4 @@ Key background includes Weitzman's Pandora's Box search, correlated and nonoblig
 
 For software use, cite the repository as:
 
-> FinAgentOps research codebase, “Risk-Aware Multi-Cloud Agentic Workflow Mapping via Pandora's Box Optimization,” version 0.2.0 (research software; no archival DOI assigned).
+> FinAgentOps: *Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds*, research software (no archival DOI assigned).

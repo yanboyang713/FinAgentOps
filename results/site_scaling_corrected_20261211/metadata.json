@@ -1,0 +1,128 @@
+{
+  "command": [
+    "python3",
+    "scalable_experiment.py",
+    "--config",
+    "configs/site_scaling.json",
+    "--output-dir",
+    "results/site_scaling_corrected_20261211"
+  ],
+  "source_revision": "fb30a1f62493766caef8e72725cc50927248e8c1",
+  "working_tree_dirty": true,
+  "python_version": "3.14.10",
+  "runtime_seconds": 534.461,
+  "site_counts": [
+    3,
+    5,
+    8,
+    10,
+    15,
+    20,
+    50
+  ],
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "seeds": [
+    6111,
+    6112
+  ],
+  "workflows_per_pattern": 5,
+  "workflow_offset": 10,
+  "workflows": [
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0012",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0013",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0015",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0017",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0018",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0010",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0013",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0014",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0015",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0016",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0011",
+      "pattern": "parallel"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0012",
+      "pattern": "parallel"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0014",
+      "pattern": "parallel"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0015",
+      "pattern": "parallel"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0016",
+      "pattern": "parallel"
+    }
+  ],
+  "scenario_samples": 32,
+  "inspection_candidates": 3,
+  "inspection_cost_usd_per_link": 0.0005,
+  "max_inspections": 2,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "optimization_rounds": 1,
+  "service_scale": 1.0,
+  "payload_scale": 1.0,
+  "optimizer": "deterministic multi-start coordinate descent for the prior placement; warm-start one-pass coordinate descent for posterior branches",
+  "network_uncertainty": "independent categorical good/degraded/failed links; independent site availability draws",
+  "limits": [
+    "Scenario rates and site profiles are synthetic; catalog prices are reference anchors, not provider quotations.",
+    "Inspection is screened to a stable hash-ranked subset of physical links.",
+    "Large-site placement optimization is approximate; exact enumeration is infeasible for 50^5 mappings."
+  ]
+}

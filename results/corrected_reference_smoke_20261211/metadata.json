@@ -1,0 +1,84 @@
+{
+  "command": [
+    "python3",
+    "scalable_experiment.py",
+    "--site-counts",
+    "3",
+    "--workflows-per-pattern",
+    "1",
+    "--workflow-offset",
+    "0",
+    "--seeds",
+    "6111,6112",
+    "--scenario-samples",
+    "32",
+    "--inspection-candidates",
+    "3",
+    "--inspection-cost",
+    "0.0005",
+    "--max-inspections",
+    "2",
+    "--risk-weight",
+    "0.5",
+    "--alpha",
+    "0.9",
+    "--chance-limit",
+    "0.1",
+    "--optimization-rounds",
+    "2",
+    "--output-dir",
+    "results/corrected_reference_smoke_20261211"
+  ],
+  "source_revision": "fb30a1f62493766caef8e72725cc50927248e8c1",
+  "working_tree_dirty": true,
+  "python_version": "3.14.10",
+  "runtime_seconds": 1.797,
+  "site_counts": [
+    3
+  ],
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "seeds": [
+    6111,
+    6112
+  ],
+  "workflows_per_pattern": 1,
+  "workflow_offset": 0,
+  "workflows": [
+    {
+      "domain": "customer-support-triage",
+      "run_id": "run-0000",
+      "pattern": "sequential"
+    },
+    {
+      "domain": "code-review-pipeline",
+      "run_id": "run-0000",
+      "pattern": "supervisor"
+    },
+    {
+      "domain": "academic-paper-review",
+      "run_id": "run-0000",
+      "pattern": "parallel"
+    }
+  ],
+  "scenario_samples": 32,
+  "inspection_candidates": 3,
+  "inspection_cost_usd_per_link": 0.0005,
+  "max_inspections": 2,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "optimization_rounds": 2,
+  "service_scale": 1.0,
+  "payload_scale": 1.0,
+  "optimizer": "deterministic multi-start coordinate descent for the prior placement; warm-start one-pass coordinate descent for posterior branches",
+  "network_uncertainty": "independent categorical good/degraded/failed links; independent site availability draws",
+  "limits": [
+    "Scenario rates and site profiles are synthetic; catalog prices are reference anchors, not provider quotations.",
+    "Inspection is screened to a stable hash-ranked subset of physical links.",
+    "Large-site placement optimization is approximate; exact enumeration is infeasible for 50^5 mappings."
+  ]
+}

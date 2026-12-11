@@ -1,0 +1,34 @@
+{
+  "command": [
+    "python3",
+    "/home/yanboyang713/projects/FinAgentOps/src/finagentops/evaluation/audit_scalable_model.py",
+    "--output-dir",
+    "results/checkpoint_validation_20261211",
+    "--workflows-per-pattern",
+    "1",
+    "--topologies",
+    "full_mesh,hub_and_spoke,selective_peering",
+    "--bootstrap-samples",
+    "200"
+  ],
+  "source_revision": "fb30a1f62493766caef8e72725cc50927248e8c1",
+  "working_tree_dirty": true,
+  "runtime_seconds": 7.722,
+  "site_count": 3,
+  "topologies": [
+    "full_mesh",
+    "hub_and_spoke",
+    "selective_peering"
+  ],
+  "workflows_per_pattern": 1,
+  "workflow_offset": 0,
+  "risk_weight": 0.5,
+  "alpha": 0.9,
+  "chance_limit": 0.1,
+  "inspection_cost_usd": 0.0005,
+  "coordinate_rounds": 1,
+  "bootstrap_samples": 200,
+  "bootstrap_seed": 7331,
+  "world_enumeration": "exact independent categorical link and site availability prior",
+  "placement_enumeration": "exact all mappings; coordinate search compared at configured rounds"
+}

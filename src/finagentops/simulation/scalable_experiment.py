@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import itertools
 import json
 import math
 import random
@@ -28,6 +29,39 @@ STATE_AVAILABILITY = (0.999, 0.97, 0.0)
 STATE_BANDWIDTH_FACTOR = (1.0, 0.25, 0.0)
 STATE_LATENCY_FACTOR = (1.0, 2.5, math.inf)
 TOPOLOGIES = ("full_mesh", "hub_and_spoke", "selective_peering")
+
+
+def empirical_upper_cvar(values: list[float], alpha: float,
+                         weights: list[float] | None = None) -> float:
+    """Upper-tail CVaR for a finite weighted empirical distribution.
+
+    Uses fractional mass at the VaR boundary, matching the Rockafellar--
+    Uryasev empirical expected-shortfall definition when N*(1-alpha) is not
+    an integer.
+    """
+    if not values:
+        raise ValueError("CVaR requires at least one observation")
+    if not 0.0 <= alpha < 1.0:
+        raise ValueError("alpha must be in [0, 1)")
+    if weights is None:
+        weights = [1.0 / len(values)] * len(values)
+    if len(weights) != len(values) or any(weight < 0.0 for weight in weights):
+        raise ValueError("weights must be nonnegative and match values")
+    weight_sum = math.fsum(weights)
+    if weight_sum <= 0.0:
+        raise ValueError("weights must have positive sum")
+    ordered = sorted(((float(value), weight / weight_sum)
+                      for value, weight in zip(values, weights)), reverse=True)
+    tail_mass = 1.0 - alpha
+    remaining = tail_mass
+    numerator = 0.0
+    for value, mass in ordered:
+        taken = min(remaining, mass)
+        numerator += taken * value
+        remaining -= taken
+        if remaining <= 1e-15:
+            break
+    return numerator / tail_mass
 
 
 @dataclass(frozen=True)
@@ -234,6 +268,36 @@ def generate_worlds(infra: Infrastructure, workflow_id: str, seed: int,
     return worlds
 
 
+def enumerate_worlds_exact(infra: Infrastructure, payloads: tuple[float, ...],
+                           max_worlds: int = 100_000) -> list[tuple[World, float]]:
+    """Enumerate the independent link/site prior exactly for small systems."""
+    world_count = 3 ** len(infra.links) * 2 ** len(infra.sites)
+    if world_count > max_worlds:
+        raise ValueError(f"exact infrastructure enumeration requires {world_count} worlds; limit is {max_worlds}")
+    result = []
+    for states in itertools.product(range(3), repeat=len(infra.links)):
+        link_probability = math.prod(infra.links[i].probabilities[state]
+                                     for i, state in enumerate(states))
+        if link_probability == 0.0:
+            continue
+        for availability_bits in itertools.product((False, True), repeat=len(infra.sites)):
+            site_probability = math.prod(
+                site.availability if up else (1.0 - site.availability)
+                for site, up in zip(infra.sites, availability_bits))
+            probability = link_probability * site_probability
+            if probability == 0.0:
+                continue
+            route_tables = {
+                round(payload, 3): _route_matrices(infra, states, payload)
+                for payload in set(payloads)
+            }
+            result.append((World(tuple(states), tuple(availability_bits), route_tables), probability))
+    total = math.fsum(probability for _, probability in result)
+    if not math.isclose(total, 1.0, rel_tol=1e-10, abs_tol=1e-12):
+        raise ArithmeticError(f"enumerated prior probabilities sum to {total}, not one")
+    return result
+
+
 def condition_worlds(infra: Infrastructure, base: list[World], observations: dict[int, int],
                      payloads: tuple[float, ...]) -> list[World]:
     if not observations:
@@ -251,11 +315,29 @@ def condition_worlds(infra: Infrastructure, base: list[World], observations: dic
 
 class PlacementSolver:
     def __init__(self, workflow: dict, infra: Infrastructure, worlds: list[World],
-                 risk_weight: float, alpha: float, chance_limit: float):
+                 risk_weight: float, alpha: float, chance_limit: float,
+                 world_weights: list[float] | None = None):
         self.workflow, self.infra, self.worlds = workflow, infra, worlds
         self.risk_weight, self.alpha, self.chance_limit = risk_weight, alpha, chance_limit
+        if not 0.0 <= risk_weight <= 1.0:
+            raise ValueError("risk_weight must be in [0, 1]")
+        if not 0.0 <= alpha < 1.0:
+            raise ValueError("alpha must be in [0, 1)")
+        if not 0.0 <= chance_limit <= 1.0:
+            raise ValueError("chance_limit must be in [0, 1]")
         self.nodes = workflow["nodes"]
         self.n = len(self.nodes)
+        if not self.worlds:
+            raise ValueError("at least one infrastructure world is required")
+        if world_weights is None:
+            self.world_weights = [1.0 / len(self.worlds)] * len(self.worlds)
+        else:
+            if len(world_weights) != len(self.worlds) or any(w < 0.0 for w in world_weights):
+                raise ValueError("world_weights must be nonnegative and match worlds")
+            total_weight = math.fsum(world_weights)
+            if total_weight <= 0.0:
+                raise ValueError("world_weights must have positive sum")
+            self.world_weights = [w / total_weight for w in world_weights]
         self.edges = workflow["edges"]
         self.payloads = tuple(sorted({round(float(e["payload_bytes"]), 3) for e in self.edges}))
         self.order = self._topological_order()
@@ -292,60 +374,86 @@ class PlacementSolver:
     def evaluate(self, mapping: tuple[int, ...]) -> tuple[float, float, float, float]:
         if mapping in self.cache:
             return self.cache[mapping]
+        if len(mapping) != self.n or any(site < 0 or site >= len(self.infra.sites)
+                                         for site in mapping):
+            raise ValueError("mapping must assign every task to a valid site")
         self.score_calls += 1
         costs, violations, latencies = [], [], []
-        compute_costs, egress_costs, failure_costs = [], [], []
-        api_cost = float(self.workflow.get("api_cost_usd", 0.0))
+        api_costs, compute_costs, egress_costs, failure_costs = [], [], [], []
+        workflow_api_cost = float(self.workflow.get("api_cost_usd", 0.0))
+        has_node_api_costs = all("api_cost_usd" in node for node in self.nodes)
         deadline = max(1.0, float(self.workflow["observed_service_latency_ms"]) * 1.15)
         for world in self.worlds:
             finish = [0.0] * self.n
+            executed = [False] * self.n
             egress_cost = 0.0
-            impossible = False
+            compute = 0.0
+            api = 0.0
+            failed = False
             for i in self.order:
                 site = self.infra.sites[mapping[i]]
                 if not world.site_up[mapping[i]]:
-                    impossible = True
+                    failed = True
+                    continue
                 start = 0.0
+                blocked = False
+                task_egress = 0.0
                 for parent, edge in self.pred[i]:
+                    if not executed[parent]:
+                        blocked = True
+                        break
                     src, dst = mapping[parent], mapping[i]
                     if src == dst:
+                        # Co-location removes only network delay and transfer
+                        # charge. DAG precedence still requires parent finish.
+                        start = max(start, finish[parent])
                         continue
                     payload = round(float(edge["payload_bytes"]), 3)
                     delays, transfer = world.routes[payload]
                     if not math.isfinite(float(delays[src, dst])):
-                        impossible = True
-                        start = math.inf
-                        continue
+                        blocked = True
+                        failed = True
+                        break
                     start = max(start, finish[parent] + float(delays[src, dst]))
-                    egress_cost += (float(edge["payload_bytes"]) / 1_000_000_000
+                    task_egress += (float(edge["payload_bytes"]) / 1_000_000_000
                                     * float(transfer[src, dst]))
+                if blocked:
+                    failed = True
+                    continue
                 service = float(self.nodes[i]["service_ms"])
                 finish[i] = start + service / site.cpu_factor
-            makespan = max(finish, default=0.0)
-            violation = impossible or makespan > deadline
-            compute = sum(float(node["service_ms"]) * self.infra.sites[mapping[i]].hourly_usd
-                          / (3_600_000 * self.infra.sites[mapping[i]].cpu_factor)
-                          for i, node in enumerate(self.nodes))
+                executed[i] = True
+                egress_cost += task_egress
+                compute += (service * site.hourly_usd
+                            / (3_600_000 * site.cpu_factor))
+                if has_node_api_costs:
+                    api += float(self.nodes[i]["api_cost_usd"])
+            makespan = max((finish[i] for i in range(self.n) if executed[i]), default=0.0)
+            violation = failed or not all(executed) or makespan > deadline
+            if not has_node_api_costs:
+                # Compatibility for hand-built workflows predating per-task
+                # OAT costs. Reconstructed OAT records always carry node costs.
+                api = workflow_api_cost
             penalty = FAILURE_PENALTY_USD if violation else 0.0
-            costs.append(api_cost + compute + egress_cost + penalty)
+            costs.append(api + compute + egress_cost + penalty)
+            api_costs.append(api)
             compute_costs.append(compute)
             egress_costs.append(egress_cost)
             failure_costs.append(penalty)
             violations.append(float(violation))
             latencies.append(makespan)
-        mean = statistics.fmean(costs)
-        tail_count = max(1, math.ceil((1.0 - self.alpha) * len(costs)))
-        cvar = statistics.fmean(sorted(costs, reverse=True)[:tail_count])
+        mean = math.fsum(weight * cost for weight, cost in zip(self.world_weights, costs))
+        cvar = empirical_upper_cvar(costs, self.alpha, self.world_weights)
         score = (1.0 - self.risk_weight) * mean + self.risk_weight * cvar
-        miss_prob = statistics.fmean(violations)
-        mean_latency = statistics.fmean(latencies)
+        miss_prob = math.fsum(weight * miss for weight, miss in zip(self.world_weights, violations))
+        mean_latency = math.fsum(weight * latency for weight, latency in zip(self.world_weights, latencies))
         result = (score, mean, miss_prob, mean_latency)
         self.cache[mapping] = result
         self.component_cache[mapping] = {
-            "api_cost_usd": api_cost,
-            "compute_cost_usd": statistics.fmean(compute_costs),
-            "egress_cost_usd": statistics.fmean(egress_costs),
-            "failure_penalty_usd": statistics.fmean(failure_costs),
+            "api_cost_usd": math.fsum(w * x for w, x in zip(self.world_weights, api_costs)),
+            "compute_cost_usd": math.fsum(w * x for w, x in zip(self.world_weights, compute_costs)),
+            "egress_cost_usd": math.fsum(w * x for w, x in zip(self.world_weights, egress_costs)),
+            "failure_penalty_usd": math.fsum(w * x for w, x in zip(self.world_weights, failure_costs)),
         }
         return result
 
@@ -391,6 +499,15 @@ class PlacementSolver:
             if best is None or (self._key(candidate, objective), candidate) < (self._key(best, objective), best):
                 best = candidate
         return best or tuple([0] * self.n)
+
+    def solve_exact(self, objective: str = "risk", max_mappings: int = 100_000) -> tuple[int, ...]:
+        """Exhaustively solve small placement instances for audit/benchmark use."""
+        site_count = len(self.infra.sites)
+        mapping_count = site_count ** self.n
+        if mapping_count > max_mappings:
+            raise ValueError(f"exact placement requires {mapping_count} mappings; limit is {max_mappings}")
+        return min(itertools.product(range(site_count), repeat=self.n),
+                   key=lambda mapping: (self._key(mapping, objective), mapping))
 
     def taskwise_greedy(self) -> tuple[int, ...]:
         m = len(self.infra.sites)
@@ -456,22 +573,16 @@ def run_episode(workflow: dict, infra: Infrastructure, seed: int, samples: int,
     true_world = realized_world(infra, workflow_id, seed, payloads)
     true_states = {idx: state for idx, state in enumerate(true_world.link_states)}
     context_cache: dict[tuple[tuple[int, int], ...], list[World]] = {(): base_worlds}
-    solver_cache = {}
 
     def solve(observations, objective="risk", warm=None, rounds=optimization_rounds):
         key = tuple(sorted(observations.items()))
         if key not in context_cache:
             context_cache[key] = condition_worlds(infra, base_worlds, dict(key), payloads)
-        # Each observation context is reused across all policies and branches.
-        skey = (key, objective)
-        if warm is None and skey in solver_cache:
-            solver = solver_cache[skey]
-            mapping = solver.solve(objective=objective, rounds=rounds)
-            return solver, mapping
+        # Reuse posterior worlds, but isolate each optimizer instance. Sharing
+        # PlacementSolver also shares its evaluation cache and counters, which
+        # contaminates per-policy runtime and score-call measurements.
         solver = PlacementSolver(workflow, infra, context_cache[key], risk_weight, alpha, chance_limit)
         mapping = solver.solve(objective=objective, warm=warm, rounds=rounds)
-        if warm is None:
-            solver_cache[skey] = solver
         return solver, mapping
 
     prior_started = time.perf_counter()
@@ -484,21 +595,23 @@ def run_episode(workflow: dict, infra: Infrastructure, seed: int, samples: int,
     # before choosing to inspect.
     voi_obs: dict[int, int] = {}
     voi_mapping = prior_map
-    voi_calls = prior_solver.score_calls
+    voi_calls = 0
     inspection_seq = []
     accepted_nets = []
+    voi_diagnostics: list[dict] = []
     voi_started = time.perf_counter()
     while len(inspection_seq) < max_inspections:
-        _, current_map = solve(voi_obs, warm=voi_mapping, rounds=1)
-        current_solver = PlacementSolver(workflow, infra,
-            context_cache[tuple(sorted(voi_obs.items()))], risk_weight, alpha, chance_limit)
+        current_solver, current_map = solve(voi_obs, warm=voi_mapping, rounds=1)
+        voi_calls += current_solver.score_calls
         current_score = current_solver.evaluate(current_map)[0]
         best_action, best_net = None, 0.0
+        decision_records = []
         for edge_idx in pool:
             if edge_idx in voi_obs:
                 continue
             link = infra.links[edge_idx]
             expected = 0.0
+            switch_probability = 0.0
             for state, probability in enumerate(link.probabilities):
                 if probability <= 0:
                     continue
@@ -507,15 +620,42 @@ def run_episode(workflow: dict, infra: Infrastructure, seed: int, samples: int,
                 branch_solver, branch_map = solve(branch, warm=current_map, rounds=1)
                 expected += probability * branch_solver.evaluate(branch_map)[0]
                 voi_calls += branch_solver.score_calls
-            net = current_score - expected - inspection_cost
+                if branch_map != current_map:
+                    switch_probability += probability
+            gross = current_score - expected
+            net = gross - inspection_cost
+            record = {
+                "step": len(inspection_seq) + 1,
+                "edge_index": edge_idx,
+                "link": link.name,
+                "conditioning_observations_json": json.dumps({
+                    infra.links[idx].name: state for idx, state in sorted(voi_obs.items())
+                }, sort_keys=True),
+                "state_probabilities_json": json.dumps(link.probabilities),
+                "current_terminal_score_usd": current_score,
+                "expected_posterior_score_usd": expected,
+                "gross_voi_usd": gross,
+                "inspection_cost_usd": inspection_cost,
+                "net_voi_usd": net,
+                "placement_switch_probability": switch_probability,
+                "selected": False,
+            }
+            decision_records.append(record)
             if net > best_net + 1e-15:
                 best_action, best_net = edge_idx, net
+        if best_action is not None:
+            for record in decision_records:
+                if record["edge_index"] == best_action:
+                    record["selected"] = True
+                    break
+        voi_diagnostics.extend(decision_records)
         if best_action is None:
             break
         accepted_nets.append(best_net)
         voi_obs[best_action] = true_states[best_action]
         inspection_seq.append(best_action)
-        _, voi_mapping = solve(voi_obs, warm=current_map, rounds=1)
+        update_solver, voi_mapping = solve(voi_obs, warm=current_map, rounds=1)
+        voi_calls += update_solver.score_calls
     voi_elapsed = time.perf_counter() - voi_started
 
     # Policies share infrastructure, prior scenarios, candidate action pool,
@@ -577,9 +717,13 @@ def run_episode(workflow: dict, infra: Infrastructure, seed: int, samples: int,
             "inspected_links": "|".join(infra.links[i].name for i in sorted(observations)),
             "candidate_link_count": len(pool), "physical_link_count": len(infra.links),
             "optimizer_score_calls": posterior_solver.score_calls,
+            "voi_branch_score_calls": voi_calls if policy == "adaptive_voi" else 0,
+            "adaptive_total_score_calls": (prior_solver.score_calls + voi_calls
+                                           if policy == "adaptive_voi" else 0),
             "policy_search_seconds": search_seconds,
             "service_scale": service_scale, "payload_scale": payload_scale,
             "mean_accepted_net_voi_usd": statistics.fmean(accepted_nets) if accepted_nets else 0.0,
+            "voi_candidate_diagnostics_json": json.dumps(voi_diagnostics, sort_keys=True),
         })
     return rows
 
@@ -643,16 +787,27 @@ def main() -> None:
     run_started = time.perf_counter()
     total = len(counts) * len(topologies) * len(seeds) * len(workflows)
     completed = 0
+    candidate_diagnostics = []
     for count in counts:
         sites = load_sites(args.site_catalog, count)
         for topology in topologies:
             infra = Infrastructure(sites, topology)
             for seed in seeds:
                 for workflow in workflows:
-                    rows.extend(run_episode(workflow, infra, seed, args.scenario_samples,
+                    episode_rows = run_episode(workflow, infra, seed, args.scenario_samples,
                         args.inspection_candidates, args.inspection_cost, args.max_inspections,
                         args.risk_weight, args.alpha, args.chance_limit, args.optimization_rounds,
-                        args.service_scale, args.payload_scale))
+                        args.service_scale, args.payload_scale)
+                    rows.extend(episode_rows)
+                    adaptive_row = next(row for row in episode_rows if row["policy"] == "adaptive_voi")
+                    for diagnostic in json.loads(adaptive_row["voi_candidate_diagnostics_json"]):
+                        candidate_diagnostics.append({
+                            "workflow_id": workflow["run_id"], "domain": workflow["domain"],
+                            "pattern": workflow["pattern"], "seed": seed,
+                            "site_count": count, "topology": topology,
+                            "service_scale": args.service_scale,
+                            "payload_scale": args.payload_scale, **diagnostic,
+                        })
                     completed += 1
                     print(f"completed {completed}/{total}: {count} sites, {topology}, {workflow['run_id']}, seed {seed}")
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -660,6 +815,15 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    diagnostic_fields = (list(candidate_diagnostics[0]) if candidate_diagnostics
+                         else ["workflow_id", "seed", "site_count", "topology", "step",
+                               "edge_index", "link", "gross_voi_usd", "inspection_cost_usd",
+                               "net_voi_usd", "placement_switch_probability", "selected"])
+    with (args.output_dir / "candidate_diagnostics.csv").open(
+            "w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=diagnostic_fields)
+        writer.writeheader()
+        writer.writerows(candidate_diagnostics)
     try:
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                   check=True, capture_output=True, text=True).stdout.strip()
