@@ -1,6 +1,6 @@
 # FinAgentOps Overnight Research Report — 2026-12-11
 
-**Status:** Working report; final revision, review disposition, and ending Git checkpoint will be filled before 09:00 EST.  
+**Status:** Final closeout; validated local checkpoint created, no push.  
 **Research objective:** FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds.
 
 ## 1. Executive summary
@@ -14,7 +14,7 @@ Exact synthetic models show that recurrent information can beat an immediate-VOI
 ## 2. Starting and ending Git revisions
 
 - Starting revision: c47c7b43bea429392ea5cb32495f5b8e1a72407a; working tree clean.
-- Ending revision: pending final validated local commit.
+- Validated source/results checkpoint: `f51c70d` (`Advance FinAgentOps overnight research validation`). This commit contains the full overnight implementation, experiment artifacts, manuscripts, and report. The final handoff reports the repository tip after this status update.
 - No push is authorized or planned.
 
 ## 3. Research time and computational resources
@@ -251,4 +251,4 @@ The bounded FreeInference parser and complete BLIS commands are in README.md. So
 - **Final validation (rerun at 08:27 EST):** Full suite passed 80 tests (2.85 s), Python compilation passed, and `git diff --check` passed. Extended paper compiled to 21 pages; course paper compiled to 10 pages. The first rebuild after adding the fee corollary exposed a missing LaTeX theorem environment; it was declared, and the final rebuild succeeds. The successful PDFs are outside the repository under `/tmp/finagentops-overnight-{extended,course}/`. No undefined citation/reference was found in either final log; several underfull boxes remain in the extended paper. Independently recomputed input/source hashes for all four penalty-run manifests and the shared-network manifest; all match. Added a log-scale EVPI/fee plot with 95% cluster intervals at `results/chance_certificate_v4_20261211/penalty_sensitivity_plot.{pdf,svg}` and embedded the PDF in the extended manuscript.
 - **Decision and mathematical result:** Added a finite-model proposition and proof in the extended paper for the sufficient certificate: if pointwise statewise cost-minimum recourse is feasible under the shared ex-ante chance constraint, then it attains a lower bound over every information/randomization policy on that same state/action cost table. A corollary gives an inspection fee no-go test (`d` at least the no-information-to-pointwise-minimum cost gap). These are elementary results and not claimed as novel. Keep the operational scope narrow: this certificate and the link-information null do not establish compute-side workload EVPI; recurrent static amortization is only a full-information bound. Do not claim a GPU-serving result or positive deployment benefit from this iteration.
 - **Reproduction commands:** `PYTHONPATH=src python3 -m pytest -q`; `PYTHONPATH=src python3 scripts/validate_randomized_policy_lp.py --cases 20000 --seed 20261213`; `PYTHONPATH=src python3 scripts/plot_evpi_penalty_sensitivity.py --input results/chance_certificate_v4_20261211/penalty_sensitivity.csv --output-prefix results/chance_certificate_v4_20261211/penalty_sensitivity_plot`; penalty commands in `results/chance_certificate_v4_20261211/README.md`; shared signal command in `results/shared_chance_voi_exact_v3_20261211/README.md`; compile manuscripts with `latexmk -g -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/finagentops-overnight-extended extended-paper.tex` from `manuscripts/extended/`, and similarly with `course-paper.tex` from `manuscripts/course/`.
-- **Checkpoint:** Awaiting final Git checkpoint attempt. No push is authorized. The partial Antigravity review remains partial; no independent reviewer ran the tests or reproduced the experiment.
+- **Checkpoint:** Local commit `f51c70d` created after the final tests, compilation, manuscript builds, result-hash audit, and staged source/config whitespace check. No push was performed. The partial Antigravity review remains partial; no independent reviewer ran the tests or reproduced the experiment.
