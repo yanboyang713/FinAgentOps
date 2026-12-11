@@ -1,5 +1,15 @@
 # Repository restructure verification report
 
+## Course submission final preparation (2026-12-11, 13:15 ET; authoritative manuscript status)
+
+- **Research/evidence freeze:** `928737f01cf01d8e8a806d093ea4bdf5cd1965c5`; this pass changed manuscript wording/layout only. No experiments, source algorithms, simulation parameters, or research claims were added.
+- **Page accounting:** 12 total PDF pages. Main-text content (through the conclusion) occupies pages 1–10. Appendices A and B share page 10 with the end of the main text; the generative-AI disclosure is also on page 10. The reference list begins on page 11 and occupies pages 11–12. Therefore, the submission is **10 pages excluding references**, counting appendices. The main-text and appendix spans overlap on page 10 and are not additive. No course-specific manuscript copy was created.
+- **Author/disclosure:** title page lists Boyang Yan, Department of Computer Science, University of Virginia. A generative-AI use disclosure appears at the end of page 10.
+- **Build:** from `manuscripts/extended/`, `latexmk -g -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/finagentops-course-final extended-paper.tex` completed successfully. Final PDF: `manuscripts/extended/extended-paper.pdf` (letter size, 12 pages, 381420 bytes). SHA-256: TeX `678e4e4a0bda03511db09a17e6d9c67dbbb43332d804e9e440f0b5b4b43896b1`; PDF `fe207b25f56252f6d8fe1d761fb2574ccd03d9c3eaebdf619c6639dbfbf9fd55`.
+- **QA:** inspected a rendered contact sheet of all 12 pages and full-size renders of pages 4 and 10. The comparison table is legible with ragged-right columns; the appendix points to the repository's verification report for full result paths and provenance. No overfull/underfull boxes, missing figures, or unresolved citation/reference warnings. Title/author, equations, tables, figure, appendix, disclosure, and bibliography were visually checked. `git diff --check` passed. The pre-cutoff 91-test suite remains the applicable software test result; it was not rerun because experiments and research implementation are frozen.
+- **Remaining issue:** the course page-limit rule is applied as instructed (references excluded, appendices included). Page 10 contains both conclusion and appendices, so the main-text and appendix counts overlap. A course-specific citation style/rubric was not available in the repository; the final PDF is ready for the author's personal review.
+- **Final checkpoint:** manuscript-only closeout commit; revision is reported with the submission handoff.
+
 ## Research cutoff checkpoint (2026-12-11, 12:00 ET)
 
 - Experimental and implementation work is frozen at `928737f01cf01d8e8a806d093ea4bdf5cd1965c5` (starting revision `337b2ace32dc2ceabed06e3ce41e75249f38e44b`). The checkpoint is local; no push was made.
