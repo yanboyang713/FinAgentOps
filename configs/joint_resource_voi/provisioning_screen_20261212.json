@@ -1,0 +1,22 @@
+{
+  "experiment_id": "JOINT-PROV-01",
+  "description": "Preregistered synthetic sensitivity adding endogenous per-episode rental charges for site slots to the unchanged JOINT-OPP-01 development grid.",
+  "base_instance_config": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "provisioning_enabled": true,
+  "slot_rent_units_per_episode": [0.05, 0.20, 0.50],
+  "slot_rent_interpretation": "Synthetic sensitivity values on the existing normalized cost scale; not provider prices or empirically calibrated rental costs.",
+  "registered_base_scenarios": 384,
+  "registered_total_scenarios": 1152,
+  "policy_classes": ["no_information", "best_optional_single_sensor", "exact_adaptive_inspection", "perfect_information_lower_cost"],
+  "risk_model": "Risk-neutral expected operating cost; no shared chance constraint in this stage.",
+  "cpu_budget_minutes": 10,
+  "wall_budget_minutes": 20,
+  "evidence_class": "exploratory exact finite-list-schedule synthetic sensitivity",
+  "prohibitions": [
+    "Do not change any base workload, prior, state, throughput, operating charge, activation charge, deadline, penalty, observation likelihood, network input, or inspection fee.",
+    "Do not interpret synthetic normalized units as monetary cloud savings or slot-rent values.",
+    "Do not reuse prior held-out OAT data or tune the rent values from observed results.",
+    "Do not call the model globally exact beyond the enumerated route and topological-list-schedule action class.",
+    "Do not modify existing JOINT-OPP-01 result directories."
+  ]
+}
