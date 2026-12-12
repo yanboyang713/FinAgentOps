@@ -1,0 +1,39 @@
+{
+  "experiment_id": "JOINT-PROV-CHANCE-01",
+  "description": "Exact shared ex-ante chance-constrained evaluation of the existing endogenous one/two-slot provisioning action class.",
+  "base_instance_config": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "slot_rent_units_per_slot_episode": 0.20,
+  "max_provisionable_slots_per_used_site": 2,
+  "chance_limit": 0.10,
+  "chance_limit_provenance": "Inherited numerical limit from prior synthetic model; not a calibrated service level.",
+  "registered_cells": 384,
+  "policy_classes": ["deterministic", "root_randomized"],
+  "policies": ["no_information", "best_single_sensor", "all_sensor_adaptive", "free_perfect_state_revelation"],
+  "pilot_cell": {
+    "pattern": "independent_tasks",
+    "deadline": 2.5,
+    "site_degradation_probability": 0.3,
+    "site_degradation_correlation": 0.5,
+    "network_degradation_probability": 0.3,
+    "sensor_accuracy": 1.0,
+    "inspection_fee": 0.0,
+    "selection_reason": "Maximum topological-priority action count and complete observation branching in the registered finite design; pilot is complexity/correctness only, not a performance sample."
+  },
+  "limits": {
+    "cpu_budget_minutes": 10,
+    "per_cell_wall_seconds": 15,
+    "max_exact_sites": 2,
+    "max_tasks": 4,
+    "max_worlds": 8,
+    "max_sensors": 3
+  },
+  "evidence_class": "exploratory exact finite-list-schedule synthetic shared-chance sensitivity",
+  "prohibitions": [
+    "Do not tune the rent, deadline, inspection fee, observation accuracy, prior, risk threshold, or late penalty using results.",
+    "Do not pool deterministic and root-randomized policy classes.",
+    "Do not treat scenario grid cells as independent statistical samples or report population confidence intervals.",
+    "Do not interpret normalized synthetic costs as measured cloud savings or provider prices.",
+    "Do not claim global optimality outside the enumerated route, slot-vector, topological-list-priority, earliest-slot schedule class.",
+    "Do not reuse prior RBRP held-out workflows as confirmatory evidence."
+  ]
+}
