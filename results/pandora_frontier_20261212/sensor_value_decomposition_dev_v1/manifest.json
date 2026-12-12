@@ -1,0 +1,1155 @@
+{
+  "run_id": "EVAL-05-sensor-value-decomposition-dev-v1",
+  "status": "per_workflow_timeout_partial",
+  "evaluation_status": "development-only sensor value decomposition; synthetic/unmatched economics",
+  "config_path": "configs/pandora_frontier/sensor_value_decomposition_dev_20261212.json",
+  "config_sha256": "cf320a3ed254a4ab3ca505e563def11ec9bfca41a8aa96197f9884120985c39f",
+  "base_config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "trace_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "heldout_metadata_sha256": "0053eab27857ebd5a4fad0015e40fe0cb5066db6a4a784254d490a4c7906c045",
+  "algorithm_sha256": "8af3c15ff1a684e7efc4ce072d0076df2ba91d13fe32cbbe64dc8662317c8802",
+  "runner_sha256": "7476f2fa617dc5b65f3861d928efab6ce79eec12596a16b12279de85aef27b19",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "workflow_ids": [
+    "academic-paper-review/run-0001",
+    "customer-support-triage/run-0000",
+    "code-review-pipeline/run-0000",
+    "academic-paper-review/run-0003",
+    "customer-support-triage/run-0001",
+    "code-review-pipeline/run-0001",
+    "academic-paper-review/run-0005",
+    "customer-support-triage/run-0002",
+    "code-review-pipeline/run-0002",
+    "academic-paper-review/run-0007",
+    "customer-support-triage/run-0003",
+    "code-review-pipeline/run-0003"
+  ],
+  "wall_seconds": 44.26496572900214,
+  "process_user_cpu_seconds": 43.888038,
+  "cells": [
+    {
+      "horizon": 1,
+      "state_persistence": 0.95,
+      "status": "complete",
+      "workflow_count": 12,
+      "interrupted_workflow_id": null,
+      "rows": [
+        {
+          "workflow_id": "academic-paper-review/run-0001",
+          "pattern": "parallel",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.012620031562781204,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.012620031562781204,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 9.48081339130491e-10,
+            "runtime_seconds": 0.0037497779994737357,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.01125089269261227,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.011459226025945603,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.001369138870168934,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0011608055368356011,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 7.048709968135447e-09,
+              "runtime_seconds": 0.011085734004154801,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.012620031562781204,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.012620031562781204,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 9.48081339130491e-10,
+              "runtime_seconds": 0.005997843007207848,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.01125089269261227,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.011459226025945603,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.001369138870168934,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0011608055368356011,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 7.048709968135447e-09,
+            "runtime_seconds": 0.011085734004154801,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.01125089269261227,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.011459226025945603,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.001369138870168934,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0011608055368356011,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 7.048709968135447e-09,
+            "runtime_seconds": 0.00813664800080005,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "customer-support-triage/run-0000",
+          "pattern": "sequential",
+          "node_count": 3,
+          "action_count": 8,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.004462909058205204,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.004462909058205204,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 9.785567531631068e-09,
+            "runtime_seconds": 0.003870778004056774,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.0037371725340444076,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.003945505867377741,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0007257365241607962,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0005174031908274628,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 5.250982981763741e-09,
+              "runtime_seconds": 0.0071971849974943325,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.004462909058205204,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.004462909058205204,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 9.785567531631068e-09,
+              "runtime_seconds": 0.0066605230094864964,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0037371725340444076,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.003945505867377741,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0007257365241607962,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0005174031908274628,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 5.250982981763741e-09,
+            "runtime_seconds": 0.0071971849974943325,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0037371725340444076,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.003945505867377741,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0007257365241607962,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0005174031908274628,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 5.250982981763741e-09,
+            "runtime_seconds": 0.010549076992901973,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "code-review-pipeline/run-0000",
+          "pattern": "supervisor",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.010492392142760662,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.010492392142760662,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 5.37160817215554e-09,
+            "runtime_seconds": 0.006462523000664078,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.009009255889165192,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.009217589222498525,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0014831362535954705,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0012748029202621376,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 2.536069472480751e-09,
+              "runtime_seconds": 0.013301400002092123,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.010492392142760662,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.010492392142760662,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 5.37160817215554e-09,
+              "runtime_seconds": 0.014846988007775508,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.009009255889165192,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009217589222498525,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0014831362535954705,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0012748029202621376,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 2.536069472480751e-09,
+            "runtime_seconds": 0.013301400002092123,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.009009255889165192,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009217589222498525,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0014831362535954705,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0012748029202621376,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 2.536069472480751e-09,
+            "runtime_seconds": 0.02483466500416398,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "academic-paper-review/run-0003",
+          "pattern": "parallel",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.010227355852440976,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.010227355852440976,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 1.7909857364523107e-09,
+            "runtime_seconds": 0.004899941006442532,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.009103238629439759,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.009311571962773092,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0011241172230012173,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0009157838896678844,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 5.933654611059436e-09,
+              "runtime_seconds": 0.011071614993852563,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.010227355852440976,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.010227355852440976,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 1.7909857364523107e-09,
+              "runtime_seconds": 0.009539120001136325,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.009103238629439759,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009311571962773092,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0011241172230012173,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0009157838896678844,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 5.933654611059436e-09,
+            "runtime_seconds": 0.011071614993852563,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.009103238629439759,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009311571962773092,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0011241172230012173,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0009157838896678844,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 5.933654611059436e-09,
+            "runtime_seconds": 0.016178317993762903,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "customer-support-triage/run-0001",
+          "pattern": "sequential",
+          "node_count": 3,
+          "action_count": 8,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0037887237289951914,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.0037887237289951914,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 7.350484975895966e-09,
+            "runtime_seconds": 0.002569385993410833,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.0033965110441109884,
+              "inspection_cost_usd_proxy": 0.00018518518518518518,
+              "total_cost_usd_proxy": 0.0035816962292961737,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.000392212684884203,
+              "net_voi_usd_proxy_vs_no_inspection": 0.00020702749969901766,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.37037037037037035,
+              "residual_duality_gap_usd_proxy": 7.1958084235136666e-09,
+              "runtime_seconds": 0.0055698889918858185,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.0037887237289951914,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.0037887237289951914,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 7.350484975895966e-09,
+              "runtime_seconds": 0.005563509010244161,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0033965110441109884,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.0035816962292961737,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.000392212684884203,
+            "net_voi_usd_proxy_vs_no_inspection": 0.00020702749969901766,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 7.1958084235136666e-09,
+            "runtime_seconds": 0.0055698889918858185,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0033965110441109884,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.0035816962292961737,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.000392212684884203,
+            "net_voi_usd_proxy_vs_no_inspection": 0.00020702749969901766,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 7.1958084235136666e-09,
+            "runtime_seconds": 0.006436933996155858,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "code-review-pipeline/run-0001",
+          "pattern": "supervisor",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.007574786411879111,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.007574786411879111,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 9.974869596106328e-09,
+            "runtime_seconds": 0.008032794008613564,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.006877061376973102,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.007085394710306435,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0006977250349060084,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0004893917015726754,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 8.568482126949939e-09,
+              "runtime_seconds": 0.020826596999540925,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.007574786411879111,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.007574786411879111,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 9.974869596106328e-09,
+              "runtime_seconds": 0.012805263002519496,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.006877061376973102,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.007085394710306435,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0006977250349060084,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0004893917015726754,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 8.568482126949939e-09,
+            "runtime_seconds": 0.020826596999540925,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.006877061376973102,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.007085394710306435,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0006977250349060084,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0004893917015726754,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 8.568482126949939e-09,
+            "runtime_seconds": 0.02527251999708824,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "academic-paper-review/run-0005",
+          "pattern": "parallel",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.009979079985701217,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.009979079985701217,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 2.5037967792823634e-09,
+            "runtime_seconds": 0.004417499992996454,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.008833793689782581,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.009042127023115914,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0011452862959186356,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0009369529625853027,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 7.444324184868734e-10,
+              "runtime_seconds": 0.0096985869895434,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.009979079985701217,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.009979079985701217,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 2.5037967792823634e-09,
+              "runtime_seconds": 0.007829475012840703,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.008833793689782581,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009042127023115914,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0011452862959186356,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0009369529625853027,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 7.444324184868734e-10,
+            "runtime_seconds": 0.0096985869895434,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.008833793689782581,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.009042127023115914,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0011452862959186356,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0009369529625853027,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 7.444324184868734e-10,
+            "runtime_seconds": 0.012994704011362046,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "customer-support-triage/run-0002",
+          "pattern": "sequential",
+          "node_count": 3,
+          "action_count": 8,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.002120194723711315,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.002120194723711315,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.0,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 0.0,
+            "runtime_seconds": 0.00030587399669457227,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.002120194723711315,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.002120194723711315,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.0,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 0.0,
+              "runtime_seconds": 0.0005120189889566973,
+              "inspection_sensor_set": []
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.002120194723711315,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.002120194723711315,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.0,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 0.0,
+              "runtime_seconds": 0.00039820699021220207,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.002120194723711315,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.002120194723711315,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.0,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 0.0,
+            "runtime_seconds": 0.0005120189889566973,
+            "inspection_sensor_set": []
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.002120194723711315,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.002120194723711315,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.0,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 0.0,
+            "runtime_seconds": 0.0006749789899913594,
+            "inspection_sensor_set": []
+          }
+        },
+        {
+          "workflow_id": "code-review-pipeline/run-0002",
+          "pattern": "supervisor",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.006551941905762006,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.006551941905762006,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 5.497507900298348e-10,
+            "runtime_seconds": 0.006899054002133198,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.005909393664030345,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.006117726997363679,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0006425482417316605,
+              "net_voi_usd_proxy_vs_no_inspection": 0.00043421490839832665,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 1.923605546551299e-09,
+              "runtime_seconds": 0.012180374003946781,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.006551941905762006,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.006551941905762006,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 5.497507900298348e-10,
+              "runtime_seconds": 0.01238648800062947,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.005909393664030345,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.006117726997363679,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0006425482417316605,
+            "net_voi_usd_proxy_vs_no_inspection": 0.00043421490839832665,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 1.923605546551299e-09,
+            "runtime_seconds": 0.012180374003946781,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.005909393664030345,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.006117726997363679,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0006425482417316605,
+            "net_voi_usd_proxy_vs_no_inspection": 0.00043421490839832665,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 1.923605546551299e-09,
+            "runtime_seconds": 0.014306600001873448,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "academic-paper-review/run-0007",
+          "pattern": "parallel",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.007905232450513524,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.007905232450513524,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 4.976904964537621e-09,
+            "runtime_seconds": 0.0036198229936417192,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.007086761411609809,
+              "inspection_cost_usd_proxy": 0.00020833333333333337,
+              "total_cost_usd_proxy": 0.007295094744943142,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0008184710389037148,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0006101377055703818,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.41666666666666674,
+              "residual_duality_gap_usd_proxy": 4.739773753169307e-09,
+              "runtime_seconds": 0.008120590006001294,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.007905232450513524,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.007905232450513524,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 4.976904964537621e-09,
+              "runtime_seconds": 0.006807997997384518,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.007086761411609809,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.007295094744943142,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0008184710389037148,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0006101377055703818,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 4.739773753169307e-09,
+            "runtime_seconds": 0.008120590006001294,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.007086761411609809,
+            "inspection_cost_usd_proxy": 0.00020833333333333337,
+            "total_cost_usd_proxy": 0.007295094744943142,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0008184710389037148,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0006101377055703818,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.41666666666666674,
+            "residual_duality_gap_usd_proxy": 4.739773753169307e-09,
+            "runtime_seconds": 0.010739734992966987,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "customer-support-triage/run-0003",
+          "pattern": "sequential",
+          "node_count": 3,
+          "action_count": 8,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.003334032091082796,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.003334032091082796,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 5.642526293425654e-09,
+            "runtime_seconds": 0.002009709001868032,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.0030974673326914543,
+              "inspection_cost_usd_proxy": 0.00018518518518518518,
+              "total_cost_usd_proxy": 0.0032826525178766396,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.00023656475839134179,
+              "net_voi_usd_proxy_vs_no_inspection": 5.137957320615642e-05,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.37037037037037035,
+              "residual_duality_gap_usd_proxy": 1.081186027426101e-09,
+              "runtime_seconds": 0.008324624999659136,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.003334032091082796,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.003334032091082796,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 5.642526293425654e-09,
+              "runtime_seconds": 0.004694263989222236,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0030974673326914543,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.0032826525178766396,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.00023656475839134179,
+            "net_voi_usd_proxy_vs_no_inspection": 5.137957320615642e-05,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 1.081186027426101e-09,
+            "runtime_seconds": 0.008324624999659136,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0030974673326914543,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.0032826525178766396,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.00023656475839134179,
+            "net_voi_usd_proxy_vs_no_inspection": 5.137957320615642e-05,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 1.081186027426101e-09,
+            "runtime_seconds": 0.01036814899998717,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "code-review-pipeline/run-0003",
+          "pattern": "supervisor",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.005677175607110703,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.005677175607110703,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 3.5716043837730194e-09,
+            "runtime_seconds": 0.0052330940088722855,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.005451641893400429,
+              "inspection_cost_usd_proxy": 0.00018518518518518518,
+              "total_cost_usd_proxy": 0.005636827078585614,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.00022553371371027402,
+              "net_voi_usd_proxy_vs_no_inspection": 4.034852852508909e-05,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.37037037037037035,
+              "residual_duality_gap_usd_proxy": 1.6054098770854064e-09,
+              "runtime_seconds": 0.012684956993325613,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.005677175607110703,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.005677175607110703,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 3.5716043837730194e-09,
+              "runtime_seconds": 0.010372147997259162,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.005451641893400429,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.005636827078585614,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.00022553371371027402,
+            "net_voi_usd_proxy_vs_no_inspection": 4.034852852508909e-05,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 1.6054098770854064e-09,
+            "runtime_seconds": 0.012684956993325613,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.005451641893400429,
+            "inspection_cost_usd_proxy": 0.00018518518518518518,
+            "total_cost_usd_proxy": 0.005636827078585614,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.00022553371371027402,
+            "net_voi_usd_proxy_vs_no_inspection": 4.034852852508909e-05,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.37037037037037035,
+            "residual_duality_gap_usd_proxy": 1.6054098770854064e-09,
+            "runtime_seconds": 0.018509613000787795,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "horizon": 3,
+      "state_persistence": 0.95,
+      "status": "per_workflow_timeout_partial",
+      "workflow_count": 2,
+      "interrupted_workflow_id": "code-review-pipeline/run-0000",
+      "rows": [
+        {
+          "workflow_id": "academic-paper-review/run-0001",
+          "pattern": "parallel",
+          "node_count": 5,
+          "action_count": 32,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.0375175455676026,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.0375175455676026,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 1.074209943219273e-09,
+            "runtime_seconds": 0.0303810949990293,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.032281239866317105,
+              "inspection_cost_usd_proxy": 0.00036645852465715345,
+              "total_cost_usd_proxy": 0.032647698390974256,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0052363057012854985,
+              "net_voi_usd_proxy_vs_no_inspection": 0.004869847176628347,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.7329170493143069,
+              "residual_duality_gap_usd_proxy": 4.080411931950412e-09,
+              "runtime_seconds": 0.7661784069932764,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.0375175455676026,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.0375175455676026,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 1.074209943219273e-09,
+              "runtime_seconds": 0.35697807399265,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.032281239866317105,
+            "inspection_cost_usd_proxy": 0.00036645852465715345,
+            "total_cost_usd_proxy": 0.032647698390974256,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0052363057012854985,
+            "net_voi_usd_proxy_vs_no_inspection": 0.004869847176628347,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.7329170493143069,
+            "residual_duality_gap_usd_proxy": 4.080411931950412e-09,
+            "runtime_seconds": 0.7661784069932764,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.032281239866317105,
+            "inspection_cost_usd_proxy": 0.00036645852465715345,
+            "total_cost_usd_proxy": 0.032647698390974256,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0052363057012854985,
+            "net_voi_usd_proxy_vs_no_inspection": 0.004869847176628347,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.7329170493143069,
+            "residual_duality_gap_usd_proxy": 4.080411931950412e-09,
+            "runtime_seconds": 2.2931314100133022,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        },
+        {
+          "workflow_id": "customer-support-triage/run-0000",
+          "pattern": "sequential",
+          "node_count": 3,
+          "action_count": 8,
+          "no_inspection": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.013623670314747538,
+            "inspection_cost_usd_proxy": 0.0,
+            "total_cost_usd_proxy": 0.013623670314747538,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+            "net_voi_usd_proxy_vs_no_inspection": 0.0,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.0,
+            "residual_duality_gap_usd_proxy": 6.2142386115376924e-09,
+            "runtime_seconds": 0.08643189699796494,
+            "inspection_sensor_set": []
+          },
+          "single_sensor_candidates": {
+            "single_synthetic_compute_signal": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.010784842347151258,
+              "inspection_cost_usd_proxy": 0.0003563294023422308,
+              "total_cost_usd_proxy": 0.01114117174949349,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0028388279675962795,
+              "net_voi_usd_proxy_vs_no_inspection": 0.002482498565254048,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.7126588046844615,
+              "residual_duality_gap_usd_proxy": 1.1068645236478325e-09,
+              "runtime_seconds": 2.2705692680028733,
+              "inspection_sensor_set": [
+                "synthetic_compute_signal"
+              ]
+            },
+            "single_synthetic_gpu_availability_probe": {
+              "feasible": true,
+              "operating_cost_usd_proxy": 0.013623670314747538,
+              "inspection_cost_usd_proxy": 0.0,
+              "total_cost_usd_proxy": 0.013623670314747538,
+              "gross_voi_usd_proxy_vs_no_inspection": 0.0,
+              "net_voi_usd_proxy_vs_no_inspection": 0.0,
+              "probability_of_any_slo_violation": 0.1,
+              "expected_inspection_count": 0.0,
+              "residual_duality_gap_usd_proxy": 6.2142386115376924e-09,
+              "runtime_seconds": 1.2412236199888866,
+              "inspection_sensor_set": []
+            }
+          },
+          "best_single": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.010784842347151258,
+            "inspection_cost_usd_proxy": 0.0003563294023422308,
+            "total_cost_usd_proxy": 0.01114117174949349,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0028388279675962795,
+            "net_voi_usd_proxy_vs_no_inspection": 0.002482498565254048,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.7126588046844615,
+            "residual_duality_gap_usd_proxy": 1.1068645236478325e-09,
+            "runtime_seconds": 2.2705692680028733,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          },
+          "joint": {
+            "feasible": true,
+            "operating_cost_usd_proxy": 0.010784842347151258,
+            "inspection_cost_usd_proxy": 0.0003563294023422308,
+            "total_cost_usd_proxy": 0.01114117174949349,
+            "gross_voi_usd_proxy_vs_no_inspection": 0.0028388279675962795,
+            "net_voi_usd_proxy_vs_no_inspection": 0.002482498565254048,
+            "probability_of_any_slo_violation": 0.1,
+            "expected_inspection_count": 0.7126588046844615,
+            "residual_duality_gap_usd_proxy": 1.1068645236478325e-09,
+            "runtime_seconds": 6.728746397988289,
+            "inspection_sensor_set": [
+              "synthetic_compute_signal"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Development-only diagnostic on existing generated OAT IDs and unchanged synthetic model inputs; not confirmatory or real-cloud evidence."
+}

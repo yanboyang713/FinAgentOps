@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-12 — Fee-corrected sensor-value decomposition
+
+- Added an exploratory H=1 forced-sensor evaluation on development and internal held-aside RBRP workflow cohorts. Direct observation-to-action enumeration cross-checks the exact one-sensor shared-risk solver; the manuscript reports gross/net value by risk-neutral, deterministic shared-chance, and randomized shared-chance policy class.
+- Corrected a fee-accounting defect in the diagnostic and added a regression for one-time inspection-fee accounting. Prior forced-sensor outputs are preserved but invalidated; corrected randomized compute net value is positive in 8/12 development and 7/12 held-aside workflows, with descriptive mean intervals including zero. Availability does not clear its fee in either cohort.
+- Marked the held-aside cohort as internal to the same synthetic OAT corpus, not external confirmation. No calibrated savings or novel algorithm claim is made.
+
+## 2026-12-12 — Recurrent policy audit and longer-horizon research
+
+- Corrected the recurrent Pareto frontier to branch future decisions on observed SLO failures as well as sensor outcomes; added exact small-instance enumeration regressions and reclassified historical no-feedback frontier outputs.
+- Added a bounded workflow-matrix frontier cross-check. It matched one reduced case and timed out on three; the run is explicitly partial, with unresolved/unstarted cases preserved.
+- Preregistered and ran an H=4/5 recurrence extension. Two H=4 workflows tied compute-only sensing, the third timed out, and H=5 was not run. Added workflow-level partial checkpoints to the runner.
+- Updated the primary manuscript, research records, and evidence limits. No novel or economically superior RBRP algorithm is claimed; exact-frontier workflow scalability remains unresolved.
+
+## 2026-12-12 — Recurrent frontier correctness and horizon sensitivity
+
+- Corrected the recurrent Pareto-frontier solver to branch continuation policies on the observed SLO event, matching the full-feedback policy class of the risk-price solver.
+- Updated policy-tree evaluation and added a seeded exhaustive-enumeration regression, a 12-case tiny-model cross-check, and a reproducible verification artifact.
+- Reclassified archived recurrent frontier outputs as restricted no-SLO-feedback policies; the primary manuscript's E4–E6 findings use the separate risk-price solver and remain unaffected.
+- Completed a preregistered nine-cell development sensitivity over recurrence horizon and state persistence. The best-single compute sensor gains synthetic USD-proxy value over no inspection as horizon grows; joint sensing shows no resolved incremental gain over the best single sensor under these assumptions.
+- Added the E6 manuscript section and vector figure, with workflow-cluster intervals and uncalibrated-model caveats.
+- No GPU, paid cloud resource, or external service was used. No algorithmic novelty or real-cloud savings are claimed.
+
 ## 2026-12-11 — Shared-chance EVPI certificate and LP numerical audit
 
 - Corrected the finite-model all-information certificate: feasibility of pointwise statewise minimum-cost recourse, together with an ex-ante feasible no-information policy, suffices to bound every information/randomization policy over the same cost table. It passes 45 cases at each of four penalty levels.
@@ -137,3 +159,10 @@
 - Distinguished legacy posterior-score policies, the scalable monetary inspection gate, and exact shared-chance policy oracles; introduced separate risk-neutral and chance-constrained value notation.
 - Added a conceptual scope figure, source-verified related-work comparison, and `research/ALGORITHMIC_RESEARCH_ROADMAP.md` for the intended future algorithmic contribution.
 - No scientific code, algorithms, experiments, or experimental evidence changed; research remains frozen at `928737f` pending explicit authorization. Antigravity manuscript review remains blocked by non-writable CLI session state.
+
+## 2026-12-12 — Recurrent policy action reduction
+
+- Corrected risk-price search termination so it does not stop before testing the reported duality-gap tolerance; lower-bound reporting now uses the strongest valid evaluated-price bound.
+- Added an exact finite-model placement-action reduction guarded by zero switching cost and equality of per-state SLO observation kernels; broader statewise cost/risk pruning was rejected after an exact counterexample.
+- Added paired development and pre-registered fresh-internal solver runtime comparisons and a reproducible vector figure. Policy cost, fee, and risk are preserved on all paired cases. Results are solver-time improvements only; they do not establish economic savings or novelty relative to general POMDP action reduction.
+- Updated the extended manuscript, research diagnosis, decision log, task queue, evidence matrix, README, and verification report. No cloud or GPU resources were used.

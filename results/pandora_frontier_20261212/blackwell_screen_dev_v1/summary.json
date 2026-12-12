@@ -1,0 +1,158 @@
+{
+  "run_id": "ALG-03-blackwell-action-pair-screen-dev-v1",
+  "scope": "development-only structural audit; no policy solve, no parameter tuning",
+  "evidence_status": "synthetic or unmatched workload economics",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "config": "configs/pandora_frontier/development.json",
+  "config_sha256": "29bf8d796d7dae6c0bf3d7c06579d6f8d2bc6a2dde5547faf02c293037518184",
+  "source_config": "configs/integrated_economics/development.json",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "trace_path": "results/open_agent_traces/workflows.jsonl",
+  "trace_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "heldout_metadata_sha256": "0053eab27857ebd5a4fad0015e40fe0cb5066db6a4a784254d490a4c7906c045",
+  "workflow_ids": [
+    "academic-paper-review/run-0001",
+    "customer-support-triage/run-0000",
+    "code-review-pipeline/run-0000",
+    "academic-paper-review/run-0003",
+    "customer-support-triage/run-0001",
+    "code-review-pipeline/run-0001",
+    "academic-paper-review/run-0005",
+    "customer-support-triage/run-0002",
+    "code-review-pipeline/run-0002",
+    "academic-paper-review/run-0007",
+    "customer-support-triage/run-0003",
+    "code-review-pipeline/run-0003"
+  ],
+  "workflows": [
+    {
+      "workflow_id": "academic-paper-review/run-0001",
+      "domain": "academic-paper-review",
+      "pattern": "parallel",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 198,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 99
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0000",
+      "domain": "customer-support-triage",
+      "pattern": "sequential",
+      "state_count": 3,
+      "action_count": 8,
+      "weak_cost_risk_dominance_pairs_with_garbling": 0,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 0
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0000",
+      "domain": "code-review-pipeline",
+      "pattern": "supervisor",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 37,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 28
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0003",
+      "domain": "academic-paper-review",
+      "pattern": "parallel",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 77,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 46
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0001",
+      "domain": "customer-support-triage",
+      "pattern": "sequential",
+      "state_count": 3,
+      "action_count": 8,
+      "weak_cost_risk_dominance_pairs_with_garbling": 2,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 1
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0001",
+      "domain": "code-review-pipeline",
+      "pattern": "supervisor",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 48,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 26
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0005",
+      "domain": "academic-paper-review",
+      "pattern": "parallel",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 111,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 91
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0002",
+      "domain": "customer-support-triage",
+      "pattern": "sequential",
+      "state_count": 3,
+      "action_count": 8,
+      "weak_cost_risk_dominance_pairs_with_garbling": 6,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 0
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0002",
+      "domain": "code-review-pipeline",
+      "pattern": "supervisor",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 69,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 54
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0007",
+      "domain": "academic-paper-review",
+      "pattern": "parallel",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 91,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 70
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0003",
+      "domain": "customer-support-triage",
+      "pattern": "sequential",
+      "state_count": 3,
+      "action_count": 8,
+      "weak_cost_risk_dominance_pairs_with_garbling": 5,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 4
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0003",
+      "domain": "code-review-pipeline",
+      "pattern": "supervisor",
+      "state_count": 3,
+      "action_count": 32,
+      "weak_cost_risk_dominance_pairs_with_garbling": 45,
+      "strict_channel_pairs": 0,
+      "one_sided_pairs": 14
+    }
+  ],
+  "directed_pair_count": 689,
+  "strict_channel_pair_count": 0,
+  "one_sided_pair_count": 433,
+  "pairs_csv_sha256": "9e2a6f919734f022bb566fee0d74c9da39c2a5aa094c97591b05d799251d86f0",
+  "interpretation": "Strictly different channels were not found among statewise cost/risk dominated pairs. The safe one-sided extension therefore produced no additional pair beyond identical-channel reduction in this development set."
+}

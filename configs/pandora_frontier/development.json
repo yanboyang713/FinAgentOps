@@ -1,0 +1,22 @@
+{
+  "run_id": "ALG-01-pandora-frontier-20261211-v1",
+  "source_config": "configs/integrated_economics/development.json",
+  "data_file": "results/open_agent_traces/workflows.jsonl",
+  "heldout_metadata": "results/site_scaling_corrected_20261211/metadata.json",
+  "maximum_workflows_per_split": 12,
+  "maximum_nodes": 5,
+  "chance_limit": 0.10,
+  "inspection_fee_per_sensor_usd_proxy": 0.0005,
+  "availability_probe_accuracy": 0.90,
+  "seed": 20261211,
+  "bootstrap_replicates": 10000,
+  "provenance": {
+    "workflow_dags_tokens_api_ledger": "Frozen OAT workflow trace; selected development and held-out workflow IDs are written into the result manifest.",
+    "base_state_prior_compute_costs_and_slo_matrices": "Existing integrated economics scenario; GPU performance, priors, deadline and API/local quality mismatch are synthetic or unmatched.",
+    "base_compute_observation": "Existing synthetic 3-outcome likelihood matrix in the integrated economics configuration.",
+    "availability_probe": "Synthetic binary sensitivity/specificity, conditionally independent of the base signal given latent state; not calibrated from telemetry.",
+    "inspection_fee": "Same synthetic fee is charged for each separately purchased probe; no volume discount is assumed.",
+    "uncertainty": "No Monte Carlo state sampling; exact finite-world expected costs under the stated scenario inputs.",
+    "quality_equivalence": "False: observed API-model mixture and self-hosted Llama 3.1 8B proxy are not quality matched."
+  }
+}

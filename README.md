@@ -14,9 +14,11 @@ The main research questions are: when does an inspection change an economically 
 
 Validated repository evidence is narrower than the framework direction: the current simulator models synthetic trace-derived agent DAGs, a placement-independent external API charge, heterogeneous site compute prices/speeds, uncertain network links, and paid link-state inspection. The corrected 3–50-site study and exact small-instance EVPI audit are documented below. An independent review found that the synthetic catalog has a fastest/lowest-effective-compute-cost site in each prefix and no finite capacity/queueing, structurally favoring co-location. The zero network-VOI result is therefore conditional on this catalog and workload, not evidence that site count or API charges alone explain the result. This negative result is retained as the baseline.
 
-The initial self-hosted inference iteration now has a separate billing/latency utility module and a development-only reserved-GPU cost screen. It does **not** yet implement calibrated inference serving, GPU capacity, compute-side EVPI, or a local-vs-API quality comparison. The OAT traces include GPT-4o and Claude API work, so their observed costs remain a non-equivalent reference for the Llama 3.1 8B FP8 profile.
+INTEG-01 connects 12 generated OAT workflows to synthetic API/GPU action-cost and SLO matrices and computes exact small-instance EVPI/VOI, including compute-side observations. This is a matrix-generation prototype, not a calibrated serving or resource-capacity model: the Llama 3.1 8B FP8 profile is synthetic/unpinned, differs in quality from the traced GPT-4o/Claude API mix, and omits shared GPU capacity and network costs. Its dollar values are scenario proxies, not cloud savings.
 
 Proposed, not yet validated, extensions include quality-constrained API/self-hosted/hybrid inference, heterogeneous CPU/GPU capacity and queueing, placement-dependent inference costs, compute/inference/network inspections, information validity over recurring executions, and scalable optimization with explicit optimality-gap reporting. See the [research plan](research/RESEARCH_PLAN.md) for staged hypotheses and evaluation gates.
+
+The recurrent risk-budgeted Pandora (RBRP) implementation is a finite-model constrained-POMDP solver, not a validated novel or superior policy. On the fixed 12-workflow development split it matched the best single compute sensor throughout H={1,2,3}, persistence={0,.95,1}; a longer H=4/5 extension stopped after two H=4 workflows and a timeout. Corrected H=1 forced-sensor accounting found compute-signal randomized net VOI in 8/12 development and 7/12 held-aside synthetic workflows, but the descriptive 95% intervals for mean net value include zero; availability never clears the fee. The optional oracle selects compute in 11/12 development and 8/12 held-aside cases and availability in none. The corrected recurrent Pareto frontier matches independent exhaustive enumeration on tiny cases, but its workflow-scale cross-check also timed out on several reduced matrices. The implemented observation-preserving action reduction accelerates exact policy solving in the evaluated synthetic workflows without changing policy value; it does not reduce operating cost. Current evidence therefore does not establish the intended algorithmic novelty or economic superiority. The [extended manuscript](manuscripts/extended/extended-paper.pdf) and [overnight report](research/OVERNIGHT_RESEARCH_REPORT_20261212.md) give the evidence boundary and next research gates.
 
 ## Existing mathematical formulation and results
 
@@ -203,7 +205,7 @@ pdflatex -interaction=nonstopmode -halt-on-error extended-paper.tex
 pdflatex -interaction=nonstopmode -halt-on-error extended-paper.tex
 ```
 
-The extended paper has no course page limit. It separates the validated finite network inspection audit, the corrected scalable heuristic, and synthetic workload-to-inference cost matrices. The proposed algorithmic contribution remains future work; no post-freeze experiment or performance gain is claimed. `research/ALGORITHMIC_RESEARCH_ROADMAP.md` describes the prioritized candidate method, literature risks, baselines, falsifiable hypotheses, and stop rules. The research/evidence freeze remains at `928737f` until explicit authorization to resume experiments. The active source is `extended-paper.tex`; compiled `.pdf` is a generated artifact.
+The extended paper has no course page limit. It separates the validated finite network inspection audit, the corrected scalable heuristic, synthetic workload-to-inference cost matrices, and the RBRP recurring-policy experiment. The Dec. 12 authorized follow-up adds an exact observation-preserving placement-action reduction and paired CPU solver timings; it does not establish lower operational cost, economic VOI, or a novel general algorithm. The full evidence and method limitations are in the active paper and `research/ALGORITHM_DIAGNOSIS_20261212.md`. The active source and generated PDF are `manuscripts/extended/extended-paper.tex` and `manuscripts/extended/extended-paper.pdf`.
 
 
 ## Tests and validation
@@ -232,13 +234,26 @@ Scalable-simulator `predicted_latency_ms` now denotes mean completion latency co
 
 An independent review found that the saved corrected-scale cost and SLO outcomes are unaffected by cross-policy optimizer-cache reuse, but historical `policy_search_seconds` and `optimizer_score_calls` are contaminated and must not be used for runtime comparisons. The cache isolation fix and a regression test are in the current checkpoint. New exact-audit output separates cost savings for risk-neutral and risk-score-optimal mappings and records dirty-tree provenance. See [the review disposition](research/collaboration/reviews/VALIDATION-01_DISPOSITION.md) and [checkpoint smoke output](results/checkpoint_validation_20261211/).
 
-Research and experimental development are frozen at `928737f` until the owner explicitly authorizes a new phase. The next algorithmic direction and gates are documented in [the algorithmic roadmap](research/ALGORITHMIC_RESEARCH_ROADMAP.md). The immediate inference research gate, when authorized, is a reproducible same-model local benchmark that logs model revision/precision, GPU SKU/memory, serving stack/version, input/output shape, arrival trace, TTFT/TPOT percentiles, queue delay, utilization, startup, and failures. The current trace API models remain a separate reference until capability parity can be supported. Then connect measured compute state to SLA/capacity feasibility and evaluate compute-only exact EVPI before joint or scalable inspection. For recurrent workloads, compare state validity/expiration and switching costs against horizons 1/10/25/50/100/500/1000. In parallel, SIM-01/02/03 and EVAL-02 remain necessary before stronger network-side claims. Existing evidence does not establish provider-performance gains or general cost savings.
+The owner authorized CPU-only research through 10:00 AM EST on 2026-12-12. The source baseline for the overnight branch is `353a68d`; the earlier infrastructure/economic evidence checkpoint `928737f` remains the frozen reference for historical claims. The current follow-up investigates exact solver reduction; its results are in the dated algorithm diagnosis and overnight report. The next research gate is not to tune for information value: first establish that a workload/state model contains economically distinguishable sensor-dependent recourse, then compare against exact and strongest practical baselines. Further GPU serving measurements require authorized physical hardware; no paid cloud is used. Existing evidence still does not establish provider-performance gains or general cloud savings.
 
 ### CPU-only overnight iteration: public profiles and recurrent information DP
 
 The 2026-12-11 development iteration adds a source-qualified public benchmark registry and an exact small finite-state belief DP for noisy infrastructure inspection over recurring workflow decisions. The DP is cross-checked against direct trajectory/policy enumeration on a fixed two-period case and 12 seeded randomized two-period cases; this validates the small solver only. The Azure 2023 traces supply request timestamps and token counts, not model performance. The MLPerf v5.1 Llama 3.1 8B Server summary includes heterogeneous aggregate throughput rows; linked LoadGen logs add aggregate E2E, TTFT, and per-output-token quantiles for two configurations. No log is transformed into individual request data, and the differing profiles are not treated as a controlled hardware comparison. BLIS v0.24.2 was built and run for a five-request CPU smoke scenario; this verifies the external simulator CLI only, not its GPU predictions. Vidur, LLMServingSim, LLMServingSim2.0, LLM-Emu, and Frontier were identified as alternatives but not installed/run. Frontier supports stateful-agent simulation and CPU execution with precompiled profiles; its current README lists full-feature profiles for H800 and RTX PRO 6000. Our MLPerf registry includes an 8x RTX PRO 6000 Blackwell result, but that entry uses FP4/TensorRT and has not been matched to Frontier's profiles, precision, software or workload. Frontier's reported 16-H800 validation remains author-reported and unverified here. Profile requirements and limitations are summarized in the benchmark audit and inference register. See [public benchmark audit](research/PUBLIC_INFERENCE_BENCHMARK_AUDIT.md) and [parameter register](research/INFERENCE_PARAMETER_REGISTER.md).
 
 The recurrent DP correctly conditions a noisy signal on the current finite latent state, propagates the posterior through a Markov transition, includes switching costs in continuation value, and allows at most one paid sensor per execution. It is an exact small-instance method, not a scalable approximation or calibrated compute-EVPI result. The current 48-cell synthetic sensitivity output uses arbitrary cost units and assumptions; its positive information values are mathematical examples, not evidence of savings on deployed clouds. A separate break-even identity covers static perfect information to horizons through 1,000 executions. A preregistered CPU profile of the exact Markov DP completed only through horizon 9 under a 3-second per-solve cap; horizons 10–20 timed out in the tested synthetic model. This implementation-specific diagnostic motivates approximations but is not an asymptotic proof. A second 48-cell deterministic comparison found a positive exact-DP-over-myopic cost gap in 25 cases (maximum 8.4311 units); at persistence .99, fee 2, horizon 3, the myopic one-period rule stops at cost 9 while exact recurrent inspection costs 6.94304. The action-lookahead gap was zero on that fixed grid, but an additional synthetic counterexample showed 18.5331 versus 14.6645 cost under myopic versus continuation-optimal action selection. A separate exact two-bit example disproves general submodularity of joint gross VOI: each single sensor is worth 0.25, while the pair is worth 0.75; these are mathematical counterexamples, not infrastructure findings. Full protocols and result JSON are documented in [the finite-horizon model note](research/FINITE_HORIZON_INFORMATION_MODEL.md).
+
+**ALG-02 overnight follow-up (2026-12-12):** Exact RBRP still ties the best single-sensor policy on every previously examined workflow; the availability observation does not change the decision under the current instant-API-fallback model. Broad placement pruning by statewise cost/risk dominance was rejected because placements also affect the likelihood of observed SLO outcomes. A stricter reduction is exact only when switching cost is zero and the competing placements have identical per-state SLO observation distributions. In paired exact-solver measurements, that reduction preserved expected operating cost, inspection fees, and violation risk within `1e-9` on all 12 development and all 12 fresh internal generated workflows. Joint-solver mean speedups were 10.34x and 8.87x, respectively; fresh internal median speedup was 5.45x (workflow bootstrap 95% CI for mean 5.33x–12.92x). This is inner solver runtime excluding matrix generation, not operating-cost savings, external production validation, or a novel general POMDP algorithm. See the primary paper's E5 section and the frozen paired artifacts under `results/pandora_frontier_20261212/`.
+
+**CORR-04 correctness correction (2026-12-12):** An audit found that the earlier recurrent Pareto-frontier routine did not condition future decisions on the observed SLO event, unlike the recurrent risk-price solver. The frontier now branches on both sensor outcomes and SLO events. On a tiny two-sensor instance it matches unpruned enumeration of 80,200 deterministic policy trees; a separate 12-seed, two-state/two-action cross-check matches the risk-price solver to floating-point precision. Older `development_v1b` and `development_v2` frontier outputs are preserved as restricted no-SLO-feedback policy results and must not be read as full-feedback recurrent optima. The paper's E4–E6 results use the risk-price solver and are unaffected. This repairs an exact reference implementation; it does not add a novel method or workflow-performance evidence. See `research/RECURRENT_FRONTIER_CORRECTION_20261212.md` and `research/PANDORA_FRONTIER_METHOD.md`.
+
+Recompute the saved paired summaries without rerunning optimization, and regenerate the vector plot:
+
+```bash
+python3 scripts/verify_action_pruning_results.py
+MPLBACKEND=Agg python3 manuscripts/extended/figures/plot_action_pruning_runtime.py
+```
+
+The exact-solver benchmark implementation is `scripts/benchmark_dominated_action_pruning.py`; its configs, selected IDs, input hashes, and raw paired runtimes are stored in the dated results directory. Reruns should use a new output directory so historical timings are not overwritten.
 
 Using the certified `$0.00001909` one-execution risk-neutral full-state EVPI from the 15-workflow audit, a static-state calculation gives a perfect-information upper-bound break-even of 26.2 identical executions for a one-time `$0.0005` fee; the transformed 95% cluster interval is about 25–28 executions. This assumes the infrastructure state and workflow cost/action table stay fixed, with no feedback, expiration, switching, provisioning, or discounting. At horizon 50 the upper bound is positive, but this does not establish that any noisy network inspection pays back. See the reproducible [static amortization output](results/failure_penalty_sensitivity_final_20261211/static_evpi_amortization.csv) and its [assumptions](results/failure_penalty_sensitivity_final_20261211/static_evpi_amortization_README.md).
 
@@ -339,3 +354,40 @@ Key background includes Weitzman's Pandora's Box search, correlated and nonoblig
 For software use, cite the repository as:
 
 > FinAgentOps: *Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds*, research software (no archival DOI assigned).
+
+## Recurrent RBRP validation status and reproduction
+
+The corrected Pareto frontier branches on both inspection observations and the observed per-workflow SLO event. Its exactness has been checked against 80,200 enumerated deterministic trees on one tiny case and 12 seeded tiny models. The workflow-derived frontier bridge is partial: one reduced case agrees, three later cases timed out at 120 seconds, one is unresolved, and seven were not started. Historical no-feedback frontier results remain archived and are not full-feedback optima. RBRP's joint two-sensor incumbent ties its best-single compute-sensor policy throughout the complete H<=3 development grid; an H=4 extension completed two cases with the same tie before timing out, and H=5 was not run. No novel algorithmic superiority or calibrated cloud savings is established.
+
+Run the complete regression suite and reproduce the small finite frontier cross-check with:
+
+```bash
+PYTHONPATH=src python3 -m pytest -q
+PYTHONPATH=src python3 scripts/validate_recurrent_frontier.py \
+  --config configs/pandora_frontier/recurrent_frontier_crosscheck_20261212.json \
+  --output results/pandora_frontier_20261212/recurrent_frontier_crosscheck_reproduced/cases.json
+```
+
+The development-only horizon extension is reproducible with:
+
+```bash
+PYTHONPATH=src python3 -u scripts/run_recurrent_horizon_sensitivity.py \
+  --config configs/pandora_frontier/recurrent_sensitivity_longer_dev_20261212.json \
+  --output-dir results/pandora_frontier_20261212/recurrent_sensitivity_longer_dev_reproduced
+```
+
+That command may stop at the registered per-workflow cap. Its partial output is exploratory, not a complete cohort result. Full configurations, parameter provenance, timeouts, and caveats are included in `research/OVERNIGHT_RESEARCH_REPORT_20261212.md`.
+
+The forced-sensor H=1 development and held-aside runs can be reproduced with:
+
+```bash
+PYTHONPATH=src python3 scripts/evaluate_forced_sensor_value.py \
+  --config configs/pandora_frontier/sensor_value_decomposition_dev_20261212.json \
+  --output results/pandora_frontier_20261212/forced_sensor_value_h1_dev_reproduced/results.json
+PYTHONPATH=src python3 scripts/evaluate_forced_sensor_value.py \
+  --config configs/pandora_frontier/sensor_value_confirmation_corrected_20261212.json \
+  --output results/pandora_frontier_20261212/sensor_value_confirmation_reproduced/results.json
+PYTHONPATH=src python3 -m pytest -q tests/test_forced_sensor_value.py
+```
+
+It enumerates observation-to-placement maps, computes operating cost and the inspection fee separately, and checks optional one-sensor results against the exact finite frontier. The held-aside IDs are hash-locked in the configuration and are not external cloud workloads. The v1 output is invalid because of frontier pruning; v2–v5 and the first confirmation have fee-accounting defects. v6 has corrected fee accounting but is superseded by v7, which also records complete fallback provenance. Use the v7 development and corrected held-aside artifacts for recorded results.

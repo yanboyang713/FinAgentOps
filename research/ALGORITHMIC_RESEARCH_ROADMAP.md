@@ -1,6 +1,6 @@
 # FinAgentOps Algorithmic Research Roadmap
 
-**Status:** research design only; no experiments or implementation are authorized by the current manuscript-phase freeze. Existing evidence remains frozen at `928737f`. Local work is CPU-only unless the project owner later authorizes other resources.
+**Status (updated 2026-12-12 overnight):** CPU-only research is authorized through 10:00 AM EST. ALG-02's conservative exact action reduction accelerates the solver but is established POMDP machinery and does not establish economic superiority. EVAL-03 found no incremental multi-sensor value through H=3; a bounded H=4 extension tied on two workflows before a third timed out. CORR-04 fixed a recurrent frontier policy-class defect; tiny exact checks pass, while the workflow-scale frontier timed out on several cases. EVAL-05 found that risk-neutral signal value is below the fee on the tested H=1 matrices, while shared chance constraints create forced-signal value; availability's gain disappears against randomized no-information policies. The current evidence does not deliver a novel or superior FinAgentOps algorithm. The roadmap below prioritizes the bottlenecks exposed by these findings rather than relabeling existing methods as novel.
 
 ## 1. Target and current gap
 
@@ -12,6 +12,7 @@ The most useful current findings motivate, but do not solve, the algorithmic pro
 - In 45 exact network cases, every default-penalty full-state EVPI is `$0.00001560–$0.00002276`, below the assumed `$0.0005` fee. Network signals do not switch the tested economic placement.
 - The legacy posterior-risk-score heuristic can value score changes that are not expected monetary savings. The scalable heuristic gates on expected operating-cost reduction but uses approximate world/placement evaluation. Exact shared-chance oracles optimize a different, ex-ante policy objective.
 - In 12 synthetic workflow-to-inference matrices, noisy risk-neutral net VOI is negative in all 12; deterministic and randomized shared-chance policy classes each have positive net value in 11/12. Values depend on synthetic, unmatched model/performance assumptions and cannot be described as cloud savings.
+- The EVAL-05 forced-sensor follow-up on the recurrent 12-matrix development set makes the policy-class effect explicit: compute inspection is net-positive in 11/12 under randomized shared chance, while availability's forced deterministic gain is subsumed by randomized no-signal action mixing. Candidate ranking must compare against the strongest feasible no-information policy class, including permitted randomization.
 - Abstract recurrent belief-DP results, shared-component complementarity examples, and information-expiration bounds are not integrated into the workload economics matrices.
 
 These results say the next method must represent the *economic decision and feasible policy class* accurately. Merely adding sites, increasing uncertainty, or inspecting more candidates is not a justified algorithmic direction.
@@ -27,6 +28,8 @@ These results say the next method must represent the *economic decision and feas
 | E. Joint provisioning/placement and information | Couple fixed capacity rent, marginal service cost, queueing/SLO, and inspection so that information may affect a provisioning threshold, not only task assignment. | Requires quality-matched serving profiles and finite shared capacity; current API/GPU comparison is not quality-equivalent. Defer until data/model adequacy is established. |
 
 **Selected coherent direction:** Candidate A, with B as a potential computational component, is the primary research hypothesis. C and D enter the formal state/observation model only when needed for realistic workload cases. E is a subsequent systems extension, not a first-method requirement. Do not combine all five into an unanalysable monolith.
+
+**Updated algorithmic gate:** Before building another sensor-scoring heuristic, identify a state/action/observation structure for which non-myopic inspection beats the strongest single-sensor and randomized no-information baselines under one shared objective. A positive forced deterministic-signal value alone is insufficient: if randomization is admissible and attains the same operating value without the fee, inspection has no economic gain. A successor should expose an auditable break-even certificate or abstention rule and be compared with the randomized baseline and exact finite oracle. Existing RBRP remains a reference implementation, not a validated novel contribution.
 
 ## 3. Proposed formal structure (not yet implemented)
 
@@ -46,12 +49,15 @@ The literature review currently verifies adjacent, nonidentical formulations:
 - **Markovian Price of Information (M-PoI):** pays for Markov transitions that reveal combinatorial input information; directly relevant to sequential information actions.
 - **CICS:** information acquisition as an MDP for combinatorial selection, with approximation results for matroid-constrained classes. This is the closest broad algorithmic comparator and is a serious novelty risk.
 - **Constrained POMDP / finite-horizon POMDP:** belief-state and risk-budget DP are established tools; FinAgentOps cannot claim these solvers as novel primitives.
+- **RAO* (Santana et al., AAAI 2016):** heuristic AO* belief-space search with admissible execution-risk bounds; returns optimal deterministic finite-horizon chance-constrained policies and handles nonterminal violations. It is a direct solver comparator. A fair future baseline must adapt the exact same cost, paid-inspection actions, observation timing, and risk semantics; RBRP's root-randomized policy class must be reported separately.
 - **LLMSched:** uncertainty-aware scheduling of compound LLM applications with stage profiling and JCT objective; profiling is coupled to workflow execution.
 - **Herschel:** overhead-aware adaptive serving-stack profiling and optimization.
 - **HEFT/HCOC and heterogeneous workflow schedulers:** DAG assignment, communication, makespan, and/or cloud provisioning economics.
 - **CherryPick and cloud profiling:** paid configuration trials for recurring analytics performance/cost objectives.
 
 Before any novelty statement, prepare a source-verified comparison of: (i) decision variables (task placement, provisioning, sensors), (ii) whether information is shared across alternatives/workflows, (iii) observation timing/noise/price, (iv) resource and queue state, (v) SLO constraints and whether risk budgets are shared across branches/epochs, (vi) state persistence and expiry, (vii) objective, and (viii) guarantees/complexity. An application label or terminology difference is not a gap. If CICS or constrained-POMDP formulations subsume the proposed model without a new structural property, position the work as an application/empirical systems paper or reformulate; do not claim a new class.
+
+The 2026-12-12 ALG-03 audit found that a generic Blackwell garbling does not immediately preserve cumulative chance-risk policy signatures when the observation is itself the violation event. A one-sided false-positive-only garbling is a sufficient coupling condition, but the current development matrices have no strictly different channel pairs satisfying statewise cost/risk dominance; no implementation or novelty claim is warranted.
 
 ## 5. Potential theoretical contributions (hypotheses, not claims)
 
@@ -107,7 +113,7 @@ Stop or reformulate if the pointwise/shared-chance upper bound stays below all r
 
 ## 9. Prioritized next tasks
 
-1. **After explicit research-phase authorization:** source-verify the constrained-POMDP and CICS/M-PoI comparisons and have an independent reviewer challenge the proposed model before implementation.
+1. **Within the current authorized window:** source-verify the constrained-POMDP and CICS/M-PoI comparisons and prepare a manual independent-review handoff; do not claim novelty from the current action reduction.
 2. Freeze one realistic, quality- and profile-compatible workload/resource instance class; document what empirical parameters are still unavailable.
 3. Derive the precise shared-risk-budget state transition and exact constrained-DP oracle; prove its recurrence from the chosen objective.
 4. Build the smallest integrated capacity/queue/placement/inspection economics instance and test against exhaustive enumeration.
@@ -116,4 +122,30 @@ Stop or reformulate if the pointwise/shared-chance upper bound stays below all r
 7. Lock held-out workloads and preregister metrics/seeds before confirmatory evaluation.
 8. Obtain independent math, implementation, and statistics review; integrate only verified results into the paper.
 
-No future experiment in this plan is authorized by this roadmap. The current freeze remains in effect until the project owner explicitly starts a new research phase.
+The current authorization covers CPU-based mathematical development, implementation, and experiments through 10:00 AM EST on Dec 12. The observation-preserving action reduction is now supported as an exact finite-model preprocessing result, but ordinary POMDP action reduction is established and therefore does not satisfy the novelty gate by itself. RBRP still matches its best single-sensor policy in every previously evaluated matrix. The next research step must first inspect whether the available workload/state model contains any economically distinguishable sensor-dependent recourse; do not tune assumptions to make it so. If not, document the no-go and avoid claiming a novel or superior inspection policy. Any later work after this authorization window requires owner direction.
+
+## 10. Overnight disposition and next algorithmic gate (2026-12-12)
+
+The additional work closed two implementation questions, not the publication novelty gate:
+
+- The recurrent frontier previously omitted continuation decisions conditional on the observed SLO event. It now has the correct event branch for its declared policy class and matches an unpruned deterministic-tree enumerator on the regression case and 12 tiny seeded models.
+- The corrected full-feedback frontier is expensive on workload matrices: one three-state case with four retained actions completed in 17.94 seconds, while three later cases with 8, 16, and 10 retained actions hit 120-second caps. This makes it a useful tiny exact reference, not a scalable baseline in its current form.
+- RBRP's joint-sensor incumbent tied compute-only sensing through the complete H<=3 grid. At H=4, two workflows again tied within residual duality gaps, while the third timed out; H=5 was not evaluated. The evidence does not justify more horizon-only sweeps.
+- The action reduction yields exact policy-value preservation and a runtime gain on the recorded workload set, but identical-observation-channel action elimination is standard POMDP practice. It is not presented as a novel FinAgentOps method.
+
+### Prioritized successor (hypothesis, not a result)
+
+The next viable algorithmic direction is a **shared-component, resource-constrained information-and-placement decomposition**. Infrastructure factors should represent empirically identifiable shared GPU/cluster/AZ/network conditions; workflow subproblems choose DAG placements and inference routes; a master coordinates finite capacity, recurring-state belief, inspection fees, and one global SLO-risk budget. Exact enumeration/LP/DP remains the oracle on small factored cases. A candidate scalable method may use dual prices for shared capacity/risk plus a decision-aware sensor bound, but this is a design hypothesis and uses familiar decomposition/POMDP machinery. Novelty would require a proved result specific to the induced factor/observation structure, not just assembling standard components.
+
+Before implementation, complete these gates in order:
+
+1. Obtain model/engine/precision/hardware-compatible inference profiles and define a quality/capability eligibility rule. Until then, do not treat API and self-hosted alternatives as interchangeable.
+2. Validate shared GPU capacity, queueing and KV memory semantics against an existing CPU simulator or held-out published benchmark profile. If not possible, isolate a clearly synthetic stress-test track.
+3. Specify which pre-deployment measurement observes each latent component, with imperfect likelihoods, cost, delay and validity. Check identifiability and whether the signal changes a feasible cost-risk decision on real workflow matrices.
+4. Derive a factorized exact small-instance objective and prove any decomposition or safe screening condition. Include counterexamples when shared factors or action-dependent SLO feedback break separability.
+5. Compare the fixed candidate against no inspection, best-single sensing, greedy one-step VOI, random/periodic/uncertainty-guided inspection, rolling horizon, RAO* where applicable, and exact constrained DP under matched information, action, risk and compute budgets.
+6. Freeze the method before a fresh evaluation source; the existing OAT IDs are generated traces and the previously used splits are not untouched confirmation.
+
+**Falsifiable hypothesis:** with calibrated non-dominated shared-capacity profiles and recurring workflows, jointly priced component observations plus capacity coordination can reduce total operating-plus-inspection cost relative to best-single and rolling-horizon policies without worsening the same ex-ante SLO budget; on tractable cases it stays within a predeclared exact-oracle gap while solving larger cases where the exact frontier times out. Falsify if feasible operating decisions rarely change, VOI upper bounds remain below fees, the candidate collapses to a known RAO*/CICS/POMDP method without an advantage, or any gain disappears under matched-quality profiles and fresh workloads.
+
+This candidate is not implemented or evaluated. The 2026-12-12 manuscript must describe the current RBRP and pruning experiments as diagnostic evidence and keep this direction in the roadmap, not as a contribution.

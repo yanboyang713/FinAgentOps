@@ -1,0 +1,16 @@
+{
+  "run_id": "CORR-04-recurrent-frontier-crosscheck-v1",
+  "random_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "state_count": 2,
+  "action_count": 2,
+  "binary_sensor_count": 2,
+  "horizon": 2,
+  "risk_price_iterations": 60,
+  "absolute_duality_gap": 1e-10,
+  "relative_duality_gap": 1e-10,
+  "tolerances": {
+    "cost_abs": 1e-8,
+    "risk_abs": 1e-9
+  },
+  "provenance": "Bounded correctness development cases generated from a fixed seed list after discovering a recurrent feedback-policy mismatch; no workflow or held-out data and no parameter tuning."
+}

@@ -1,0 +1,11 @@
+{
+  "run_id": "CORR-04-workload-bridge-crosscheck-12-development-v1-case-00",
+  "base_config": "configs/pandora_frontier/recurrent_price_search_development.json",
+  "workflow_id": "academic-paper-review/run-0001",
+  "horizon": 2,
+  "state_persistence": 0.95,
+  "chance_limit": 0.1,
+  "safe_action_reduction": "zero switching cost; statewise no-higher cost and identical state-conditional SLO event distribution",
+  "wall_cap_seconds": 120,
+  "provenance": "Fixed existing development workflow IDs from the OAT split and the existing synthetic/unmatched workload-economics configuration. This is a solver integration/correctness check, not a performance evaluation. No held-out data or parameter tuning."
+}

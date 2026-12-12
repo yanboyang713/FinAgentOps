@@ -1,0 +1,23 @@
+{
+  "run_id": "EVAL-06-reanalysis-exposed-confirmation-cohort-v1",
+  "base_config": "configs/pandora_frontier/recurrent_price_search_development.json",
+  "split": "previously_exposed_development",
+  "protocol_status": "reanalysis of previously exposed IDs after identifying fee-accounting defect; not confirmatory",
+  "workflow_ids": [
+    "academic-paper-review/run-0008",
+    "customer-support-triage/run-0004",
+    "code-review-pipeline/run-0004",
+    "academic-paper-review/run-0010",
+    "customer-support-triage/run-0006",
+    "code-review-pipeline/run-0005",
+    "academic-paper-review/run-0018",
+    "customer-support-triage/run-0007",
+    "code-review-pipeline/run-0006",
+    "academic-paper-review/run-0021",
+    "customer-support-triage/run-0008",
+    "code-review-pipeline/run-0007"
+  ],
+  "workflow_limit": 12,
+  "chance_limit": 0.1,
+  "protocol_note": "All operating, fee, risk, and exact-oracle definitions are unchanged; outputs from sensor_value_confirmation_v1 have been invalidated."
+}

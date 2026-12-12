@@ -1,0 +1,170 @@
+{
+  "horizon": 4,
+  "state_persistence": 0.95,
+  "status": "in_progress",
+  "workflow_count": 2,
+  "workflow_ids": [
+    "academic-paper-review/run-0001",
+    "customer-support-triage/run-0000"
+  ],
+  "workflows": [
+    {
+      "workflow_id": "academic-paper-review/run-0001",
+      "domain": "academic-paper-review",
+      "pattern": "parallel",
+      "node_count": 5,
+      "action_count": 32,
+      "state_count": 3,
+      "quality_equivalent": false,
+      "horizon": 4,
+      "chance_limit": 0.1,
+      "methods": {
+        "no_inspection": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.05032595873823967,
+          "inspection_cost_usd_proxy": 0.0,
+          "expected_inspection_count": 0.0,
+          "total_cost_usd_proxy": 0.05032595873823967,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": null,
+          "net_voi_usd_proxy": null,
+          "duality_gap_usd_proxy": 3.190595732061041e-09,
+          "dual_lower_bound_usd_proxy": 0.050325955547643936,
+          "risk_price_usd_proxy_per_probability": 0.11231680784272581,
+          "inspection_sensors": [],
+          "runtime_seconds": 0.060369455997715704,
+          "belief_states_evaluated": 1870,
+          "price_evaluations": 21,
+          "original_action_count": 32,
+          "retained_action_count": 4
+        },
+        "best_single": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.042749817992321026,
+          "inspection_cost_usd_proxy": 0.0004778479289388276,
+          "expected_inspection_count": 0.9556958578776552,
+          "total_cost_usd_proxy": 0.04322766592125985,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": 0.007576140745918641,
+          "net_voi_usd_proxy": 0.007098292816979816,
+          "duality_gap_usd_proxy": 9.521625085606722e-09,
+          "dual_lower_bound_usd_proxy": 0.043227656399634766,
+          "risk_price_usd_proxy_per_probability": 0.009416395353391283,
+          "inspection_sensors": [
+            "synthetic_compute_signal"
+          ],
+          "runtime_seconds": 4.149758814994129,
+          "belief_states_evaluated": 148386,
+          "price_evaluations": 13,
+          "original_action_count": 32,
+          "retained_action_count": 4,
+          "selected_sensor": "single_synthetic_compute_signal"
+        },
+        "joint": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.042749817992321026,
+          "inspection_cost_usd_proxy": 0.0004778479289388276,
+          "expected_inspection_count": 0.9556958578776552,
+          "total_cost_usd_proxy": 0.04322766592125985,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": 0.007576140745918641,
+          "net_voi_usd_proxy": 0.007098292816979816,
+          "duality_gap_usd_proxy": 9.521625085606722e-09,
+          "dual_lower_bound_usd_proxy": 0.043227656399634766,
+          "risk_price_usd_proxy_per_probability": 0.009416395353391283,
+          "inspection_sensors": [
+            "synthetic_compute_signal"
+          ],
+          "runtime_seconds": 18.687109117003274,
+          "belief_states_evaluated": 692790,
+          "price_evaluations": 13,
+          "original_action_count": 32,
+          "retained_action_count": 4
+        }
+      },
+      "best_single_search_runtime_seconds": 6.288248461991316
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0000",
+      "domain": "customer-support-triage",
+      "pattern": "sequential",
+      "node_count": 3,
+      "action_count": 8,
+      "state_count": 3,
+      "quality_equivalent": false,
+      "horizon": 4,
+      "chance_limit": 0.1,
+      "methods": {
+        "no_inspection": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.01838709095841369,
+          "inspection_cost_usd_proxy": 0.0,
+          "expected_inspection_count": 0.0,
+          "total_cost_usd_proxy": 0.01838709095841369,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": null,
+          "net_voi_usd_proxy": null,
+          "duality_gap_usd_proxy": 5.197655212479946e-09,
+          "dual_lower_bound_usd_proxy": 0.018387085760758478,
+          "risk_price_usd_proxy_per_probability": 0.06518684766786823,
+          "inspection_sensors": [],
+          "runtime_seconds": 0.1621141530049499,
+          "belief_states_evaluated": 3042,
+          "price_evaluations": 17,
+          "original_action_count": 8,
+          "retained_action_count": 8
+        },
+        "best_single": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.014307672882699025,
+          "inspection_cost_usd_proxy": 0.000402632741775426,
+          "expected_inspection_count": 0.805265483550852,
+          "total_cost_usd_proxy": 0.014710305624474451,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": 0.004079418075714665,
+          "net_voi_usd_proxy": 0.0036767853339392392,
+          "duality_gap_usd_proxy": 7.763479987349386e-09,
+          "dual_lower_bound_usd_proxy": 0.014710297860994464,
+          "risk_price_usd_proxy_per_probability": 0.011886409695222214,
+          "inspection_sensors": [
+            "synthetic_compute_signal"
+          ],
+          "runtime_seconds": 18.72680053798831,
+          "belief_states_evaluated": 381546,
+          "price_evaluations": 17,
+          "original_action_count": 8,
+          "retained_action_count": 8,
+          "selected_sensor": "single_synthetic_compute_signal"
+        },
+        "joint": {
+          "feasible": true,
+          "slo_feasible": true,
+          "operational_cost_usd_proxy": 0.014307672882699025,
+          "inspection_cost_usd_proxy": 0.000402632741775426,
+          "expected_inspection_count": 0.805265483550852,
+          "total_cost_usd_proxy": 0.014710305624474451,
+          "violation_probability": 0.1,
+          "gross_voi_usd_proxy": 0.004079418075714665,
+          "net_voi_usd_proxy": 0.0036767853339392392,
+          "duality_gap_usd_proxy": 7.763479987349386e-09,
+          "dual_lower_bound_usd_proxy": 0.014710297860994464,
+          "risk_price_usd_proxy_per_probability": 0.011886409695222214,
+          "inspection_sensors": [
+            "synthetic_compute_signal"
+          ],
+          "runtime_seconds": 86.25652821999392,
+          "belief_states_evaluated": 1781442,
+          "price_evaluations": 17,
+          "original_action_count": 8,
+          "retained_action_count": 8
+        }
+      },
+      "best_single_search_runtime_seconds": 25.000796085980255
+    }
+  ]
+}

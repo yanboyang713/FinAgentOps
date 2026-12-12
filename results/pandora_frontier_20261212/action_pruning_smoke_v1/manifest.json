@@ -1,0 +1,34 @@
+{
+  "run_id": "ALG-02-dominated-action-pruning-dev-20261212-v1",
+  "started_at_utc": "2026-12-12T02:21:06Z",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_count": 4,
+  "config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "trace_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "heldout_metadata_sha256": "0053eab27857ebd5a4fad0015e40fe0cb5066db6a4a784254d490a4c7906c045",
+  "algorithm_sha256": "452e86f98f0fda2756d52a86a369e8d9caf083d5f5501759ba4b29e7aef686c9",
+  "runner_sha256": "13ee6689e74da99deacfce05936f2a768281eb4292061042e8d067c5af413331",
+  "elapsed_wall_seconds": 29.104612498995266,
+  "development_workflow_ids": [
+    "academic-paper-review/run-0001"
+  ],
+  "unique_workflows": 1,
+  "workflow_limit": 1,
+  "repeats_per_mode_excluding_warmup": 1,
+  "risk_budget": 0.1,
+  "switching_cost": 0.0,
+  "criteria": "paired expected cost, inspection cost, and risk must agree within 1e-9; report each Lagrangian duality gap separately",
+  "joint_mode_mean_speedup": 44.68995751881297,
+  "joint_mode_median_speedup": 44.68995751881297,
+  "joint_mode_workflow_bootstrap_95_ci": [
+    44.68995751881297,
+    44.68995751881297
+  ],
+  "mean_action_fraction_removed": 0.875,
+  "records_sha256": "7e67103891f3a80fe40b97cd8577c408e1cbd2a62fd9ae7f8b167982779a02fe",
+  "interpretation": "CPU runtime result on trace-derived DAGs and uncalibrated synthetic economics; not a cloud cost or GPU throughput measurement",
+  "completed_at_utc": "2026-12-12T02:21:35Z"
+}

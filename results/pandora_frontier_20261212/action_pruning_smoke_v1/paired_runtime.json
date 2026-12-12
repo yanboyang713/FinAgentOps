@@ -1,0 +1,116 @@
+[
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.4041350439947564,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.12145175710477e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3717
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.009649981002439745,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.620460345554193e-09,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 506
+      }
+    ],
+    "median_unpruned_seconds": 0.4041350439947564,
+    "median_pruned_seconds": 0.009649981002439745,
+    "speedup": 41.87936161662717,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.4583085009944625,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 3.4251040059718463e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 29460
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.0792277290020138,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1580341222349197e-08,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 3515
+      }
+    ],
+    "median_unpruned_seconds": 4.4583085009944625,
+    "median_pruned_seconds": 0.0792277290020138,
+    "speedup": 56.27207238113744,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 9.349688531001448,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 3.4251040059718463e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 58900
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.2092122939939145,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1580341222349197e-08,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 7011
+      }
+    ],
+    "median_unpruned_seconds": 9.349688531001448,
+    "median_pruned_seconds": 0.2092122939939145,
+    "speedup": 44.68995751881297,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  }
+]

@@ -1,0 +1,1430 @@
+{
+  "run_id": "EVAL-06-reanalysis-exposed-confirmation-cohort-v1",
+  "status": "complete",
+  "evaluation_status": "exploratory follow-up: exact H=1 sensor value decomposition on fixed development matrices",
+  "protocol_status": "reanalysis of previously exposed IDs after identifying fee-accounting defect; not confirmatory",
+  "forced_sensor_method": "enumerate one-step observation-to-action maps, retain the within-forced-sensor cost-risk frontier, and compare with no-signal policies in the same decision class",
+  "config_path": "configs/pandora_frontier/sensor_value_reanalysis_exposed_cohort_20261212.json",
+  "config_sha256": "dac7e2b756fcc67ff8a13ccac01404d4dff2806c60bda6ff5ffc14673e68668b",
+  "base_config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "trace_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "heldout_metadata_sha256": "0053eab27857ebd5a4fad0015e40fe0cb5066db6a4a784254d490a4c7906c045",
+  "frontier_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "runner_sha256": "8c7413fd524b2058b5b78f66b835459343324634305d5696b5b073a84171529b",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "workflow_ids": [
+    "academic-paper-review/run-0008",
+    "customer-support-triage/run-0004",
+    "code-review-pipeline/run-0004",
+    "academic-paper-review/run-0010",
+    "customer-support-triage/run-0006",
+    "code-review-pipeline/run-0005",
+    "academic-paper-review/run-0018",
+    "customer-support-triage/run-0007",
+    "code-review-pipeline/run-0006",
+    "academic-paper-review/run-0021",
+    "customer-support-triage/run-0008",
+    "code-review-pipeline/run-0007"
+  ],
+  "wall_seconds": 2.7446891120052896,
+  "rows": [
+    {
+      "workflow_id": "academic-paper-review/run-0008",
+      "pattern": "parallel",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.0059298623524724255,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.005116186648452956,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0047093487964432225,
+            "forced_signal_operating_cost": 0.004691008614947126,
+            "gross_voi_before_fee": 1.83401814960963e-05,
+            "net_voi_after_fee": -0.0004816598185039037
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0059298623524724255,
+            "forced_signal_total_cost": 0.005191008614947127,
+            "forced_signal_operating_cost": 0.004691008614947126,
+            "gross_voi_before_fee": 0.0012388537375252993,
+            "net_voi_after_fee": 0.0007388537375252993,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.005116186648452956,
+            "forced_signal_total_cost": 0.005191008614947127,
+            "forced_signal_operating_cost": 0.004691008614947126,
+            "gross_voi_before_fee": 0.00042517803350583007,
+            "net_voi_after_fee": -7.482196649416994e-05,
+            "forced_signal_risk": 0.03
+          },
+          "forced_policy_frontier_count": 3,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.005191008614947127,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.004904605042513572,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0047093487964432225,
+            "forced_signal_operating_cost": 0.0047093487964432225,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0059298623524724255,
+            "forced_signal_total_cost": 0.006307810996869506,
+            "forced_signal_operating_cost": 0.005807810996869505,
+            "gross_voi_before_fee": 0.00012205135560292013,
+            "net_voi_after_fee": -0.0003779486443970799,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.005116186648452956,
+            "forced_signal_total_cost": 0.005616186648452957,
+            "forced_signal_operating_cost": 0.005116186648452956,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0059298623524724255,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.005116186648452956,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0004",
+      "pattern": "sequential",
+      "node_count": 3,
+      "action_count": 8,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.005511814117895797,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.004055368292230068,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.003327145379397204,
+            "forced_signal_operating_cost": 0.0033271453793972043,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.005511814117895797,
+            "forced_signal_total_cost": 0.00408371381863513,
+            "forced_signal_operating_cost": 0.0035837138186351303,
+            "gross_voi_before_fee": 0.0019281002992606665,
+            "net_voi_after_fee": 0.0014281002992606665,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.004055368292230068,
+            "forced_signal_total_cost": 0.003934048895746341,
+            "forced_signal_operating_cost": 0.0034340488957463403,
+            "gross_voi_before_fee": 0.0006213193964837273,
+            "net_voi_after_fee": 0.0001213193964837273,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.00408371381863513,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.003642382229079673,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.003327145379397204,
+            "forced_signal_operating_cost": 0.0033271453793972043,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.005511814117895797,
+            "forced_signal_total_cost": 0.005793347244045937,
+            "forced_signal_operating_cost": 0.0052933472440459374,
+            "gross_voi_before_fee": 0.00021846687384985929,
+            "net_voi_after_fee": -0.0002815331261501407,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.004055368292230068,
+            "forced_signal_total_cost": 0.004555368292230067,
+            "forced_signal_operating_cost": 0.004055368292230068,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.005511814117895797,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.004055368292230068,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0004",
+      "pattern": "supervisor",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.011894479827154612,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.009475249563005215,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.008265634430930518,
+            "forced_signal_operating_cost": 0.008264396932276631,
+            "gross_voi_before_fee": 1.2374986538866983e-06,
+            "net_voi_after_fee": -0.0004987625013461133
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.011894479827154612,
+            "forced_signal_total_cost": 0.0089140013816046,
+            "forced_signal_operating_cost": 0.0084140013816046,
+            "gross_voi_before_fee": 0.003480478445550012,
+            "net_voi_after_fee": 0.002980478445550012,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.009475249563005215,
+            "forced_signal_total_cost": 0.008826732119496618,
+            "forced_signal_operating_cost": 0.008326732119496617,
+            "gross_voi_before_fee": 0.0011485174435085978,
+            "net_voi_after_fee": 0.0006485174435085978,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0089140013816046,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.008535787327044719,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.008265634430930518,
+            "forced_signal_operating_cost": 0.00826563443093052,
+            "gross_voi_before_fee": -1.734723475976807e-18,
+            "net_voi_after_fee": -0.0005000000000000017
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.011894479827154612,
+            "forced_signal_total_cost": 0.012031595287532202,
+            "forced_signal_operating_cost": 0.011531595287532202,
+            "gross_voi_before_fee": 0.0003628845396224101,
+            "net_voi_after_fee": -0.00013711546037758994,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.009475249563005215,
+            "forced_signal_total_cost": 0.009975249563005216,
+            "forced_signal_operating_cost": 0.009475249563005215,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.09999999999999999
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.011894479827154612,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.009475249563005215,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0010",
+      "pattern": "parallel",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.004913947303618797,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.004150203319442476,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.003768331327354315,
+            "forced_signal_operating_cost": 0.0037683313273543153,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.004913947303618797,
+            "forced_signal_total_cost": 0.004452152113952329,
+            "forced_signal_operating_cost": 0.00395215211395233,
+            "gross_voi_before_fee": 0.0009617951896664671,
+            "net_voi_after_fee": 0.0004617951896664671,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.004150203319442476,
+            "forced_signal_total_cost": 0.0043449233217701545,
+            "forced_signal_operating_cost": 0.0038449233217701544,
+            "gross_voi_before_fee": 0.0003052799976723214,
+            "net_voi_after_fee": -0.00019472000232767864,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.004452152113952329,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.00404315466070202,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.003768331327354315,
+            "forced_signal_operating_cost": 0.0037683313273543153,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.004913947303618797,
+            "forced_signal_total_cost": 0.005299385705992348,
+            "forced_signal_operating_cost": 0.004799385705992348,
+            "gross_voi_before_fee": 0.0001145615976264492,
+            "net_voi_after_fee": -0.0003854384023735508,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.004150203319442476,
+            "forced_signal_total_cost": 0.0046502033194424745,
+            "forced_signal_operating_cost": 0.004150203319442475,
+            "gross_voi_before_fee": 8.673617379884035e-19,
+            "net_voi_after_fee": -0.0004999999999999991,
+            "forced_signal_risk": 0.09999999999999999
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.004913947303618797,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.004150203319442476,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0006",
+      "pattern": "sequential",
+      "node_count": 3,
+      "action_count": 8,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.0025026609946535187,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.0025026609946535187,
+        0.0
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_operating_cost": 0.0025026609946535187,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_total_cost": 0.003002660994653519,
+            "forced_signal_operating_cost": 0.002502660994653519,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_total_cost": 0.003002660994653519,
+            "forced_signal_operating_cost": 0.002502660994653519,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004,
+            "forced_signal_risk": 0.0
+          },
+          "forced_policy_frontier_count": 1,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0025026609946535187,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0025026609946535187,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_operating_cost": 0.0025026609946535187,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_total_cost": 0.0030026609946535187,
+            "forced_signal_operating_cost": 0.0025026609946535187,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0025026609946535187,
+            "forced_signal_total_cost": 0.0030026609946535187,
+            "forced_signal_operating_cost": 0.0025026609946535187,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "forced_policy_frontier_count": 1,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0025026609946535187,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0025026609946535187,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0005",
+      "pattern": "supervisor",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.011472110793087296,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.009273187297874814,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.008173725550268574,
+            "forced_signal_operating_cost": 0.008173725550268575,
+            "gross_voi_before_fee": -1.734723475976807e-18,
+            "net_voi_after_fee": -0.0005000000000000017
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.011472110793087296,
+            "forced_signal_total_cost": 0.008886748439580507,
+            "forced_signal_operating_cost": 0.008386748439580507,
+            "gross_voi_before_fee": 0.0030853623535067893,
+            "net_voi_after_fee": 0.0025853623535067893,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.009273187297874814,
+            "forced_signal_total_cost": 0.00876248508748188,
+            "forced_signal_operating_cost": 0.00826248508748188,
+            "gross_voi_before_fee": 0.0010107022103929345,
+            "net_voi_after_fee": 0.0005107022103929344,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.008886748439580507,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.008470818420815214,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 1.734723475976807e-18,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.008173725550268574,
+            "forced_signal_operating_cost": 0.008173725550268575,
+            "gross_voi_before_fee": -1.734723475976807e-18,
+            "net_voi_after_fee": -0.0005000000000000017
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.011472110793087296,
+            "forced_signal_total_cost": 0.011642272268805424,
+            "forced_signal_operating_cost": 0.011142272268805424,
+            "gross_voi_before_fee": 0.0003298385242818721,
+            "net_voi_after_fee": -0.00017016147571812792,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.009273187297874814,
+            "forced_signal_total_cost": 0.009773187297874814,
+            "forced_signal_operating_cost": 0.009273187297874814,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.09999999999999999
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.011472110793087296,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.009273187297874814,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0018",
+      "pattern": "parallel",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.00968337277903937,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.0077023651769854325,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0067118613759584635,
+            "forced_signal_operating_cost": 0.0067067192978225295,
+            "gross_voi_before_fee": 5.1420781359340015e-06,
+            "net_voi_after_fee": -0.000494857921864066
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.00968337277903937,
+            "forced_signal_total_cost": 0.007431729125467494,
+            "forced_signal_operating_cost": 0.006931729125467493,
+            "gross_voi_before_fee": 0.002751643653571877,
+            "net_voi_after_fee": 0.002251643653571877,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0077023651769854325,
+            "forced_signal_total_cost": 0.007300473392674598,
+            "forced_signal_operating_cost": 0.006800473392674598,
+            "gross_voi_before_fee": 0.0009018917843108343,
+            "net_voi_after_fee": 0.0004018917843108343,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.007431729125467492,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.007011806271587226,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 1.734723475976807e-18,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0067118613759584635,
+            "forced_signal_operating_cost": 0.0067118613759584635,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.00968337277903937,
+            "forced_signal_total_cost": 0.00988622163873128,
+            "forced_signal_operating_cost": 0.00938622163873128,
+            "gross_voi_before_fee": 0.0002971511403080905,
+            "net_voi_after_fee": -0.0002028488596919095,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0077023651769854325,
+            "forced_signal_total_cost": 0.008202365176985431,
+            "forced_signal_operating_cost": 0.007702365176985432,
+            "gross_voi_before_fee": 8.673617379884035e-19,
+            "net_voi_after_fee": -0.0004999999999999991,
+            "forced_signal_risk": 0.09999999999999999
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.00968337277903937,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0077023651769854325,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0007",
+      "pattern": "sequential",
+      "node_count": 3,
+      "action_count": 8,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.0030920359772790185,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.0030920359772790185,
+        0.0
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_operating_cost": 0.003086552258348789,
+            "gross_voi_before_fee": 5.483718930229288e-06,
+            "net_voi_after_fee": -0.0004945162810697707
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_total_cost": 0.0035920359772790185,
+            "forced_signal_operating_cost": 0.0030920359772790185,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_total_cost": 0.003587466211503827,
+            "forced_signal_operating_cost": 0.003087466211503827,
+            "gross_voi_before_fee": 4.5697657751913624e-06,
+            "net_voi_after_fee": -0.0004954302342248086,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 2,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0030920359772790185,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0030920359772790185,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_operating_cost": 0.003092035977279019,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_total_cost": 0.0035920359772790185,
+            "forced_signal_operating_cost": 0.0030920359772790185,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0030920359772790185,
+            "forced_signal_total_cost": 0.0035920359772790185,
+            "forced_signal_operating_cost": 0.0030920359772790185,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "forced_policy_frontier_count": 1,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0030920359772790185,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0030920359772790185,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0006",
+      "pattern": "supervisor",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.0046226825400213145,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.0046226825400213145,
+        0.0
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_operating_cost": 0.004614895330299301,
+            "gross_voi_before_fee": 7.787209722013612e-06,
+            "net_voi_after_fee": -0.0004922127902779864
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_total_cost": 0.0051148953302993,
+            "forced_signal_operating_cost": 0.0046148953302993,
+            "gross_voi_before_fee": 7.78720972201448e-06,
+            "net_voi_after_fee": -0.0004922127902779855,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_total_cost": 0.0051148953302993,
+            "forced_signal_operating_cost": 0.0046148953302993,
+            "gross_voi_before_fee": 7.78720972201448e-06,
+            "net_voi_after_fee": -0.0004922127902779855,
+            "forced_signal_risk": 0.0
+          },
+          "forced_policy_frontier_count": 1,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0046226825400213145,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0046226825400213145,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_operating_cost": 0.004622682540021315,
+            "gross_voi_before_fee": -8.673617379884035e-19,
+            "net_voi_after_fee": -0.0005000000000000009
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_total_cost": 0.005122682540021314,
+            "forced_signal_operating_cost": 0.0046226825400213145,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.0046226825400213145,
+            "forced_signal_total_cost": 0.005122682540021314,
+            "forced_signal_operating_cost": 0.0046226825400213145,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.0
+          },
+          "forced_policy_frontier_count": 1,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0046226825400213145,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.0046226825400213145,
+            "randomized_violation_probability": 0.0,
+            "randomized_root_policy_tags": [
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "academic-paper-review/run-0021",
+      "pattern": "parallel",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.00811153678742326,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.006876869840627532,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.006259536367229667,
+            "forced_signal_operating_cost": 0.006246336969896453,
+            "gross_voi_before_fee": 1.319939733321427e-05,
+            "net_voi_after_fee": -0.00048680060266678574
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.00811153678742326,
+            "forced_signal_total_cost": 0.006930765327491548,
+            "forced_signal_operating_cost": 0.006430765327491548,
+            "gross_voi_before_fee": 0.001680771459931711,
+            "net_voi_after_fee": 0.001180771459931711,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.006876869840627532,
+            "forced_signal_total_cost": 0.0068231821188944105,
+            "forced_signal_operating_cost": 0.00632318211889441,
+            "gross_voi_before_fee": 0.0005536877217331218,
+            "net_voi_after_fee": 5.36877217331218e-05,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.00693076532749155,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.006539215100672119,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 1.734723475976807e-18,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 1.734723475976807e-18,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.006259536367229667,
+            "forced_signal_operating_cost": 0.006259536367229668,
+            "gross_voi_before_fee": -8.673617379884035e-19,
+            "net_voi_after_fee": -0.0005000000000000009
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.00811153678742326,
+            "forced_signal_total_cost": 0.008426336745403901,
+            "forced_signal_operating_cost": 0.007926336745403901,
+            "gross_voi_before_fee": 0.00018520004201935843,
+            "net_voi_after_fee": -0.0003147999579806416,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.006876869840627532,
+            "forced_signal_total_cost": 0.007376869840627531,
+            "forced_signal_operating_cost": 0.006876869840627531,
+            "gross_voi_before_fee": 8.673617379884035e-19,
+            "net_voi_after_fee": -0.0004999999999999991,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.00811153678742326,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.006876869840627532,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "customer-support-triage/run-0008",
+      "pattern": "sequential",
+      "node_count": 3,
+      "action_count": 8,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.005140061369406111,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.003891073362255926,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0032665793586808332,
+            "forced_signal_operating_cost": 0.0032665793586808337,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.005140061369406111,
+            "forced_signal_total_cost": 0.0040511465590631675,
+            "forced_signal_operating_cost": 0.003551146559063167,
+            "gross_voi_before_fee": 0.001588914810342944,
+            "net_voi_after_fee": 0.001088914810342944,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.003891073362255926,
+            "forced_signal_total_cost": 0.003885149025506806,
+            "forced_signal_operating_cost": 0.003385149025506806,
+            "gross_voi_before_fee": 0.00050592433674912,
+            "net_voi_after_fee": 5.924336749119942e-06,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.0040511465590631675,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.0035919549088436623,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 4.336808689942018e-19,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.0032665793586808332,
+            "forced_signal_operating_cost": 0.0032665793586808337,
+            "gross_voi_before_fee": -4.336808689942018e-19,
+            "net_voi_after_fee": -0.0005000000000000004
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.005140061369406111,
+            "forced_signal_total_cost": 0.005452713168333583,
+            "forced_signal_operating_cost": 0.004952713168333583,
+            "gross_voi_before_fee": 0.00018734820107252793,
+            "net_voi_after_fee": -0.0003126517989274721,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.003891073362255926,
+            "forced_signal_total_cost": 0.0043910733622559255,
+            "forced_signal_operating_cost": 0.003891073362255926,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005,
+            "forced_signal_risk": 0.09999999999999999
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.005140061369406111,
+              "violation_probability": 0.0,
+              "root_policy_tag": 0,
+              "root_sensor_index": null
+            },
+            "randomized_expected_total_cost": 0.003891073362255926,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "workflow_id": "code-review-pipeline/run-0007",
+      "pattern": "supervisor",
+      "node_count": 5,
+      "action_count": 32,
+      "chance_limit": 0.1,
+      "no_information_deterministic": [
+        0.021311492610001058,
+        0.0
+      ],
+      "no_information_randomized": [
+        0.015421098641480302,
+        0.1
+      ],
+      "sensors": {
+        "synthetic_compute_signal": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.012475901657219925,
+            "forced_signal_operating_cost": 0.012475901657219925,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.021311492610001058,
+            "forced_signal_total_cost": 0.013796719459541829,
+            "forced_signal_operating_cost": 0.013296719459541828,
+            "gross_voi_before_fee": 0.00801477315045923,
+            "net_voi_after_fee": 0.007514773150459229,
+            "forced_signal_risk": 0.03
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.015421098641480302,
+            "forced_signal_total_cost": 0.013317909074854053,
+            "forced_signal_operating_cost": 0.012817909074854052,
+            "gross_voi_before_fee": 0.00260318956662625,
+            "net_voi_after_fee": 0.00210318956662625,
+            "forced_signal_risk": 0.1
+          },
+          "forced_policy_frontier_count": 5,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.01379671945954183,
+              "violation_probability": 0.03,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.013026242408187387,
+            "randomized_violation_probability": 0.10000000000000002,
+            "randomized_root_policy_tags": [
+              1,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              0,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 1.734723475976807e-18,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 1.734723475976807e-18,
+            "randomized_risk_abs_error": 1.3877787807814457e-17
+          }
+        },
+        "synthetic_gpu_availability_probe": {
+          "fee_usd_proxy": 0.0005,
+          "risk_neutral": {
+            "no_information_cost": 0.012475901657219925,
+            "forced_signal_operating_cost": 0.012475901657219925,
+            "gross_voi_before_fee": 0.0,
+            "net_voi_after_fee": -0.0005
+          },
+          "deterministic_shared_chance": {
+            "no_information_cost": 0.021311492610001058,
+            "forced_signal_total_cost": 0.020927933514722944,
+            "forced_signal_operating_cost": 0.020427933514722944,
+            "gross_voi_before_fee": 0.0008835590952781143,
+            "net_voi_after_fee": 0.0003835590952781143,
+            "forced_signal_risk": 0.014999999999999996
+          },
+          "randomized_shared_chance": {
+            "no_information_cost": 0.015421098641480302,
+            "forced_signal_total_cost": 0.0159210986414803,
+            "forced_signal_operating_cost": 0.0154210986414803,
+            "gross_voi_before_fee": 1.734723475976807e-18,
+            "net_voi_after_fee": -0.0004999999999999983,
+            "forced_signal_risk": 0.10000000000000002
+          },
+          "forced_policy_frontier_count": 4,
+          "optional_one_sensor_oracle": {
+            "deterministic": {
+              "expected_total_cost": 0.020927933514722944,
+              "violation_probability": 0.014999999999999996,
+              "root_policy_tag": 1,
+              "root_sensor_index": 0
+            },
+            "randomized_expected_total_cost": 0.015421098641480302,
+            "randomized_violation_probability": 0.1,
+            "randomized_root_policy_tags": [
+              0,
+              0
+            ],
+            "randomized_root_sensor_indices": [
+              null,
+              null
+            ]
+          },
+          "enumeration_crosscheck": {
+            "deterministic_cost_abs_error": 0.0,
+            "deterministic_risk_abs_error": 0.0,
+            "randomized_cost_abs_error": 0.0,
+            "randomized_risk_abs_error": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Exploratory finite-model diagnostic; not real-cloud evidence."
+}

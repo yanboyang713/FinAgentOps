@@ -1,0 +1,25 @@
+{
+  "protocol": "ALG-02 fresh workflow-cluster runtime evaluation; selected before result access",
+  "selection_seed": "ALG-02-confirmatory-20261212",
+  "selection_rule": "First four eligible workflow IDs per DAG pattern after SHA-256 ordering; exclude all 24 workflows used in prior ALG-01 development and held-out splits. Eligible: 1-5 nodes; every node has positive output_tokens.",
+  "trace_sha256": "d586ce2551a09e1dff7f3923ea5786e4f61a0977c01909d60a84a628101c31a7",
+  "excluded_workflow_ids_sha256": "a5320e32adf576c91c62eadd0716d3fbbf9c2bf9da7cf2a81bf5ae8ccb0fb8d3",
+  "workflow_ids": [
+    "content-generation/run-0014",
+    "market-research/run-0006",
+    "market-research/run-0014",
+    "content-generation/run-0039",
+    "ecommerce-product-enrichment/run-0047",
+    "customer-support-triage/run-0036",
+    "legal-document-analysis/run-0039",
+    "financial-analysis/run-0005",
+    "data-pipeline-debugging/run-0006",
+    "incident-response/run-0022",
+    "incident-response/run-0039",
+    "code-review-pipeline/run-0029"
+  ],
+  "workflow_ids_sha256": "88eff51ab13b19121b7ecccb00d5fc6a67cdc2fcda483735e4a65cc3df0ffcc9",
+  "primary_metric": "workflow-cluster mean of per-workflow median CPU wall-time speedup for the joint sensor set, with 95% bootstrap interval resampling workflows",
+  "correctness_gate": "expected cost, inspection cost, violation probability equal within 1e-9 for every paired workload and information set",
+  "economic_claims": "none; cost model and observation/state parameters are synthetic or uncalibrated"
+}

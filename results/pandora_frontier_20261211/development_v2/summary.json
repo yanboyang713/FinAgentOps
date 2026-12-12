@@ -1,0 +1,41 @@
+{
+  "development": {
+    "best_single_sensor_deterministic": {
+      "n": 12,
+      "mean_savings_usd_proxy": 0.0017949379869842859,
+      "ci95": [
+        0.0010762970593456954,
+        0.0025335226747503934
+      ],
+      "scope": "paired bootstrap over selected workflow clusters; scenario inputs fixed"
+    },
+    "rbpf_deterministic": {
+      "n": 12,
+      "mean_savings_usd_proxy": 0.0017949379869842859,
+      "ci95": [
+        0.0010762970593456954,
+        0.0025335226747503934
+      ],
+      "scope": "paired bootstrap over selected workflow clusters; scenario inputs fixed"
+    },
+    "best_single_sensor_randomized": {
+      "n": 12,
+      "mean_savings_usd_proxy": 0.0005531873680958359,
+      "ci95": [
+        0.0003201483719223219,
+        0.0007945712819423806
+      ],
+      "scope": "paired bootstrap over selected workflow clusters; scenario inputs fixed"
+    },
+    "rbpf_randomized": {
+      "n": 12,
+      "mean_savings_usd_proxy": 0.0005531873680958359,
+      "ci95": [
+        0.0003201483719223219,
+        0.0007945712819423806
+      ],
+      "scope": "paired bootstrap over selected workflow clusters; scenario inputs fixed"
+    },
+    "workflow_count": 12
+  }
+}

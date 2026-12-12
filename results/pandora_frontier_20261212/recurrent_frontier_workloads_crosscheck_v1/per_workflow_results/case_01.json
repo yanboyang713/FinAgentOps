@@ -1,0 +1,171 @@
+{
+  "run_id": "CORR-04-workload-bridge-crosscheck-12-development-v1-case-01",
+  "status": "timeout",
+  "evaluation_status": "single development workflow solver integration check; synthetic/unmatched economics",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "config_path": "results/pandora_frontier_20261212/recurrent_frontier_workloads_crosscheck_v1/per_workflow_configs/case_01.json",
+  "config_sha256": "1c34364de3df9c65b96f2d22797d6212e28125e58abad094ecbb5f47267a1137",
+  "base_config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "source_workflow_id": "customer-support-triage/run-0000",
+  "workflow_sha256": "398848991fe17578f5a563904ecdced1532d511f24fffb6ed444583a1fd3e7d5",
+  "frontier_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "price_search_sha256": "8af3c15ff1a684e7efc4ce072d0076df2ba91d13fe32cbbe64dc8662317c8802",
+  "runner_sha256": "e87e092395800c113ad892020403809812f4d1ad744e6fb70ad549ba5dacb440",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "wall_seconds": 120.02470665000146,
+  "user_cpu_seconds": 111.68734500000001,
+  "state_count": 3,
+  "original_action_count": 8,
+  "retained_action_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "retained_action_count": 8,
+  "action_labels": [
+    "route:run-0000-inv-research=api,run-0000-inv-analyze=api,run-0000-inv-summarize=api",
+    "route:run-0000-inv-research=api,run-0000-inv-analyze=api,run-0000-inv-summarize=gpu",
+    "route:run-0000-inv-research=api,run-0000-inv-analyze=gpu,run-0000-inv-summarize=api",
+    "route:run-0000-inv-research=api,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu",
+    "route:run-0000-inv-research=gpu,run-0000-inv-analyze=api,run-0000-inv-summarize=api",
+    "route:run-0000-inv-research=gpu,run-0000-inv-analyze=api,run-0000-inv-summarize=gpu",
+    "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=api",
+    "route:run-0000-inv-research=gpu,run-0000-inv-analyze=gpu,run-0000-inv-summarize=gpu"
+  ],
+  "prior": [
+    0.8,
+    0.15,
+    0.05
+  ],
+  "transition": [
+    [
+      0.99,
+      0.007500000000000007,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.9575,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.007500000000000007,
+      0.9524999999999999
+    ]
+  ],
+  "costs_state_action": [
+    [
+      0.007000999999999999,
+      0.0036514468115655552,
+      0.0067066116780585185,
+      0.003357058489624074,
+      0.006137325087682407,
+      0.002787771899247963,
+      0.0058429367657409255,
+      0.0024933835773064813
+    ],
+    [
+      0.007000999999999999,
+      0.007229916103681481,
+      0.0072917989919913575,
+      0.007520715095672839,
+      0.007722843690737654,
+      0.007951759794419136,
+      0.008013642682729012,
+      0.008242558786410493
+    ],
+    [
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999,
+      0.007000999999999999
+    ]
+  ],
+  "violation_state_action": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "sensors": [
+    {
+      "name": "synthetic_compute_signal",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.8,
+          0.1,
+          0.05
+        ],
+        [
+          0.15,
+          0.8,
+          0.1
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_gpu_availability_probe",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.9,
+          0.9,
+          0.09999999999999998
+        ],
+        [
+          0.09999999999999998,
+          0.09999999999999998,
+          0.9
+        ]
+      ]
+    }
+  ],
+  "horizon": 2,
+  "chance_limit": 0.1
+}

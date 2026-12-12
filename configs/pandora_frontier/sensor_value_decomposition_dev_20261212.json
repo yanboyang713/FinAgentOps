@@ -1,0 +1,25 @@
+{
+  "run_id": "EVAL-05-sensor-value-decomposition-dev-v1",
+  "base_config": "configs/pandora_frontier/recurrent_price_search_development.json",
+  "split": "development",
+  "horizons": [1, 3],
+  "state_persistence": 0.95,
+  "workflow_limit": 12,
+  "chance_limit": 0.1,
+  "workflow_wall_cap_seconds": 30,
+  "total_wall_cap_seconds": 300,
+  "total_cpu_cap_seconds": 180,
+  "metrics": [
+    "operating_cost_usd_proxy",
+    "inspection_cost_usd_proxy",
+    "total_cost_usd_proxy",
+    "gross_voi_usd_proxy_vs_no_inspection",
+    "net_voi_usd_proxy_vs_no_inspection",
+    "probability_of_any_slo_violation",
+    "expected_inspection_count",
+    "residual_duality_gap_usd_proxy",
+    "runtime_seconds",
+    "inspection_sensor_set"
+  ],
+  "interpretation": "Development-only diagnostic on existing generated OAT IDs and unchanged synthetic model inputs; not confirmatory or real-cloud evidence."
+}

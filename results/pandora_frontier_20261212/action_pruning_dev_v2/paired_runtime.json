@@ -1,0 +1,2162 @@
+[
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.34014012600528076,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.677241974617498e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3540
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.3372207799984608,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.677241974617498e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3540
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.011234171004616655,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 7.295147541608316e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 483
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.01325297100993339,
+        "expected_cost": 0.024938288078187786,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 7.295147541608316e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 483
+      }
+    ],
+    "median_unpruned_seconds": 0.3386804530018708,
+    "median_pruned_seconds": 0.012243571007275023,
+    "speedup": 27.661901319527598,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.154026503994828,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.17478705214536e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27987
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.196362759001204,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.17478705214536e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27987
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.08016518199292477,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 7.300550546041062e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 3330
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.07862679100071546,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 7.300550546041062e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 3330
+      }
+    ],
+    "median_unpruned_seconds": 4.175194631498016,
+    "median_pruned_seconds": 0.07939598649682011,
+    "speedup": 52.586973419182044,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 8.87032119599462,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.17478705214536e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 55955
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 8.968710388988256,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.17478705214536e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 55955
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.17053498300083447,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 7.300550546041062e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 6642
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.17336731699469965,
+        "expected_cost": 0.022083842610108425,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 7.300550546041062e-10,
+        "original_action_count": 32,
+        "retained_action_count": 4,
+        "belief_states_evaluated": 6642
+      }
+    ],
+    "median_unpruned_seconds": 8.919515792491438,
+    "median_pruned_seconds": 0.17195114999776706,
+    "speedup": 51.87238231676419,
+    "fraction_actions_removed": 0.875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.02923298699897714,
+        "expected_cost": 0.008972870237484465,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.227564833978679e-10,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 945
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.032067584004835226,
+        "expected_cost": 0.008972870237484465,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.227564833978679e-10,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 945
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.026072784006828442,
+        "expected_cost": 0.008972870237484465,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.227564833978679e-10,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 945
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.02976366398797836,
+        "expected_cost": 0.008972870237484465,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.227564833978679e-10,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 945
+      }
+    ],
+    "median_unpruned_seconds": 0.030650285501906183,
+    "median_pruned_seconds": 0.027918223997403402,
+    "speedup": 1.0978594306269942,
+    "fraction_actions_removed": 0.0,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.24613450000470039,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 5904
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.2522357660054695,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 5904
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.2549857330013765,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 5904
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.24725231299817096,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 5904
+      }
+    ],
+    "median_unpruned_seconds": 0.24918513300508494,
+    "median_pruned_seconds": 0.25111902299977373,
+    "speedup": 0.992298910804975,
+    "fraction_actions_removed": 0.0,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5238022699923022,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 11792
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5099335809936747,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 11792
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5204112339997664,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 11792
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5369561749976128,
+        "expected_cost": 0.007578175575755041,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.877128173541578e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 11792
+      }
+    ],
+    "median_unpruned_seconds": 0.5168679254929884,
+    "median_pruned_seconds": 0.5286837044986896,
+    "speedup": 0.9776505708325072,
+    "fraction_actions_removed": 0.0,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.3870862009935081,
+        "expected_cost": 0.020688528594362626,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.297772458726316e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3819
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.39071512599184643,
+        "expected_cost": 0.020688528594362626,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.297772458726316e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3819
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.11610476100759115,
+        "expected_cost": 0.020688528594362626,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 1.635920138937097e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 2020
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.10980574499990325,
+        "expected_cost": 0.020688528594362626,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 1.635920138937097e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 2020
+      }
+    ],
+    "median_unpruned_seconds": 0.38890066349267727,
+    "median_pruned_seconds": 0.1129552530037472,
+    "speedup": 3.442962174408797,
+    "fraction_actions_removed": 0.5,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.78494007998961,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 5.834905926482836e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 28899
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.786233247999917,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 5.834905926482836e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 28899
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 1.2500959000026342,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.777046031997136e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 14459
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 1.2347732740017818,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.777046031997136e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 14459
+      }
+    ],
+    "median_unpruned_seconds": 4.7855866639947635,
+    "median_pruned_seconds": 1.242434587002208,
+    "speedup": 3.8517815859759694,
+    "fraction_actions_removed": 0.5,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 9.861994545004563,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 5.834905926482836e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 56867
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 9.95012216300529,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 5.834905926482836e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 56867
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 2.5143323079973925,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.777046031997136e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 28443
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 2.566538731989567,
+        "expected_cost": 0.017561672300758616,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.777046031997136e-09,
+        "original_action_count": 32,
+        "retained_action_count": 16,
+        "belief_states_evaluated": 28443
+      }
+    ],
+    "median_unpruned_seconds": 9.906058354004927,
+    "median_pruned_seconds": 2.54043551999348,
+    "speedup": 3.8993543729188413,
+    "fraction_actions_removed": 0.5,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.35166798399586696,
+        "expected_cost": 0.020176834074628648,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 7.494058752027799e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3660
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.3644478100031847,
+        "expected_cost": 0.020176834074628648,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 7.494058752027799e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3660
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.03702740400331095,
+        "expected_cost": 0.020176834074628648,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.835503231829911e-10,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 1062
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.03832360899832565,
+        "expected_cost": 0.020176834074628648,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.835503231829911e-10,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 1062
+      }
+    ],
+    "median_unpruned_seconds": 0.35805789699952584,
+    "median_pruned_seconds": 0.0376755065008183,
+    "speedup": 9.503731475826315,
+    "fraction_actions_removed": 0.6875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 3.7212415270041674,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.4247050200987275e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 23760
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 3.753441245004069,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.4247050200987275e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 23760
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.4479651839938015,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.094279825948231e-09,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 8406
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.4513598930061562,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.094279825948231e-09,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 8406
+      }
+    ],
+    "median_unpruned_seconds": 3.7373413860041182,
+    "median_pruned_seconds": 0.44966253849997884,
+    "speedup": 8.311435945879433,
+    "fraction_actions_removed": 0.6875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 7.694837290007854,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.4247050200987275e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 47312
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 7.816213564001373,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.4247050200987275e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 47312
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.9117016929958481,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.094279825948231e-09,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 16686
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.92501224699663,
+        "expected_cost": 0.017869706502516496,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 2.094279825948231e-09,
+        "original_action_count": 32,
+        "retained_action_count": 10,
+        "belief_states_evaluated": 16686
+      }
+    ],
+    "median_unpruned_seconds": 7.7555254270046134,
+    "median_pruned_seconds": 0.9183569699962391,
+    "speedup": 8.445000887875196,
+    "fraction_actions_removed": 0.6875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0001",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.034038227997370996,
+        "expected_cost": 0.007522496984191571,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1718579443566477e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 855
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.025541281996993348,
+        "expected_cost": 0.007522496984191571,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1718579443566477e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 855
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.01626763200329151,
+        "expected_cost": 0.007522496984191571,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1718579443566477e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 646
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.01386399100010749,
+        "expected_cost": 0.007522496984191571,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1718579443566477e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 646
+      }
+    ],
+    "median_unpruned_seconds": 0.029789754997182172,
+    "median_pruned_seconds": 0.0150658115016995,
+    "speedup": 1.9773083576561234,
+    "fraction_actions_removed": 0.25,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0001",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.2621313550043851,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6273
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.2760768379957881,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6273
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.1595200269948691,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 4709
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.16052697799750604,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 4709
+      }
+    ],
+    "median_unpruned_seconds": 0.2691040965000866,
+    "median_pruned_seconds": 0.16002350249618758,
+    "speedup": 1.681653584019621,
+    "fraction_actions_removed": 0.25,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0001",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5611605520098237,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12529
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5686937230057083,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12529
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.32661281900072936,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 9401
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.32450962500297464,
+        "expected_cost": 0.006844438607162946,
+        "inspection_cost": 0.000320916635231988,
+        "violation_probability": 0.1,
+        "duality_gap": 5.364338767459287e-09,
+        "original_action_count": 8,
+        "retained_action_count": 6,
+        "belief_states_evaluated": 9401
+      }
+    ],
+    "median_unpruned_seconds": 0.564927137507766,
+    "median_pruned_seconds": 0.325561222001852,
+    "speedup": 1.7352408681662719,
+    "fraction_actions_removed": 0.25,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0001",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.2849896789994091,
+        "expected_cost": 0.014932480853289767,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.379753037301985e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 2880
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.2800933399994392,
+        "expected_cost": 0.014932480853289767,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.379753037301985e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 2880
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.10091068901238032,
+        "expected_cost": 0.014932480853289767,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.207566714283799e-09,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 1728
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.09543878099066205,
+        "expected_cost": 0.014932480853289767,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.207566714283799e-09,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 1728
+      }
+    ],
+    "median_unpruned_seconds": 0.28254150949942414,
+    "median_pruned_seconds": 0.09817473500152119,
+    "speedup": 2.8779452218032087,
+    "fraction_actions_removed": 0.46875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0001",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.110951937997015,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.344364826214253e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 26622
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.084978199010948,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.344364826214253e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 26622
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 1.1936940340092406,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0012061939929096e-08,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 14148
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 1.1868072820070665,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0012061939929096e-08,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 14148
+      }
+    ],
+    "median_unpruned_seconds": 4.0979650685039815,
+    "median_pruned_seconds": 1.1902506580081536,
+    "speedup": 3.4429429136899574,
+    "fraction_actions_removed": 0.46875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0001",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 8.576019291009288,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.344364826214253e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53118
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 8.579489676994854,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.344364826214253e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53118
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 2.46683160700195,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0012061939929096e-08,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 28224
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 2.5424645400053123,
+        "expected_cost": 0.01356892895443748,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0012061939929096e-08,
+        "original_action_count": 32,
+        "retained_action_count": 17,
+        "belief_states_evaluated": 28224
+      }
+    ],
+    "median_unpruned_seconds": 8.577754484002071,
+    "median_pruned_seconds": 2.504648073503631,
+    "speedup": 3.424734426662611,
+    "fraction_actions_removed": 0.46875,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0005",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.3934268320008414,
+        "expected_cost": 0.019762491286632256,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.577581411984726e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3819
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.3919325519964332,
+        "expected_cost": 0.019762491286632256,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.577581411984726e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3819
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.028499110994744115,
+        "expected_cost": 0.019762491286632256,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.390013471638481e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 969
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.030521298991516232,
+        "expected_cost": 0.019762491286632256,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 9.390013471638481e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 969
+      }
+    ],
+    "median_unpruned_seconds": 0.3926796919986373,
+    "median_pruned_seconds": 0.029510204993130174,
+    "speedup": 13.306572830993588,
+    "fraction_actions_removed": 0.75,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0005",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.546349034004379,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 9.90745388507186e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27378
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.552206573003787,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 9.90745388507186e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27378
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.29681511600210797,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0584263153423645e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6477
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.3376388210017467,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0584263153423645e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6477
+      }
+    ],
+    "median_unpruned_seconds": 4.549277803504083,
+    "median_pruned_seconds": 0.31722696850192733,
+    "speedup": 14.340766250068816,
+    "fraction_actions_removed": 0.75,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0005",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 9.356635396994534,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 9.90745388507186e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53874
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 9.398618690000148,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 9.90745388507186e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53874
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.6151263740030117,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0584263153423645e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12733
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.6061349819938187,
+        "expected_cost": 0.017420389130206767,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 1.0584263153423645e-09,
+        "original_action_count": 32,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12733
+      }
+    ],
+    "median_unpruned_seconds": 9.377627043497341,
+    "median_pruned_seconds": 0.6106306779984152,
+    "speedup": 15.357281219863113,
+    "fraction_actions_removed": 0.75,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0002",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.0010683909931685776,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 36
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.0010615650098770857,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 36
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.0006343109998852015,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 24
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.0006929349910933524,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 24
+      }
+    ],
+    "median_unpruned_seconds": 0.0010649780015228316,
+    "median_pruned_seconds": 0.0006636229954892769,
+    "speedup": 1.6047936987741709,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0002",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.011323781000101008,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 351
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.015241943998262286,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 351
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.005594189002295025,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 222
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.004951654002070427,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 222
+      }
+    ],
+    "median_unpruned_seconds": 0.013282862499181647,
+    "median_pruned_seconds": 0.005272921502182726,
+    "speedup": 2.5190707833756307,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0002",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.025451234992942773,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 719
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.034807524003554136,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 719
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.012598738001543097,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 452
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.013409306004177779,
+        "expected_cost": 0.00424038944742263,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.0,
+        "duality_gap": 0.0,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 452
+      }
+    ],
+    "median_unpruned_seconds": 0.030129379498248454,
+    "median_pruned_seconds": 0.013004022002860438,
+    "speedup": 2.316927754476348,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0002",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.35852214400074445,
+        "expected_cost": 0.012976328040228672,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.829158384624723e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3510
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.36262518900912255,
+        "expected_cost": 0.012976328040228672,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.829158384624723e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3510
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.05026265200285707,
+        "expected_cost": 0.012976328040228672,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.979493728439314e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 1188
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.04314793599769473,
+        "expected_cost": 0.012976328040228672,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 8.979493728439314e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 1188
+      }
+    ],
+    "median_unpruned_seconds": 0.3605736665049335,
+    "median_pruned_seconds": 0.0467052940002759,
+    "speedup": 7.7201883474452275,
+    "fraction_actions_removed": 0.65625,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0002",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.3765061070007505,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.827073010402194e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27162
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.409950773988385,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.827073010402194e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27162
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.47486003499943763,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.971418067142852e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 7740
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.4484327870013658,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.971418067142852e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 7740
+      }
+    ],
+    "median_unpruned_seconds": 4.393228440494568,
+    "median_pruned_seconds": 0.4616464110004017,
+    "speedup": 9.516435817131793,
+    "fraction_actions_removed": 0.65625,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0002",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 9.5692174959986,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.827073010402194e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53658
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 9.130124800998601,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.827073010402194e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53658
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.9275532640021993,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.971418067142852e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 15330
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.9245157109980937,
+        "expected_cost": 0.011796993131760006,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 4.971418067142852e-09,
+        "original_action_count": 32,
+        "retained_action_count": 11,
+        "belief_states_evaluated": 15330
+      }
+    ],
+    "median_unpruned_seconds": 9.3496711484986,
+    "median_pruned_seconds": 0.9260344875001465,
+    "speedup": 10.096461065654557,
+    "fraction_actions_removed": 0.65625,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0007",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.38692991800780874,
+        "expected_cost": 0.015616152014435005,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 1.4100648426662588e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3900
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.3981576359947212,
+        "expected_cost": 0.015616152014435005,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 1.4100648426662588e-10,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 3900
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.028998778987443075,
+        "expected_cost": 0.015616152014435005,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 4.930904348027232e-09,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 880
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.02535175198863726,
+        "expected_cost": 0.015616152014435005,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 4.930904348027232e-09,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 880
+      }
+    ],
+    "median_unpruned_seconds": 0.39254377700126497,
+    "median_pruned_seconds": 0.027175265488040168,
+    "speedup": 14.444892071947686,
+    "fraction_actions_removed": 0.78125,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0007",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 4.422738009991008,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.28701510191543e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27162
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 4.46772569300083,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.28701510191543e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 27162
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.242806431997451,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.797010853459851e-10,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 5976
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.24134544499975163,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.797010853459851e-10,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 5976
+      }
+    ],
+    "median_unpruned_seconds": 4.445231851495919,
+    "median_pruned_seconds": 0.24207593849860132,
+    "speedup": 18.36296444440554,
+    "fraction_actions_removed": 0.78125,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0007",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 9.011364956997568,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.28701510191543e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53658
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 9.0344479100022,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 8.28701510191543e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 53658
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5442748050118098,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.797010853459851e-10,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 11772
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5072515649953857,
+        "expected_cost": 0.014022469851564686,
+        "inspection_cost": 0.0003209166352319879,
+        "violation_probability": 0.1,
+        "duality_gap": 6.797010853459851e-10,
+        "original_action_count": 32,
+        "retained_action_count": 7,
+        "belief_states_evaluated": 11772
+      }
+    ],
+    "median_unpruned_seconds": 9.022906433499884,
+    "median_pruned_seconds": 0.5257631850035978,
+    "speedup": 17.161540957718714,
+    "fraction_actions_removed": 0.78125,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0003",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.03123312299430836,
+        "expected_cost": 0.006578513623333155,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 4.7630299461476344e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 864
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.02620511199347675,
+        "expected_cost": 0.006578513623333155,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 4.7630299461476344e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 864
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.011124508993816562,
+        "expected_cost": 0.006578513623333155,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.6859315899879777e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 450
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.011326150997774675,
+        "expected_cost": 0.006578513623333155,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 2.6859315899879777e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 450
+      }
+    ],
+    "median_unpruned_seconds": 0.028719117493892554,
+    "median_pruned_seconds": 0.011225329995795619,
+    "speedup": 2.5584207773534615,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0003",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.2828697770019062,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 5.894474107599745e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6375
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.2789377129956847,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 5.894474107599745e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 6375
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.09458961201016791,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 2.070645529171633e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 3276
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.09358355900621973,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 2.070645529171633e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 3276
+      }
+    ],
+    "median_unpruned_seconds": 0.28090374499879545,
+    "median_pruned_seconds": 0.09408658550819382,
+    "speedup": 2.9855876210358603,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0003",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "action_count": 8,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5623235940001905,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 5.894474107599745e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12631
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5747911090002162,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 5.894474107599745e-09,
+        "original_action_count": 8,
+        "retained_action_count": 8,
+        "belief_states_evaluated": 12631
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.19485349699971266,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 2.070645529171633e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 6496
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.19865961599862203,
+        "expected_cost": 0.0062809510871897675,
+        "inspection_cost": 0.0002064167696462082,
+        "violation_probability": 0.09999999999999999,
+        "duality_gap": 2.070645529171633e-09,
+        "original_action_count": 8,
+        "retained_action_count": 5,
+        "belief_states_evaluated": 6496
+      }
+    ],
+    "median_unpruned_seconds": 0.5685573515002034,
+    "median_pruned_seconds": 0.19675655649916735,
+    "speedup": 2.889648820940864,
+    "fraction_actions_removed": 0.375,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0003",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "none",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.27542342999367975,
+        "expected_cost": 0.01124213651153941,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.210351512561663e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 2856
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.2744215400016401,
+        "expected_cost": 0.01124213651153941,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 6.210351512561663e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 2856
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.04410630000347737,
+        "expected_cost": 0.01124213651153941,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 3.315356118110957e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 1152
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.052563204008038156,
+        "expected_cost": 0.01124213651153941,
+        "inspection_cost": 0.0,
+        "violation_probability": 0.1,
+        "duality_gap": 3.315356118110957e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 1152
+      }
+    ],
+    "median_unpruned_seconds": 0.2749224849976599,
+    "median_pruned_seconds": 0.048334752005757764,
+    "speedup": 5.687884463851401,
+    "fraction_actions_removed": 0.625,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0003",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "compute",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 3.1994138970039785,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 9.345166215521394e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 21825
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 3.198982478992548,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 9.345166215521394e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 21825
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 0.5641885160002857,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1555888549823488e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 9299
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 0.5427402269997401,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1555888549823488e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 9299
+      }
+    ],
+    "median_unpruned_seconds": 3.199198187998263,
+    "median_pruned_seconds": 0.5534643715000129,
+    "speedup": 5.780314601512138,
+    "fraction_actions_removed": 0.625,
+    "solution_preserved": true
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0003",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "action_count": 32,
+    "sensor_set": "joint",
+    "unpruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 6.803894272001344,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 9.345166215521394e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 43905
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 6.799309654001263,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 9.345166215521394e-09,
+        "original_action_count": 32,
+        "retained_action_count": 32,
+        "belief_states_evaluated": 43905
+      }
+    ],
+    "pruned_runs": [
+      {
+        "repeat": 1,
+        "wall_seconds": 1.1695173009939026,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1555888549823488e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 18683
+      },
+      {
+        "repeat": 2,
+        "wall_seconds": 1.1340721849992406,
+        "expected_cost": 0.010969389072046334,
+        "inspection_cost": 0.00020641676964620802,
+        "violation_probability": 0.1,
+        "duality_gap": 2.1555888549823488e-09,
+        "original_action_count": 32,
+        "retained_action_count": 12,
+        "belief_states_evaluated": 18683
+      }
+    ],
+    "median_unpruned_seconds": 6.801601963001303,
+    "median_pruned_seconds": 1.1517947429965716,
+    "speedup": 5.905220530270773,
+    "fraction_actions_removed": 0.625,
+    "solution_preserved": true
+  }
+]

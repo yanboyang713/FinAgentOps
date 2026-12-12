@@ -1,0 +1,160 @@
+{
+  "run_id": "CORR-04-workload-bridge-crosscheck-v1",
+  "status": "complete",
+  "evaluation_status": "single development workflow solver integration check; synthetic/unmatched economics",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "config_path": "configs/pandora_frontier/recurrent_frontier_workload_crosscheck_20261212.json",
+  "config_sha256": "9732d33e3d7e903fd4c95eed51b10f77eca9c764dd3e1c1329648a4cb043f33e",
+  "base_config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "source_workflow_id": "academic-paper-review/run-0001",
+  "workflow_sha256": "06831740dd7ecf2e48391a95e1e1d953847e009be5b34e37f2ece29493fd34f4",
+  "frontier_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "price_search_sha256": "8af3c15ff1a684e7efc4ce072d0076df2ba91d13fe32cbbe64dc8662317c8802",
+  "runner_sha256": "e87e092395800c113ad892020403809812f4d1ad744e6fb70ad549ba5dacb440",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "wall_seconds": 17.205048572999658,
+  "user_cpu_seconds": 16.698383,
+  "state_count": 3,
+  "original_action_count": 32,
+  "retained_action_indices": [
+    19,
+    23,
+    27,
+    31
+  ],
+  "retained_action_count": 4,
+  "action_labels": [
+    "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=api,run-0001-inv-worker_b=api,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=api,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=api,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu",
+    "route:run-0001-inv-split=gpu,run-0001-inv-worker_a=gpu,run-0001-inv-worker_b=gpu,run-0001-inv-worker_c=gpu,run-0001-inv-aggregate=gpu"
+  ],
+  "prior": [
+    0.8,
+    0.15,
+    0.05
+  ],
+  "transition": [
+    [
+      0.99,
+      0.007500000000000007,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.9575,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.007500000000000007,
+      0.9524999999999999
+    ]
+  ],
+  "costs_state_action": [
+    [
+      0.015362514372840927,
+      0.014150542306050926,
+      0.009043411895138149,
+      0.00783143982834815
+    ],
+    [
+      0.019942994771525308,
+      0.019982181280688273,
+      0.02595107991097901,
+      0.025990266420141975
+    ],
+    [
+      0.021433,
+      0.021433,
+      0.021433,
+      0.021433
+    ]
+  ],
+  "violation_state_action": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "sensors": [
+    {
+      "name": "synthetic_compute_signal",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.8,
+          0.1,
+          0.05
+        ],
+        [
+          0.15,
+          0.8,
+          0.1
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_gpu_availability_probe",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.9,
+          0.9,
+          0.09999999999999998
+        ],
+        [
+          0.09999999999999998,
+          0.09999999999999998,
+          0.9
+        ]
+      ]
+    }
+  ],
+  "horizon": 2,
+  "chance_limit": 0.1,
+  "frontier": {
+    "feasible": true,
+    "randomized_cost": 0.02208384261010843,
+    "randomized_risk": 0.1,
+    "frontier_size": 3129,
+    "expanded_states": 5,
+    "max_frontier_size": 3129
+  },
+  "risk_price": {
+    "feasible": true,
+    "cost": 0.022083842610108425,
+    "risk": 0.1,
+    "duality_gap": 7.300550546041062e-10,
+    "belief_states_evaluated": 6642
+  },
+  "agreement": {
+    "cost_delta": -3.469446951953614e-18,
+    "risk_delta": 0.0,
+    "within_price_gap_plus_1e-8": true,
+    "risk_within_1e-9": true
+  }
+}

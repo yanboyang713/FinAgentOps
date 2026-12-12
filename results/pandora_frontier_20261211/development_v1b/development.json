@@ -1,0 +1,6424 @@
+[
+  {
+    "workflow_id": "academic-paper-review/run-0001",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.015389411036943983,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.015389411036943983,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          23
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.012620031562781204,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012620031562781204,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              23
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.011272663906289705,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.011772663906289706,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                23
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004116747130654278,
+        "net_voi_usd_proxy": 0.0036167471306542773,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.01125089269261227,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.011459226025945603,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    23
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.001369138870168934,
+        "net_voi_usd_proxy": 0.0011608055368356011,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.015389411036943983,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.015389411036943983,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          23
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.012620031562781204,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012620031562781204,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              23
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.011272663906289705,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.011772663906289706,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                23
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004116747130654278,
+        "net_voi_usd_proxy": 0.0036167471306542773,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.01125089269261227,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.011459226025945603,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    23
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.001369138870168934,
+        "net_voi_usd_proxy": 0.0011608055368356011,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.011272663906289705,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.011772663906289706,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                23
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004116747130654278,
+        "net_voi_usd_proxy": 0.0036167471306542773,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.013331037471616843,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.013581037471616843,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.011272663906289705,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.011772663906289706,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                23
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.004116747130654278,
+        "net_voi_usd_proxy": 0.0036167471306542773,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.01125089269261227,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.011459226025945603,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    23
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.001369138870168934,
+        "net_voi_usd_proxy": 0.0011608055368356011,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.010328251078407315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.010328251078407315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                19
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0050611599585366675,
+        "net_voi_usd_proxy": 0.0050611599585366675,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.010328251078407315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.010328251078407315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    19
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0022917804843738884,
+        "net_voi_usd_proxy": 0.0022917804843738884,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.0002018080122070387,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0005230349925113842,
+        "synthetic_gpu_availability_probe": 0.00037122399953659624
+      },
+      "rbpf": 0.0018409640033496544
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 6,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 6
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0000",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.0062264458150020924,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0062264458150020924,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          6
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.004462909058205204,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.004462909058205204,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.003955617129977115,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004455617129977114,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0022708286850249776,
+        "net_voi_usd_proxy": 0.001770828685024978,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.0037371725340444076,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.003945505867377741,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    7
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0007257365241607962,
+        "net_voi_usd_proxy": 0.0005174031908274628,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.0062264458150020924,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0062264458150020924,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          6
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.004462909058205204,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.004462909058205204,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.003955617129977115,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004455617129977114,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0022708286850249776,
+        "net_voi_usd_proxy": 0.001770828685024978,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.0037371725340444076,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.003945505867377741,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    7
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0007257365241607962,
+        "net_voi_usd_proxy": 0.0005174031908274628,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.003955617129977115,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004455617129977114,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0022708286850249776,
+        "net_voi_usd_proxy": 0.001770828685024978,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.005091031472489604,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.005341031472489603,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.003955617129977115,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004455617129977114,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0022708286850249776,
+        "net_voi_usd_proxy": 0.001770828685024978,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.0037371725340444076,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.003945505867377741,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    7
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0007257365241607962,
+        "net_voi_usd_proxy": 0.0005174031908274628,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.003394906861845185,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.003394906861845185,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0028315389531569073,
+        "net_voi_usd_proxy": 0.0028315389531569073,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.003394906861845185,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.003394906861845185,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0010680021963600187,
+        "net_voi_usd_proxy": 0.0010680021963600187,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 6.525800563395023e-05,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0002495500084478408,
+        "synthetic_gpu_availability_probe": 0.0001743540051393211
+      },
+      "rbpf": 0.0014922219997970387
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 11,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 11
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0000",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.01355835181078328,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.01355835181078328,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          21
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.01049239214276066,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.01049239214276066,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              21
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.009079036901747366,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009579036901747367,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                21
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004479314909035914,
+        "net_voi_usd_proxy": 0.003979314909035914,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.009009255889165192,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009217589222498525,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    21
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0014831362535954688,
+        "net_voi_usd_proxy": 0.0012748029202621358,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.01355835181078328,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.01355835181078328,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          21
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.01049239214276066,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.01049239214276066,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              21
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.009079036901747366,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009579036901747367,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                21
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004479314909035914,
+        "net_voi_usd_proxy": 0.003979314909035914,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.009009255889165192,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009217589222498525,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    21
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0014831362535954688,
+        "net_voi_usd_proxy": 0.0012748029202621358,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.009079036901747366,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009579036901747367,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                21
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.004479314909035914,
+        "net_voi_usd_proxy": 0.003979314909035914,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.011318694356265323,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.011568694356265324,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.009079036901747366,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009579036901747367,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                21
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.004479314909035914,
+        "net_voi_usd_proxy": 0.003979314909035914,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.009009255889165192,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009217589222498525,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    21
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0014831362535954688,
+        "net_voi_usd_proxy": 0.0012748029202621358,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.008018197076989444,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008018197076989444,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.005540154733793837,
+        "net_voi_usd_proxy": 0.005540154733793837,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.008018197076989444,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008018197076989444,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.002474195065771217,
+        "net_voi_usd_proxy": 0.002474195065771217,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00014389801071956754,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0005138970009284094,
+        "synthetic_gpu_availability_probe": 0.00045459299872163683
+      },
+      "rbpf": 0.0029477979987859726
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 9,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 9
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0003",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.012546082071266222,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012546082071266222,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          27
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.010227355852440976,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.010227355852440976,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              27
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.009152582870415725,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009652582870415725,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                27
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.003393499200850497,
+        "net_voi_usd_proxy": 0.0028934992008504967,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.009103238629439759,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009311571962773092,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    27
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0011241172230012173,
+        "net_voi_usd_proxy": 0.0009157838896678844,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.012546082071266222,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012546082071266222,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          27
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.010227355852440976,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.010227355852440976,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              27
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.009152582870415725,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009652582870415725,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                27
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.003393499200850497,
+        "net_voi_usd_proxy": 0.0028934992008504967,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.009103238629439759,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009311571962773092,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    27
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0011241172230012173,
+        "net_voi_usd_proxy": 0.0009157838896678844,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.009152582870415725,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009652582870415725,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                27
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.003393499200850497,
+        "net_voi_usd_proxy": 0.0028934992008504967,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.010849332470840974,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.011099332470840974,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.009152582870415725,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009652582870415725,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                27
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.003393499200850497,
+        "net_voi_usd_proxy": 0.0028934992008504967,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.009103238629439759,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009311571962773092,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    27
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0011241172230012173,
+        "net_voi_usd_proxy": 0.0009157838896678844,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.008258417868610297,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008258417868610297,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.004287664202655925,
+        "net_voi_usd_proxy": 0.004287664202655925,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.008258417868610297,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008258417868610297,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.001968937983830679,
+        "net_voi_usd_proxy": 0.001968937983830679,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00021387499873526394,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0006768130115233362,
+        "synthetic_gpu_availability_probe": 0.0004861740017076954
+      },
+      "rbpf": 0.002340357008506544
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 8,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 8
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0001",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.004801303108129315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.004801303108129315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          6
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.0037887237289951914,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0037887237289951914,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.003514196063000826,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004014196063000826,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001287107045128489,
+        "net_voi_usd_proxy": 0.000787107045128489,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.0033965110441109884,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0035816962292961737,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.000392212684884203,
+        "net_voi_usd_proxy": 0.00020702749969901766,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.004801303108129315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.004801303108129315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          6
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.0037887237289951914,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0037887237289951914,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.003514196063000826,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004014196063000826,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001287107045128489,
+        "net_voi_usd_proxy": 0.000787107045128489,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.0033965110441109884,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0035816962292961737,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.000392212684884203,
+        "net_voi_usd_proxy": 0.00020702749969901766,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.003514196063000826,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004014196063000826,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001287107045128489,
+        "net_voi_usd_proxy": 0.000787107045128489,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.004157749585565071,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.004407749585565071,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.003514196063000826,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.004014196063000826,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.001287107045128489,
+        "net_voi_usd_proxy": 0.000787107045128489,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.0033965110441109884,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0035816962292961737,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.000392212684884203,
+        "net_voi_usd_proxy": 0.00020702749969901766,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.0030521796985352595,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0030521796985352595,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0017491234095940557,
+        "net_voi_usd_proxy": 0.0017491234095940557,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.0030481472233890865,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0030481472233890865,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0007405765056061049,
+        "net_voi_usd_proxy": 0.0007405765056061049,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.0001010349951684475,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0003622229996835813,
+        "synthetic_gpu_availability_probe": 0.0002315359888598323
+      },
+      "rbpf": 0.0017036560020642355
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 9,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 9
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0001",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.009108443878323519,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009108443878323519,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          29
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.007574786411879111,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.007574786411879111,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              29
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.006973806554615774,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007473806554615775,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                29
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0021346373237077446,
+        "net_voi_usd_proxy": 0.0016346373237077442,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.006877061376973102,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007085394710306436,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    29
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0006977250349060084,
+        "net_voi_usd_proxy": 0.0004893917015726746,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.009108443878323519,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009108443878323519,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          29
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.007574786411879111,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.007574786411879111,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              29
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.006973806554615774,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007473806554615775,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                29
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0021346373237077446,
+        "net_voi_usd_proxy": 0.0016346373237077442,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.006877061376973102,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007085394710306436,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    29
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0006977250349060084,
+        "net_voi_usd_proxy": 0.0004893917015726746,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.006973806554615774,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007473806554615775,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                29
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0021346373237077446,
+        "net_voi_usd_proxy": 0.0016346373237077442,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.008041125216469647,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.008291125216469648,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.006973806554615774,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007473806554615775,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                29
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0021346373237077446,
+        "net_voi_usd_proxy": 0.0016346373237077442,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.006877061376973102,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007085394710306436,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    29
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0006977250349060084,
+        "net_voi_usd_proxy": 0.0004893917015726746,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.006212553276118853,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006212553276118853,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0028958906022046663,
+        "net_voi_usd_proxy": 0.0028958906022046663,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.006212553276118853,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006212553276118853,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.001362233135760258,
+        "net_voi_usd_proxy": 0.001362233135760258,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00020358400070108473,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0008225000055972487,
+        "synthetic_gpu_availability_probe": 0.0004947499983245507
+      },
+      "rbpf": 0.002509982994524762
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 10,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 10
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0005",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.012381973156349833,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012381973156349833,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          13
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.009979079985701215,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009979079985701215,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.008912418094950523,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009412418094950524,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                13
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.00346955506139931,
+        "net_voi_usd_proxy": 0.0029695550613993097,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.008833793689782581,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009042127023115914,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    13
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.001145286295918634,
+        "net_voi_usd_proxy": 0.000936952962585301,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.012381973156349833,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.012381973156349833,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          13
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.009979079985701215,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009979079985701215,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.008912418094950523,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009412418094950524,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                13
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.00346955506139931,
+        "net_voi_usd_proxy": 0.0029695550613993097,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.008833793689782581,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009042127023115914,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    13
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.001145286295918634,
+        "net_voi_usd_proxy": 0.000936952962585301,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.008912418094950523,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009412418094950524,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                13
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.00346955506139931,
+        "net_voi_usd_proxy": 0.0029695550613993097,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.01064719562565018,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.01089719562565018,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.008912418094950523,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.009412418094950524,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                13
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.00346955506139931,
+        "net_voi_usd_proxy": 0.0029695550613993097,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.008833793689782581,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.009042127023115914,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    13
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.001145286295918634,
+        "net_voi_usd_proxy": 0.000936952962585301,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.008099905613457092,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008099905613457092,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                12
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.004282067542892742,
+        "net_voi_usd_proxy": 0.004282067542892742,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.008099905613457092,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.008099905613457092,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0018791743722441235,
+        "net_voi_usd_proxy": 0.0018791743722441235,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00019100600911770016,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.00047071799053810537,
+        "synthetic_gpu_availability_probe": 0.00036037199606653303
+      },
+      "rbpf": 0.0022177429927978665
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 9,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 9
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0002",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.002120194723711315,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002120194723711315,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.001997647811940296,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.001997647811940296,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.2,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.00012254691177101878,
+        "net_voi_usd_proxy": 0.00012254691177101878,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.0019913144759780123,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0019913144759780123,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.2,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.00012888024773330268,
+        "net_voi_usd_proxy": 0.00012888024773330268,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 5.8272999012842774e-05,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.00017004100664053112,
+        "synthetic_gpu_availability_probe": 0.00012888699711766094
+      },
+      "rbpf": 0.0005605729966191575
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 1,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 1
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0002",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.00791944952632939,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.00791944952632939,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          22
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.006551941905762006,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006551941905762006,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              22
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.005967081460003189,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00646708146000319,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                22
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001952368066326201,
+        "net_voi_usd_proxy": 0.0014523680663262005,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.005909393664030346,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.00611772699736368,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0006425482417316596,
+        "net_voi_usd_proxy": 0.0004342149083983258,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.00791944952632939,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.00791944952632939,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          22
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.006551941905762006,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006551941905762006,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              22
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.005967081460003189,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00646708146000319,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                22
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001952368066326201,
+        "net_voi_usd_proxy": 0.0014523680663262005,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.005909393664030346,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.00611772699736368,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0006425482417316596,
+        "net_voi_usd_proxy": 0.0004342149083983258,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.005967081460003189,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00646708146000319,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                22
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.001952368066326201,
+        "net_voi_usd_proxy": 0.0014523680663262005,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.00694326549316629,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.00719326549316629,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.005967081460003189,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00646708146000319,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                22
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.001952368066326201,
+        "net_voi_usd_proxy": 0.0014523680663262005,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.005909393664030346,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.00611772699736368,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0006425482417316596,
+        "net_voi_usd_proxy": 0.0004342149083983258,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.005447541057496648,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005447541057496648,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                16
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.002471908468832742,
+        "net_voi_usd_proxy": 0.002471908468832742,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.005447541057496648,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005447541057496648,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    16
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0011044008482653574,
+        "net_voi_usd_proxy": 0.0011044008482653574,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00017894299526233226,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0004945709952153265,
+        "synthetic_gpu_availability_probe": 0.00034590199356898665
+      },
+      "rbpf": 0.0018912200030172244
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 9,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 9
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "academic-paper-review/run-0007",
+    "domain": "academic-paper-review",
+    "pattern": "parallel",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.009594697926435797,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009594697926435797,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.007905232450513524,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.007905232450513524,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.007123527790290197,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007623527790290198,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0024711701361456,
+        "net_voi_usd_proxy": 0.0019711701361455995,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.007086761411609809,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007295094744943142,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0008184710389037148,
+        "net_voi_usd_proxy": 0.0006101377055703818,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.009594697926435797,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.009594697926435797,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          7
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.007905232450513524,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.007905232450513524,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.007123527790290197,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007623527790290198,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0024711701361456,
+        "net_voi_usd_proxy": 0.0019711701361455995,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.007086761411609809,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007295094744943142,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0008184710389037148,
+        "net_voi_usd_proxy": 0.0006101377055703818,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.007123527790290197,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007623527790290198,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0024711701361456,
+        "net_voi_usd_proxy": 0.0019711701361455995,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.008359112858362997,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.008609112858362997,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.007123527790290197,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.007623527790290198,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0024711701361456,
+        "net_voi_usd_proxy": 0.0019711701361455995,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.007086761411609809,
+        "inspection_cost_usd_proxy": 0.0002083333333333333,
+        "total_cost_usd_proxy": 0.007295094744943142,
+        "violation_probability": 0.10000000000000002,
+        "placement_switch_probability": 0.8979166666666668,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.4166666666666666,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    31
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.5833333333333335,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0008184710389037148,
+        "net_voi_usd_proxy": 0.0006101377055703818,
+        "inspection_count_expected": 0.4166666666666666,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.006489902983372296,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006489902983372296,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                6
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0031047949430635016,
+        "net_voi_usd_proxy": 0.0031047949430635016,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.006489902983372296,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006489902983372296,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0014153294671412284,
+        "net_voi_usd_proxy": 0.0014153294671412284,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00014533099601976573,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0004925410030409694,
+        "synthetic_gpu_availability_probe": 0.00041521100501995534
+      },
+      "rbpf": 0.0019318449922138825
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 7,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 7
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "customer-support-triage/run-0003",
+    "domain": "customer-support-triage",
+    "pattern": "sequential",
+    "node_count": 3,
+    "action_count": 8,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.0038359921583241297,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0038359921583241297,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          5
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.003334032091082796,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.003334032091082796,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              5
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.003092302493899152,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.003592302493899152,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007436896644249778,
+        "net_voi_usd_proxy": 0.00024368966442497777,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.0030974673326914547,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0032826525178766396,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.00023656475839134135,
+        "net_voi_usd_proxy": 5.137957320615642e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.0038359921583241297,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.0038359921583241297,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          5
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.003334032091082796,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.003334032091082796,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              5
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.003092302493899152,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.003592302493899152,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007436896644249778,
+        "net_voi_usd_proxy": 0.00024368966442497777,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.0030974673326914547,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0032826525178766396,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.00023656475839134135,
+        "net_voi_usd_proxy": 5.137957320615642e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.003092302493899152,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.003592302493899152,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007436896644249778,
+        "net_voi_usd_proxy": 0.00024368966442497777,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.003464147326111641,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.003714147326111641,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.37750000000000006,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.003092302493899152,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.003592302493899152,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 0.7550000000000001,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                7
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0007436896644249778,
+        "net_voi_usd_proxy": 0.00024368966442497777,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.0030974673326914547,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.0032826525178766396,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.8731481481481482,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              7
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.00023656475839134135,
+        "net_voi_usd_proxy": 5.137957320615642e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.002861113863479259,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002861113863479259,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0009748782948448705,
+        "net_voi_usd_proxy": 0.0009748782948448705,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.002859391702835926,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.002859391702835926,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    7
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0004746403882468701,
+        "net_voi_usd_proxy": 0.0004746403882468701,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 6.21899962425232e-05,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.00023709899687673897,
+        "synthetic_gpu_availability_probe": 0.00017234300321433693
+      },
+      "rbpf": 0.000997715993435122
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 4,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 4
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  },
+  {
+    "workflow_id": "code-review-pipeline/run-0003",
+    "domain": "code-review-pipeline",
+    "pattern": "supervisor",
+    "node_count": 5,
+    "action_count": 32,
+    "state_count": 3,
+    "quality_equivalent": false,
+    "state_names": [
+      "nominal",
+      "congested",
+      "unavailable"
+    ],
+    "state_prior": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "chance_limit": 0.1,
+    "methods": {
+      "no_inspection_deterministic": {
+        "operational_cost_usd_proxy": 0.006188752811967926,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006188752811967926,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          15
+        ],
+        "method": "no_inspection_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "no_inspection_randomized": {
+        "operational_cost_usd_proxy": 0.005677175607110704,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005677175607110704,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              15
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "no_inspection_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_deterministic": {
+        "operational_cost_usd_proxy": 0.005468414190854479,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00596841419085448,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                30
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007203386211134463,
+        "net_voi_usd_proxy": 0.00022033862111344588,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_compute_signal_randomized": {
+        "operational_cost_usd_proxy": 0.005451641893400429,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.005636827078585614,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    30
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0002255337137102749,
+        "net_voi_usd_proxy": 4.034852852508996e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_deterministic": {
+        "operational_cost_usd_proxy": 0.006188752811967926,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.006188752811967926,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 0.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          0,
+          15
+        ],
+        "method": "single_synthetic_gpu_availability_probe_deterministic",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "single_synthetic_gpu_availability_probe_randomized": {
+        "operational_cost_usd_proxy": 0.005677175607110704,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005677175607110704,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 0.6666666666666667,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.33333333333333326,
+            [
+              0,
+              15
+            ]
+          ],
+          [
+            0.6666666666666667,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_gpu_availability_probe_randomized",
+        "gross_voi_usd_proxy": 0.0,
+        "net_voi_usd_proxy": 0.0,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_deterministic": {
+        "operational_cost_usd_proxy": 0.005468414190854479,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00596841419085448,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                30
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007203386211134463,
+        "net_voi_usd_proxy": 0.00022033862111344588,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "best_single_sensor_randomized": {
+        "operational_cost_usd_proxy": 0.005451641893400429,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.005636827078585614,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    30
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_randomized",
+        "gross_voi_usd_proxy": 0.0002255337137102749,
+        "net_voi_usd_proxy": 4.034852852508996e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "uncertainty_guided_single": {
+        "operational_cost_usd_proxy": 0.005468414190854479,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00596841419085448,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                30
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "single_synthetic_compute_signal_deterministic",
+        "gross_voi_usd_proxy": 0.0007203386211134463,
+        "net_voi_usd_proxy": 0.00022033862111344588,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "random_single_sensor": {
+        "operational_cost_usd_proxy": 0.0058285835014112025,
+        "inspection_cost_usd_proxy": 0.00025,
+        "total_cost_usd_proxy": 0.006078583501411203,
+        "violation_probability": 0.015,
+        "placement_switch_probability": 0.5,
+        "method": "random_single_sensor",
+        "policy_class": "uniform_lottery_over_single_sensor_policies",
+        "slo_feasible": true
+      },
+      "rbpf_deterministic": {
+        "operational_cost_usd_proxy": 0.005468414190854479,
+        "inspection_cost_usd_proxy": 0.0005,
+        "total_cost_usd_proxy": 0.00596841419085448,
+        "violation_probability": 0.03,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                30
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                31
+              ]
+            ]
+          ]
+        ],
+        "method": "rbpf_deterministic",
+        "gross_voi_usd_proxy": 0.0007203386211134463,
+        "net_voi_usd_proxy": 0.00022033862111344588,
+        "inspection_count_expected": 1.0,
+        "slo_feasible": true
+      },
+      "rbpf_randomized": {
+        "operational_cost_usd_proxy": 0.005451641893400429,
+        "inspection_cost_usd_proxy": 0.00018518518518518512,
+        "total_cost_usd_proxy": 0.005636827078585614,
+        "violation_probability": 0.1,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            0.37037037037037024,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    30
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            0.6296296296296298,
+            [
+              0,
+              31
+            ]
+          ]
+        ],
+        "method": "rbpf_randomized",
+        "gross_voi_usd_proxy": 0.0002255337137102749,
+        "net_voi_usd_proxy": 4.034852852508996e-05,
+        "inspection_count_expected": 0.37037037037037024,
+        "slo_feasible": true
+      },
+      "perfect_information_deterministic": {
+        "operational_cost_usd_proxy": 0.005138656207975333,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005138656207975333,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "deterministic",
+        "policy_tree": [
+          1,
+          0,
+          [
+            [
+              0,
+              [
+                0,
+                31
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              2,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_deterministic",
+        "gross_voi_usd_proxy": 0.0010500966039925924,
+        "net_voi_usd_proxy": 0.0010500966039925924,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      },
+      "perfect_information_randomized": {
+        "operational_cost_usd_proxy": 0.005138656207975333,
+        "inspection_cost_usd_proxy": 0.0,
+        "total_cost_usd_proxy": 0.005138656207975333,
+        "violation_probability": 0.0,
+        "placement_switch_probability": 1.0,
+        "policy_class": "root_lottery_over_deterministic_policies",
+        "policy_tree_mixture": [
+          [
+            1.0,
+            [
+              1,
+              0,
+              [
+                [
+                  0,
+                  [
+                    0,
+                    31
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  2,
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "method": "perfect_information_randomized",
+        "gross_voi_usd_proxy": 0.0005385193991353709,
+        "net_voi_usd_proxy": 0.0005385193991353709,
+        "inspection_count_expected": 0.0,
+        "slo_feasible": true
+      }
+    },
+    "runtime_seconds": {
+      "no_information": 0.00013709200720768422,
+      "each_single_sensor": {
+        "synthetic_compute_signal": 0.0004934919998049736,
+        "synthetic_gpu_availability_probe": 0.00035953099722974
+      },
+      "rbpf": 0.0021565399947576225
+    },
+    "frontier_diagnostics": {
+      "joint_frontier_size": 5,
+      "joint_expanded_information_states": 12,
+      "joint_max_frontier_size": 5
+    },
+    "sensor_entropies_bits": {
+      "synthetic_compute_signal": 1.2223363261677407,
+      "synthetic_gpu_availability_probe": 0.5842388116428557
+    },
+    "selected_single_sensor": "synthetic_compute_signal",
+    "uncertainty_guided_sensor": "synthetic_compute_signal"
+  }
+]

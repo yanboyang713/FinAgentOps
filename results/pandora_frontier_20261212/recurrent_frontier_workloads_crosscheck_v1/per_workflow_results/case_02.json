@@ -1,0 +1,235 @@
+{
+  "run_id": "CORR-04-workload-bridge-crosscheck-12-development-v1-case-02",
+  "status": "timeout",
+  "evaluation_status": "single development workflow solver integration check; synthetic/unmatched economics",
+  "repository_revision": "353a68deec388e7c680779b10a454ddbf65b9059",
+  "config_path": "results/pandora_frontier_20261212/recurrent_frontier_workloads_crosscheck_v1/per_workflow_configs/case_02.json",
+  "config_sha256": "3b82c0e5d87a42a425c3d386b460c76b1c366960846b57c6775ed4d779dcc344",
+  "base_config_sha256": "fcce09cb2086d93ce1bd9553e2149542bbbec94af6d4ca7b8a5a2cc16b1aa8e4",
+  "source_config_sha256": "49b002c1583fdb3f587f58a806b622d06a1399f45dfa097958310f3b61bfa1f6",
+  "source_workflow_id": "code-review-pipeline/run-0000",
+  "workflow_sha256": "ab7250f4f539d59ceb30e8dacecc60baf2a6ee533d9d1a9a44d2967ea3ece0d5",
+  "frontier_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "price_search_sha256": "8af3c15ff1a684e7efc4ce072d0076df2ba91d13fe32cbbe64dc8662317c8802",
+  "runner_sha256": "e87e092395800c113ad892020403809812f4d1ad744e6fb70ad549ba5dacb440",
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "cpu_only": true,
+  "gpu_or_paid_resources": false,
+  "wall_seconds": 120.16976081400935,
+  "user_cpu_seconds": 116.098034,
+  "state_count": 3,
+  "original_action_count": 32,
+  "retained_action_indices": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29,
+    30,
+    31
+  ],
+  "retained_action_count": 16,
+  "action_labels": [
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=api,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=api,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=api,run-0000-inv-aggregate=gpu",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=api",
+    "route:run-0000-inv-plan=gpu,run-0000-inv-research_task=gpu,run-0000-inv-code_task=gpu,run-0000-inv-review_task=gpu,run-0000-inv-aggregate=gpu"
+  ],
+  "prior": [
+    0.8,
+    0.15,
+    0.05
+  ],
+  "transition": [
+    [
+      0.99,
+      0.007500000000000007,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.9575,
+      0.0025000000000000022
+    ],
+    [
+      0.040000000000000036,
+      0.007500000000000007,
+      0.9524999999999999
+    ]
+  ],
+  "costs_state_action": [
+    [
+      0.014174129506868149,
+      0.013709842231403148,
+      0.011480276036511297,
+      0.011015988761046296,
+      0.010022738729861296,
+      0.009558451454396296,
+      0.007328885259504444,
+      0.006864597984039444,
+      0.01364467941506111,
+      0.013180392139596112,
+      0.010950825944704258,
+      0.01048653866923926,
+      0.00949328863805426,
+      0.009029001362589259,
+      0.006799435167697407,
+      0.006335147892232407
+    ],
+    [
+      0.01472785842135679,
+      0.014865327568269754,
+      0.016906773585296915,
+      0.017044242732209877,
+      0.01839731589646358,
+      0.018534785043376543,
+      0.020576231060403707,
+      0.02071370020731667,
+      0.01501678484712963,
+      0.015154253994042593,
+      0.017195700011069754,
+      0.017333169157982716,
+      0.01868624232223642,
+      0.018823711469149382,
+      0.020865157486176546,
+      0.021002626633089508
+    ],
+    [
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818,
+      0.014818
+    ]
+  ],
+  "violation_state_action": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "sensors": [
+    {
+      "name": "synthetic_compute_signal",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.8,
+          0.1,
+          0.05
+        ],
+        [
+          0.15,
+          0.8,
+          0.1
+        ],
+        [
+          0.05,
+          0.1,
+          0.85
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_gpu_availability_probe",
+      "fee": 0.0005,
+      "likelihood_outcome_state": [
+        [
+          0.9,
+          0.9,
+          0.09999999999999998
+        ],
+        [
+          0.09999999999999998,
+          0.09999999999999998,
+          0.9
+        ]
+      ]
+    }
+  ],
+  "horizon": 2,
+  "chance_limit": 0.1
+}

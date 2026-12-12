@@ -1,0 +1,32 @@
+{
+  "run_id": "EVAL-03-recurrent-horizon-persistence-development-v1",
+  "base_config": "configs/pandora_frontier/recurrent_price_search_development.json",
+  "split": "development",
+  "horizons": [1, 2, 3],
+  "state_persistence": [0.0, 0.95, 1.0],
+  "workflow_limit": 12,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261214,
+  "wall_cap_seconds": 3600,
+  "cpu_cap_seconds": 1500,
+  "per_workflow_wall_cap_seconds": 300,
+  "metrics": [
+    "joint_total_cost_usd_proxy",
+    "best_single_total_cost_usd_proxy",
+    "no_inspection_total_cost_usd_proxy",
+    "joint_incremental_net_value_vs_best_single_usd_proxy",
+    "best_single_net_value_vs_no_inspection_usd_proxy",
+    "inspection_expenditure_usd_proxy",
+    "any_slo_violation_probability",
+    "selected_sensors",
+    "residual_duality_gap_usd_proxy",
+    "solver_runtime_seconds"
+  ],
+  "provenance": {
+    "workflow_inputs": "Existing 12-workflow development split from generated Open Agent Traces; not production traces.",
+    "state_persistence_grid": "Declared structural sensitivity values; no telemetry calibration.",
+    "cost_risk_action_matrices": "Existing INTEG-01 generator; synthetic/unmatched inference and SLO parameters.",
+    "sensor_likelihood_and_fees": "Existing synthetic compute and availability probes with fixed $0.0005 proxy fee each.",
+    "evaluation_status": "Exploratory development sensitivity; no held-out access, no confirmatory or cloud-savings claim."
+  }
+}

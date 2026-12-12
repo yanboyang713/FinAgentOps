@@ -21,6 +21,7 @@ venv/
 .vscode/
 
 # Generated LaTeX auxiliaries (PDFs are retained as research deliverables)
+manuscripts/extended/build/
 *.aux
 *.bbl
 *.blg
