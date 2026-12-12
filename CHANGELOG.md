@@ -5,8 +5,16 @@
 - Added an opt-in endogenous per-site slot decision to the finite joint-resource model, with per-episode rent separated from site activation, service, transfer, and deadline penalty costs. The default-off mode exactly reproduces all non-runtime outputs in the prior 384-cell JOINT-OPP run.
 - Registered and completed a 1,152-cell rent sensitivity. Exact adaptive inspection beats best single sensing in 68/84/106 of 384 paired cells at three synthetic rent levels, while the larger no-information cost change comes from buying extra capacity under the synthetic deadline model.
 - Added a statewise cost ledger, exact policy-tree regression, source-config-provenance outputs, summary audit, and vector figure. Results are deterministic synthetic scenarios, not calibrated provider economics or a new algorithm.
-- Updated the primary manuscript and research evidence. The expanded provisioning action set remains risk-neutral; its shared-chance analysis is queued.
-- Validation: 141 tests pass, source compilation and diff checks pass, extended manuscript compiles to 21 pages and has been visually inspected. Antigravity review remains unavailable due its recorded quota blocker. Local changes remain uncommitted beyond protocol checkpoint `d8b3e0b`; no push was made.
+- Updated the primary manuscript and research evidence for the risk-neutral provisioning stage; the later shared-chance update below supersedes this milestone status.
+- Validation at the provisioning milestone: 141 tests passed, source compilation and diff checks passed, and the 21-page extended manuscript compiled and was visually inspected. Antigravity review remains unavailable due its recorded quota blocker.
+
+## 2026-12-12 — Shared-chance priced-provisioning analysis
+
+- Completed the preregistered 384-cell deterministic/randomized shared-chance evaluation for the priced one/two-slot action set at the registered middle rent. Preserved failed and superseded run directories; `provisioning_chance_dev_v3` is the authoritative output with gross VOI separated from fees.
+- Fixed a duplicate action-label defect caused by variable shadowing; numerical cost/risk arrays were not affected. Added regression checks for unique labels. Fixed runner handling for infeasible randomized single-sensor policies.
+- Added paired gross/fee/net results and an explicit discussion/table to the primary manuscript. Exact all-sensor policies have positive net value versus no inspection in 128/288 deterministic and 130/288 randomized feasible cells; the incremental mean gain over best single is 0.01147 and 0.00625 units on 296 comparable cells. Values are normalized synthetic scenario costs, not empirical cloud savings.
+- Updated the research plan, queue, decisions, roadmap, evidence matrix, README, and verification report. No scalable novel algorithm or practical superiority is established.
+- Final full-suite and manuscript validation status is recorded in the verification report after closeout. No remote push was made.
 
 ## 2026-12-12 — Reproducible sensor-value uncertainty analysis
 

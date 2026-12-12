@@ -189,6 +189,8 @@ def test_disabled_provisioning_preserves_fixed_capacity_costs_and_ignores_rent()
     problem = tiny_problem(tasks=tasks, sites=sites)
     matrices = enumerate_actions(problem)
     assert len(matrices.action_names) == 4 * 2
+    assert len(set(matrices.action_names)) == len(matrices.action_names)
+    assert all(name.startswith("route:") for name in matrices.action_names)
     assert "provisioning" in matrices.cost_component_names
     provisioning = matrices.cost_components[matrices.cost_component_names.index("provisioning")]
     assert all(value == 0.0 for action in provisioning for value in action)
@@ -211,6 +213,8 @@ def test_endogenous_provisioning_separates_activation_rent_service_and_late_pena
         choose_provisioning=True,
     )
     matrices = enumerate_actions(problem)
+    assert len(set(matrices.action_names)) == len(matrices.action_names)
+    assert all("|slots:" in name for name in matrices.action_names)
     one = next(i for i, (route, slots) in enumerate(zip(matrices.placements,
                                                          matrices.provisioned_slots))
                if route == (0, 0) and slots == (1, 0))

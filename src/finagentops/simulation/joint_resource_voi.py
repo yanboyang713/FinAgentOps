@@ -231,17 +231,17 @@ def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
             # rent fields are intentionally ignored unless provisioning is on.
             provision_vectors = (tuple(site.slots for site in problem.sites),)
         for order, provision_vector in itertools.product(orders, provision_vectors):
-            name = "route:" + ",".join(f"{task_id}={problem.sites[route[task_id]].name}" for task_id in task_ids)
-            name += "|priority:" + ",".join(order)
+            action_name = "route:" + ",".join(f"{task_id}={problem.sites[route[task_id]].name}" for task_id in task_ids)
+            action_name += "|priority:" + ",".join(order)
             if problem.choose_provisioning:
-                name += "|slots:" + ",".join(
+                action_name += "|slots:" + ",".join(
                     f"{site.name}={provision_vector[i]}" for i, site in enumerate(problem.sites)
                 )
             by_world_cost: list[float] = []
             by_world_risk: list[float] = []
             by_world_makespan: list[float] = []
             by_world_workflow_finishes: list[tuple[float, ...]] = []
-            by_world_components = {name: [] for name in component_names}
+            by_world_components = {component_name: [] for component_name in component_names}
             for world in problem.worlds:
                 available = [[0.0] * provision_vector[i] for i in range(len(problem.sites))]
                 finish: dict[str, float] = {}
@@ -297,11 +297,11 @@ def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
                 by_world_risk.append(float(any(violated)))
                 by_world_makespan.append(max(ends))
                 by_world_workflow_finishes.append(ends)
-                for name, value in zip(component_names, (activation_cost, provisioning_cost,
-                                                         service_cost, transfer_cost,
-                                                         late_penalty_cost)):
-                    by_world_components[name].append(value)
-            actions.append(name)
+                for component_name, value in zip(component_names, (activation_cost, provisioning_cost,
+                                                                  service_cost, transfer_cost,
+                                                                  late_penalty_cost)):
+                    by_world_components[component_name].append(value)
+            actions.append(action_name)
             placements.append(tuple(placement))
             priorities.append(tuple(order))
             provisioned_slots.append(provision_vector)
