@@ -1,0 +1,232 @@
+{
+  "experiment_id": "JOINT-PROV-SUBSET-01",
+  "input": "results/joint_resource_voi_20261212/provisioning_sensor_subsets_dev_v1/results.csv",
+  "input_sha256": "8667b44ed1510436782b5e6778a0ccb8828296aa022e9620a173c89af357437a",
+  "rows": 6144,
+  "scenario_cells": 384,
+  "classes": {
+    "deterministic": {
+      "none": {
+        "feasible_cells": 288,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.206666666666667,
+        "mean_violation_on_paired_cells": 0.06666666666666668,
+        "mean_gross_voi": 0.0,
+        "mean_inspection_fee": 0.0,
+        "mean_net_voi": 0.0,
+        "positive_net_cells": 0
+      },
+      "site0_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.0924802083333334,
+        "mean_violation_on_paired_cells": 0.05839583333333334,
+        "mean_gross_voi": 0.133978125,
+        "mean_inspection_fee": 0.019791666666666666,
+        "mean_net_voi": 0.11418645833333334,
+        "positive_net_cells": 90
+      },
+      "site1_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.1764020833333335,
+        "mean_violation_on_paired_cells": 0.06778472222222223,
+        "mean_gross_voi": 0.04102847222222226,
+        "mean_inspection_fee": 0.010763888888888889,
+        "mean_net_voi": 0.03026458333333338,
+        "positive_net_cells": 62
+      },
+      "network": {
+        "feasible_cells": 288,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.205065277777778,
+        "mean_violation_on_paired_cells": 0.06904166666666667,
+        "mean_gross_voi": 0.0022958333333333364,
+        "mean_inspection_fee": 0.0006944444444444445,
+        "mean_net_voi": 0.0016013888888888944,
+        "positive_net_cells": 10
+      },
+      "site0_compute+site1_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.0727343923611112,
+        "mean_violation_on_paired_cells": 0.05930546875000001,
+        "mean_gross_voi": 0.16218921875,
+        "mean_inspection_fee": 0.028256944444444446,
+        "mean_net_voi": 0.13393227430555557,
+        "positive_net_cells": 128
+      },
+      "site0_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.0888003194444447,
+        "mean_violation_on_paired_cells": 0.06116567708333334,
+        "mean_gross_voi": 0.13872745833333333,
+        "mean_inspection_fee": 0.02086111111111111,
+        "mean_net_voi": 0.11786634722222224,
+        "positive_net_cells": 104
+      },
+      "site1_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.1689983055555557,
+        "mean_violation_on_paired_cells": 0.07397065972222222,
+        "mean_gross_voi": 0.05098086111111114,
+        "mean_inspection_fee": 0.0133125,
+        "mean_net_voi": 0.03766836111111115,
+        "positive_net_cells": 74
+      },
+      "site0_compute+site1_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.0709860590277778,
+        "mean_violation_on_paired_cells": 0.06093396875,
+        "mean_gross_voi": 0.16418286458333334,
+        "mean_inspection_fee": 0.028502256944444446,
+        "mean_net_voi": 0.1356806076388889,
+        "positive_net_cells": 128
+      }
+    },
+    "root_randomized": {
+      "none": {
+        "feasible_cells": 288,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.1905555555555556,
+        "mean_violation_on_paired_cells": 0.08333333333333333,
+        "mean_gross_voi": 0.0,
+        "mean_inspection_fee": 0.0,
+        "mean_net_voi": 0.0,
+        "positive_net_cells": 0
+      },
+      "site0_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.08010342456427,
+        "mean_violation_on_paired_cells": 0.06988888888888889,
+        "mean_gross_voi": 0.13110164079520698,
+        "mean_inspection_fee": 0.020649509803921568,
+        "mean_net_voi": 0.11045213099128542,
+        "positive_net_cells": 108
+      },
+      "site1_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.157762591798608,
+        "mean_violation_on_paired_cells": 0.08295833333333333,
+        "mean_gross_voi": 0.04540226282897524,
+        "mean_inspection_fee": 0.012609299072027626,
+        "mean_net_voi": 0.032792963756947624,
+        "positive_net_cells": 72
+      },
+      "network": {
+        "feasible_cells": 288,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.1905555555555556,
+        "mean_violation_on_paired_cells": 0.08333333333333333,
+        "mean_gross_voi": 1.3877787807814457e-17,
+        "mean_inspection_fee": 6.88382331736828e-20,
+        "mean_net_voi": 1.3877787807814457e-17,
+        "positive_net_cells": 0
+      },
+      "site0_compute+site1_compute": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.064147385152043,
+        "mean_violation_on_paired_cells": 0.06809019097222223,
+        "mean_gross_voi": 0.1539743468741008,
+        "mean_inspection_fee": 0.02756617647058824,
+        "mean_net_voi": 0.1264081704035126,
+        "positive_net_cells": 130
+      },
+      "site0_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.08010342456427,
+        "mean_violation_on_paired_cells": 0.06988888888888889,
+        "mean_gross_voi": 0.13110164079520698,
+        "mean_inspection_fee": 0.020649509803921568,
+        "mean_net_voi": 0.11045213099128542,
+        "positive_net_cells": 108
+      },
+      "site1_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.157762591798608,
+        "mean_violation_on_paired_cells": 0.08295833333333333,
+        "mean_gross_voi": 0.04540226282897524,
+        "mean_inspection_fee": 0.012609299072027628,
+        "mean_net_voi": 0.032792963756947624,
+        "positive_net_cells": 72
+      },
+      "site0_compute+site1_compute+network": {
+        "feasible_cells": 296,
+        "paired_noinfo_feasible_cells": 288,
+        "mean_total_cost_on_paired_cells": 2.064147385152043,
+        "mean_violation_on_paired_cells": 0.06809019097222223,
+        "mean_gross_voi": 0.15397434687410083,
+        "mean_inspection_fee": 0.02756617647058824,
+        "mean_net_voi": 0.1264081704035126,
+        "positive_net_cells": 130
+      }
+    }
+  },
+  "comparisons": {
+    "deterministic": {
+      "compute_pair_vs_best_single": {
+        "n": 296,
+        "mean": 0.00977363175675676,
+        "positive": 86,
+        "minimum": 0.0,
+        "maximum": 0.14075999999999977
+      },
+      "full_vs_compute_pair": {
+        "n": 296,
+        "mean": 0.001701081081081078,
+        "positive": 13,
+        "minimum": 0.0,
+        "maximum": 0.07140959999999996
+      },
+      "network_only_net_voi": {
+        "n": 288,
+        "mean": 0.0016013888888888944,
+        "positive": 10,
+        "minimum": 0.0,
+        "maximum": 0.08700000000000019
+      },
+      "denominators": {
+        "compute_pair_vs_best_single": 296,
+        "full_vs_compute_pair": 296,
+        "network_only_net_voi": 288
+      }
+    },
+    "root_randomized": {
+      "compute_pair_vs_best_single": {
+        "n": 296,
+        "mean": 0.006251365056093825,
+        "positive": 80,
+        "minimum": 0.0,
+        "maximum": 0.07350000000000012
+      },
+      "full_vs_compute_pair": {
+        "n": 296,
+        "mean": 5.251054846200065e-18,
+        "positive": 0,
+        "minimum": 0.0,
+        "maximum": 4.440892098500626e-16
+      },
+      "network_only_net_voi": {
+        "n": 288,
+        "mean": 1.3877787807814457e-17,
+        "positive": 0,
+        "minimum": 0.0,
+        "maximum": 4.440892098500626e-16
+      },
+      "denominators": {
+        "compute_pair_vs_best_single": 296,
+        "full_vs_compute_pair": 296,
+        "network_only_net_voi": 288
+      }
+    }
+  },
+  "evidence_boundary": "deterministic synthetic grid; no population confidence intervals"
+}

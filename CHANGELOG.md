@@ -16,6 +16,12 @@
 - Updated the research plan, queue, decisions, roadmap, evidence matrix, README, and verification report. No scalable novel algorithm or practical superiority is established.
 - Final full-suite and manuscript validation status is recorded in the verification report after closeout. No remote push was made.
 
+## 2026-12-12 — Exact sensor-subset decomposition
+
+- Registered and evaluated all eight sensor subsets on the same 384 synthetic shared-chance provisioning scenarios, preserving both deterministic and root-randomized policy classes (6,144 rows total).
+- Exact subset results attribute most randomized-policy improvement to the two compute sensors. The network sensor adds a small deterministic gain in 13/296 feasible cases and no randomized gain beyond numerical tolerance. These are descriptive model-specific results, not a screening guarantee.
+- Added replay and audit scripts, preserved CSV/JSONL/metadata/summary, and updated the manuscript and research records. No independent workload generalization or practical algorithm superiority is established.
+
 ## 2026-12-12 — Reproducible sensor-value uncertainty analysis
 
 - Recomputed descriptive intervals from existing corrected H=1 row-level artifacts with a registered 50,000-replicate stratified workflow bootstrap (seed `20261212`); no workload experiment or input changed.

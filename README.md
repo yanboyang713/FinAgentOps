@@ -210,7 +210,7 @@ MPLCONFIGDIR=/tmp/finagentops-mpl python3 scripts/analyze_joint_provisioning_scr
   --input-dir results/joint_resource_voi_20261212/provisioning_screen_rerun
 ```
 
-The current exact screen finds positive multi-sensor value only for the two site-compute probes; jointly they match the three-sensor policy in the registered grid. Under a synthetic shared `P(any workflow late) <= 0.10` constraint, information restores feasibility in some cases and beats the best single sensor in 38/112 comparable feasible cells. These are deterministic scenario results without confidence intervals, not measured cloud savings. Average risk-neutral deadline violation is 0.5795. Capacity sensitivity shows that more slots can reduce infeasibility while information value changes nonmonotonically; added slots are unpriced. See the research log and decisions D-052/D-053 and the exact output manifests before interpreting the numbers.
+In the earlier fixed-capacity JOINT-OPP grid, the two site-compute probes matched the three-sensor oracle; under its synthetic shared `P(any workflow late) <= 0.10` constraint, the two compute probes beat the best single sensor in 38/112 comparable feasible cells. That grid has average risk-neutral deadline violation 0.5795 and treats added slots as unpriced. The later priced-provisioning/chance subset study finds a small deterministic network contribution in 13/296 cases, while the randomized full bundle matches the compute pair. These are deterministic scenario results without confidence intervals, not measured cloud savings. See the dated research log and exact output manifests for model-specific interpretation.
 
 The priced-provisioning screen evaluates 1,152 deterministic cells and reports costs by fixed activation, per-slot rent, service, transfer, and deadline penalty. At synthetic rents of 0.05/0.20/0.50 normalized units per slot/episode, exact adaptive inspection improves on the strongest optional single-sensor policy in 68/84/106 of 384 cells; mean incremental value is 0.00527/0.00524/0.01122 units. The follow-up shared-chance frontier at rent 0.20 finds all-sensor net value over no inspection in 128/288 deterministic and 130/288 randomized feasible cells, but all sensors improve on best single in 86/296 and 80/296 comparisons, with mean incremental gains 0.01147 and 0.00625 synthetic units. This is a small exact finite-model diagnostic, not measured cloud savings or evidence of a scalable method. The deterministic factorial is not a statistical sample, so no population confidence intervals apply.
 
@@ -223,6 +223,17 @@ python scripts/run_joint_provisioning_chance_screen.py \
 python scripts/analyze_joint_provisioning_chance.py \
   --input results/joint_resource_voi_20261212/provisioning_chance_reproduced/results.csv \
   --output results/joint_resource_voi_20261212/provisioning_chance_reproduced/summary.json
+```
+
+The subsequent sensor-subset diagnostic evaluates all eight subsets on those same registered cells (no additional parameter tuning):
+
+```bash
+python scripts/run_joint_provisioning_sensor_subsets.py \
+  --config configs/joint_resource_voi/provisioning_sensor_subsets_20261212.json \
+  --output-dir results/joint_resource_voi_20261212/provisioning_sensor_subsets_reproduced
+python scripts/analyze_joint_provisioning_sensor_subsets.py \
+  --input results/joint_resource_voi_20261212/provisioning_sensor_subsets_reproduced/results.csv \
+  --output results/joint_resource_voi_20261212/provisioning_sensor_subsets_reproduced/summary.json
 ```
 
 Additional checked-in scenario configurations include `configs/payload_stress.json` and `configs/inspection_cost_low.json`. Their default output paths correspond to historical experiments; override `--output-dir` before rerunning to protect those results.

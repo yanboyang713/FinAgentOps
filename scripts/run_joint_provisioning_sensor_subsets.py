@@ -147,7 +147,7 @@ def main() -> int:
     try:
         with result_path.open("w", encoding="utf-8") as jsonl, \
                 (output / "results.csv").open("w", newline="", encoding="utf-8") as csvfile:
-            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+            writer = csv.DictWriter(csvfile, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
             for cell_id, params in enumerate(grid):
                 if time.process_time() - started_cpu >= budget_seconds:

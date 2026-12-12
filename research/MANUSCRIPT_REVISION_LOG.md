@@ -93,3 +93,10 @@
 - Final manuscript build and all-page visual inspection completed; the closeout PDF hash is recorded in `VERIFICATION_REPORT.md`.
 - Paired randomized compute-minus-availability mean intervals are `[0.0005693967,0.0009305890]` for development and `[0.0003632361,0.0007728586]` for internal held-aside; this within-model comparison does not establish external validity.
 - Exact reproduction command: `python3 scripts/analyze_forced_sensor_bootstrap.py --config configs/pandora_frontier/forced_sensor_bootstrap_20261212.json --output results/pandora_frontier_20261212/forced_sensor_bootstrap_v2/summary.json`. A second run to `/tmp/finagentops_bootstrap_reproduced.json` had the identical SHA-256.
+
+## 2026-12-12 — Revision 11: priced provisioning under shared risk
+
+- Added a risk-aware priced-provisioning subsection and compact table, reporting deterministic and root-randomized policy classes separately and matching each to its own no-information baseline. Gross VOI is distinguished from inspection expenditure and net VOI.
+- Added exact 8-subset decomposition results. The text reports the compute-pair increment over best singleton and the small deterministic network contribution; it explicitly states that the randomized full bundle equals the compute pair only on the tested synthetic grid.
+- Replaced the claim that shared-chance provisioning remained untested. The manuscript now bounds exactness to the finite route/slot/list-priority earliest-slot action class and makes no practical or global-scheduling optimality claim.
+- Rebuilt the 22-page PDF twice and visually inspected the complete page montage plus the new results page/table at full resolution. No new algorithmic superiority or calibrated cloud savings are claimed.
