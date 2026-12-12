@@ -1,0 +1,31 @@
+{
+  "experiment_id": "JOINT-PROV-SUBSET-01",
+  "description": "Exact diagnostic of every sensor subset on the already registered priced-provisioning shared-chance grid.",
+  "source_protocol": "configs/joint_resource_voi/provisioning_chance_screen_20261212.json",
+  "registered_cells": 384,
+  "slot_rent_units_per_slot_episode": 0.20,
+  "chance_limit": 0.10,
+  "subsets": "all 8 subsets of site0_compute, site1_compute, network, including no inspection",
+  "policy_classes": ["deterministic", "root_randomized"],
+  "primary_comparisons": [
+    "best single sensor versus the two compute sensors",
+    "two compute sensors versus all three sensors",
+    "network-only versus no information"
+  ],
+  "limits": {
+    "cpu_budget_minutes": 10,
+    "per_scenario_wall_seconds": 30,
+    "max_exact_sites": 2,
+    "max_tasks": 4,
+    "max_worlds": 8,
+    "sensor_subset_count": 8
+  },
+  "evidence_class": "exploratory exact finite-list-schedule sensor-subset diagnostic",
+  "prohibitions": [
+    "Do not change any source-grid costs, priors, likelihoods, accuracy, inspection fees, deadlines, penalty, provisioning rent, or chance limit.",
+    "Do not call grid rows independent statistical observations or report population confidence intervals.",
+    "Do not describe normalized cost units as measured cloud savings.",
+    "Do not infer algorithmic superiority from exact finite-oracle policy values.",
+    "Do not reuse any previous OAT held-out cohort as confirmatory data."
+  ]
+}
