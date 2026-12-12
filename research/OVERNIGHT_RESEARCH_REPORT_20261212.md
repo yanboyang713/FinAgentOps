@@ -11,17 +11,17 @@ The most important scientific outcome is negative: the current Risk-Budgeted Rec
 
 A separate audit found and corrected a correctness defect in the recurrent Pareto-frontier solver: its old recurrence did not branch future decisions on the observed SLO failure event. The corrected solver agrees with independent exhaustive enumeration on a tiny regression case and 12 seeded tiny models. A workflow-derived frontier cross-check completed one case and timed out on three others; it does not establish workload-scale exact-oracle practicality.
 
-The manuscript now presents these findings without claiming novelty, global optimality, measured cloud savings, or general scaling. The extended PDF is 16 pages including references. The desired publication contribution—a novel method with verified gains over strong practical baselines—remains an open research goal, not a result of this iteration.
+The manuscript now presents these findings without claiming novelty, global optimality, measured cloud savings, or general scaling. The final extended PDF is 17 pages including references. The desired publication contribution—a novel method with verified gains over strong practical baselines—remains an open research goal, not a result of this iteration.
 
 ## 2. Revisions, time, and computational resources
 
 - Starting `HEAD`: `353a68deec388e7c680779b10a454ddbf65b9059`.
 - The starting working tree was already dirty and contained earlier research changes. The user-provided untracked `Pandora’s Box.pdf` was left untouched and is excluded from the research changes.
-- Ending revision: **to be filled with the validated local checkpoint at closeout**.
+- Ending revision: the local closeout commit containing this report and the final manuscript/evidence updates; no remote push was performed.
 - Research was conducted in the supplied Linux environment on CPU only (Python 3.14.10; reported host CPU count 4). No GPU, CUDA, paid cloud, or paid service was used.
 - Recorded CPU use for the H=4 extension was 254.35 user CPU seconds. The workflow-frontier bridge recorded approximately 363 CPU seconds for its one completed and three capped cases; the fourth configured case had no result and is unresolved. The 12-case tiny frontier reproduction used 2.47 user CPU seconds. The H<=3 sensitivity run reports 0.50 process user CPU seconds, although the values were produced earlier in this same overnight research window. Tests took about 15 seconds.
 - Several initial H=4/5 runner invocations were stopped without producing data. They are retained as failed operational attempts, not counted as experimental results.
-- Final closeout time, final Git revision, and PDF SHA-256 are recorded at the end of this report after checkpointing.
+- Final closeout time and PDF SHA-256 are recorded at the end of this report. The commit ID is available from `git log -1`; the commit contains this report, so embedding its own ID here would require a self-invalidating amend.
 
 ## 3. Hypotheses and research questions examined
 
@@ -112,7 +112,9 @@ Corrected development H=1 results at fee `$0.0005`:
 - Deterministic shared-chance compute gross/net is `$0.00225327/$0.00175327` (11/12 positive), while availability is `$0.00023672/−$0.00026328` (0/12 positive).
 - Randomized shared-chance compute gross/net is `$0.00074222/$0.00024222` (8/12 positive); availability is approximately `$0/−$0.0005` (0/12 positive). Optional exact policies select compute in 11/12 and availability in 0/12.
 
-The EVAL-06 held-aside cohort is invalidated because its values used the fee-defective runner; its IDs are exposed and not reused. EVAL-07 selected a new pattern-balanced internal cohort before evaluation. On this corrected cohort, randomized compute net VOI mean is `$0.00006262` (7/12 positive; descriptive 95% workflow-cluster bootstrap interval `[−$0.00018657,$0.00030350]`, including zero), and availability net is `−$0.0005` in all 12. Deterministic compute net mean is `$0.00120793` (8/12 positive); availability mean is `−$0.00031904` (0/12 positive). The exact optional policy uses compute in 8/12 and availability in 0/12. This directionally replicates the finite-model pattern, but the primary randomized compute interval includes zero.
+The EVAL-06 held-aside cohort is invalidated because its values used the fee-defective runner; its IDs are exposed and not reused. EVAL-07 selected a new pattern-balanced internal cohort before evaluation. On this corrected cohort, randomized compute net VOI mean is `$0.00006262` (7/12 positive), and availability net is `−$0.0005` in all 12. Deterministic compute net mean is `$0.00120793` (8/12 positive); availability mean is `−$0.00031904` (0/12 positive). The exact optional policy uses compute in 8/12 and availability in 0/12.
+
+STAT-01 replaces the earlier bootstrap intervals, whose seed and resampling method were not saved. It uses 50,000 percentile replicates, seed `20261212`, resampling workflows with replacement within each of the three DAG-pattern strata (four rows per pattern, equal pattern weights). The randomized compute net-VOI interval is `[0.0000693967,0.0004305890]` on development and `[−0.0001367639,0.0002728586]` on the internal held-aside cohort. Paired compute-minus-availability intervals are `[0.0005693967,0.0009305890]` and `[0.0003632361,0.0007728586]`. Development excludes zero; held-aside includes zero. The runner, config, tests, and `forced_sensor_bootstrap_v2/summary.json` preserve the method and provenance; a second run to `/tmp` was byte-identical. These intervals are descriptive and conditional on pattern weighting and fixed synthetic matrices, not external generalization or uncertainty in the model assumptions.
 
 The policy-class inclusion proposition in the manuscript is a standard finite-policy observation, not novel. All values are exact for these generated matrices but depend on synthetic, unmatched inference, state, observation, and fee assumptions; they are not measured savings. Corrected artifacts: development `results/pandora_frontier_20261212/forced_sensor_value_h1_dev_v7/results.json`; internal confirmation `results/pandora_frontier_20261212/sensor_value_confirmation_corrected_v1/results.json`.
 
@@ -181,17 +183,19 @@ Run LaTeX commands from `manuscripts/extended/`. The sensitivity commands recomp
 
 ## 15. Final validation and checkpoint
 
-- Full tests: `PYTHONPATH=src python3 -m pytest -q` — **123 passed** after the frontier and runner changes.
+- Full tests: `PYTHONPATH=src python3 -m pytest -q` — **126 passed** after the frontier, runner, and bootstrap analysis changes.
 - Compilation: `python3 -m compileall -q src scripts tests` — passed.
 - Hygiene: `git diff --check` — passed.
 - Tiny frontier reproduction: 12 cases validated; output is `results/pandora_frontier_20261212/recurrent_frontier_crosscheck_final_20261212/cases.json`.
-- Extended manuscript: compiled successfully by `latexmk`; 16 PDF pages including references. Visual inspection of all pages and final PDF hash are recorded at closeout below.
-- Final Git checkpoint: **to be filled at closeout**. Changes remain local; no push was authorized.
+- Extended manuscript: compiled successfully by `latexmk`; 17 PDF pages including references. All pages were rendered and visually reviewed; no unresolved citations or layout warnings were found.
+- Final Git checkpoint: the closeout commit includes the paper, evidence analysis, results, and documentation. Changes remain local; no push was authorized.
 
 ### Closeout record
 
-- Closeout time (EST): **pending**.
-- Final `HEAD`: **pending**.
-- PDF SHA-256: **pending**.
-- Final page count: **16 pages including references** (subject to final build).
-- Visual inspection: **pending final all-page pass**.
+- Closeout time (EST): **2026-12-12 11:00, after the requested 10:00 deadline because the active environment resumed late**.
+- Final `HEAD`: the closeout commit containing this report (see `git log -1`).
+- PDF SHA-256: `40c7b6baf6ad533b659062c56a6f82c3c509d674feff81b0ce5b950c42cddadd`.
+- Final page count: **17 pages including references**; letter size; 521,913 bytes.
+- Visual inspection: **all 17 pages rendered and reviewed**, including the compact two-page reference list. Text extraction confirms the references section; build log has no unresolved-reference, overfull, or underfull warnings.
+- Post-hoc STAT-01 analysis (no new workload experiment): 50,000 stratified bootstrap replicates, seed `20261212`, are reproducible byte-for-byte; output SHA-256 `b9f44a16f0138dc2396c302177711e1497247712e166cca6c0a2a65ef37b2482`. The internal held-aside randomized compute net-VOI interval includes zero; this remains synthetic evidence.
+- CPU and integrity: no GPU, paid cloud, or external service used; Antigravity review unavailable and not retried. Novel algorithmic superiority remains unestablished. Final checkpoint details are recorded in Git after staging and validation.

@@ -75,12 +75,21 @@
 - Kept the extended paper as the sole active manuscript and added the partial H=4 recurrent sensitivity with explicit sample-size and timeout limitations. No results were pooled with the complete H<=3 grid.
 - Corrected the recurrent-frontier description: the old frontier omitted feedback on observed SLO outcomes; the corrected implementation branches on that event. The paper now reports the tiny exhaustive check and the limited workload bridge, including timeouts, rather than treating the frontier as a scalable exact oracle.
 - Preserved the existing negative result that RBRP does not beat best-single sensing. The paper does not claim the desired novel algorithm or economic superiority; observation-preserving action pruning is described as a finite-model runtime optimization with standard-POMDP novelty limitations.
-- Improved equation page-break placement and rebuilt the paper to 16 pages, including references. The complete visual pass and final hash are pending final closeout after remaining documentation and commit.
+- Improved equation page-break placement. Final build is 17 pages including references; all pages were rendered and inspected. Final PDF SHA-256 is recorded in `VERIFICATION_REPORT.md`.
 
 ## 2026-12-12 — EVAL-05 sensor-value clarification
 
 - Added an exact H=1 forced-sensor table for compute and availability observations across risk-neutral, deterministic shared-chance, and randomized shared-chance decision classes. It reports development and internal held-aside cohorts, matching each value to its class-specific no-signal baseline.
 - A fee-ledger audit found a diagnostic defect: the preliminary runner subtracted the inspection fee from operating cost and then mishandled it when reporting total/gross/net VOI. The earlier outputs are preserved but invalidated. Added a regression for the correct identity: net = no-signal operating cost - forced-signal operating cost - one inspection fee.
 - Corrected accounting gives randomized compute-sensor mean net VOI `$0.00024222` (8/12 positive) on development and `$0.00006262` (7/12 positive) on the held-aside cohort. Descriptive workflow-bootstrap intervals include zero in both. Availability is net-negative in all 24 cases. The exact action-map enumeration matches the general one-sensor frontier on all 48 sensor/workflow pairs (max absolute error `1.39e-17`).
+
+## 2026-12-12 — Revision 10: reproducible stratified uncertainty and algorithm exposition
+
+- Replaced undocumented H=1 bootstrap intervals with STAT-01's fixed-seed (20261212), 50,000-replicate percentile bootstrap stratified by DAG pattern. Development randomized compute net VOI is `$0.0002422208` (8/12 positive; 95% interval `[0.0000693967,0.0004305890]`); internal held-aside is `$0.0000626209` (7/12; `[−0.0001367639,0.0002728586]`). The development interval excludes zero, while the internal held-aside interval includes zero. These are conditional descriptive intervals, not cloud savings or population-level confirmation.
+- Added an explicit RBRP procedure box and clarified that exhausting the finite risk-price cap means feasibility was unresolved within the search budget, not proved infeasible. Added the stratification and seed to the manuscript's H=1 result.
+- Revised the abstract and evidence wording to distinguish the development and held-aside intervals. The table's compact headers were reflowed and visually reviewed. No new workload experiment, model, or parameter was introduced; STAT-01 analyzes existing saved rows.
+- PDF compilation and all-page review completed after these changes; the final closeout PDF is 17 pages including references.
 - Added a standard policy-class inclusion proposition; it is not claimed as a novel result. The paper now avoids the earlier erroneous explanation that randomization, rather than fee accounting, explained the forced/optional mismatch.
-- The manuscript rebuild and final visual inspection are pending closeout.
+- Final manuscript build and all-page visual inspection completed; the closeout PDF hash is recorded in `VERIFICATION_REPORT.md`.
+- Paired randomized compute-minus-availability mean intervals are `[0.0005693967,0.0009305890]` for development and `[0.0003632361,0.0007728586]` for internal held-aside; this within-model comparison does not establish external validity.
+- Exact reproduction command: `python3 scripts/analyze_forced_sensor_bootstrap.py --config configs/pandora_frontier/forced_sensor_bootstrap_20261212.json --output results/pandora_frontier_20261212/forced_sensor_bootstrap_v2/summary.json`. A second run to `/tmp/finagentops_bootstrap_reproduced.json` had the identical SHA-256.

@@ -1,9 +1,15 @@
 # Changelog
 
+## 2026-12-12 — Reproducible sensor-value uncertainty analysis
+
+- Recomputed descriptive intervals from existing corrected H=1 row-level artifacts with a registered 50,000-replicate stratified workflow bootstrap (seed `20261212`); no workload experiment or input changed.
+- The randomized compute net-VOI interval excludes zero on development and includes zero on internal held-aside. The earlier undocumented intervals are superseded; results remain conditional on synthetic generated workflows and are not measured cloud savings.
+- Added a reproducible analysis script/config/output and seeded/strata-size regression tests. Added explicit RBRP algorithm steps to the manuscript and clarified the finite risk-price-cap status.
+
 ## 2026-12-12 — Fee-corrected sensor-value decomposition
 
 - Added an exploratory H=1 forced-sensor evaluation on development and internal held-aside RBRP workflow cohorts. Direct observation-to-action enumeration cross-checks the exact one-sensor shared-risk solver; the manuscript reports gross/net value by risk-neutral, deterministic shared-chance, and randomized shared-chance policy class.
-- Corrected a fee-accounting defect in the diagnostic and added a regression for one-time inspection-fee accounting. Prior forced-sensor outputs are preserved but invalidated; corrected randomized compute net value is positive in 8/12 development and 7/12 held-aside workflows, with descriptive mean intervals including zero. Availability does not clear its fee in either cohort.
+- Corrected a fee-accounting defect in the diagnostic and added a regression for one-time inspection-fee accounting. Prior forced-sensor outputs are preserved but invalidated; corrected randomized compute net value is positive in 8/12 development and 7/12 held-aside workflows. Availability does not clear its fee in either cohort.
 - Marked the held-aside cohort as internal to the same synthetic OAT corpus, not external confirmation. No calibrated savings or novel algorithm claim is made.
 
 ## 2026-12-12 — Recurrent policy audit and longer-horizon research

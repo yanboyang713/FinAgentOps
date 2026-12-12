@@ -149,13 +149,16 @@ def main() -> None:
         ).stdout.strip(),
         "cohorts": cohorts,
     }
-    output_path = ROOT / args.output
+    requested_output = Path(args.output)
+    output_path = requested_output if requested_output.is_absolute() else ROOT / requested_output
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(output, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")
+    display_path = (str(output_path.relative_to(ROOT))
+                    if output_path.is_relative_to(ROOT) else str(output_path))
     print(json.dumps({
         "analysis_id": output["analysis_id"],
-        "output": str(output_path.relative_to(ROOT)),
+        "output": display_path,
         "cohorts": len(cohorts),
         "replicates": output["replicates"],
     }, indent=2))
