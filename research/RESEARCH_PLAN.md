@@ -1,5 +1,20 @@
 # Research plan
 
+## Updated after JOINT-OPP-01 / JOINT-CHANCE-01 / JOINT-COMP-01 / JOINT-CAP-01 (2026-12-12)
+
+The new exact synthetic screen adds two simultaneous workflows on finite site slots and demonstrates model-conditional information value, mostly from observing both sites' compute state. Under the shared chance limit, some policies gain feasibility and joint compute information beats the best single sensor in a subset of comparable cells. This does not resolve the target research problem: it has only two sites/four tasks/eight states, simultaneous arrivals, a finite list-schedule action class, unpriced capacity, and no matched API/self-host inference quality or empirical sensor calibration. The risk-neutral exact adaptive policy beats repeated one-step greedy in only 18/384 cells. No novel scalable successor has been established.
+
+### Next prioritized stages
+
+1. **Correct the economics before another algorithm:** extend the small exact model so capacity levels/provisioning are decisions with explicit recurring or per-episode rental cost, and keep fixed site activation, per-service cost, transfer, inspection, switching, and migration ledgers disjoint. Verify no double counting and retain current outputs unchanged.
+2. **Improve execution realism:** represent nonzero workflow arrivals/concurrency and shared finite inference capacity. Use existing generated DAG traces where structurally compatible; document omissions. Keep workload generation protocol independent of performance outcomes.
+3. **Source-compatible inference:** connect only model/hardware/precision/engine-matched public profiles, label calibrated vs synthetic rates, and independently validate held-out predictions. Until then, do not call CPU trace replay GPU measurement.
+4. **Opportunity gate:** on tractable cases compute exact no-information, best-single, adaptive joint-sensor, shared-chance deterministic/randomized, and full-information policies. Report placement/action switches, SLO feasibility, fees and EVPI. If perfect information cannot cover a plausible inspection fee or information fails to improve strong baselines, stop algorithm tuning and reconsider the economic objective/model.
+5. **Algorithm only after the gate:** compare a specific shared-resource-aware rollout or receding-horizon method against best-single, repeated one-step VOI, randomized no-information placement, and exact finite oracles. Add safe screening only with a proved upper bound; benchmark equal compute/time and preserve a feasible incumbent.
+6. **Evaluation integrity:** treat all previous RBRP OAT held-out outcomes as exposed. New model/algorithm outputs on the present synthetic grid are development/exploratory. Lock new workload IDs/configuration before any confirmatory evaluation; if independent traces are unavailable, explicitly retain exploratory status.
+
+The JOINT capacity outputs are a deterministic factorial sensitivity, not a probability sample; do not attach confidence intervals or call mean values real monetary savings. The prior course submission remains archived in Git; the extended manuscript includes this diagnostic with its exact action-class and unpriced-capacity limitations.
+
 ## Objective
 Develop FinAgentOps as a mathematically rigorous framework for cost-efficient AI-agent orchestration under infrastructure uncertainty and costly information acquisition. The objective is to minimize end-to-end expenditure jointly over agent placement, inference architecture/placement, communication, and information actions subject to explicit quality, compatibility, resource, availability, and service-risk constraints. “Cost-optimal” names this objective and does not promise a global optimizer. Pandora's Box is the primary theoretical foundation, while methodological development may use other exact, approximation, stochastic-optimization, or learning-based methods when justified. Existing simulator outputs remain the evidence for the narrower validated link-inspection baseline; the broader joint framework is proposed work.
 

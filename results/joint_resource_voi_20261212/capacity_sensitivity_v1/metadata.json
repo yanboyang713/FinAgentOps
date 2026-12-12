@@ -1,0 +1,36 @@
+{
+  "experiment_id": "JOINT-CAP-01",
+  "evidence_class": "exploratory exact finite-list-schedule synthetic sensitivity",
+  "source_revision": "3d515b618687113003445bce6097cc348be0f1d8",
+  "working_tree_dirty_at_run": true,
+  "config_sha256": "6b376f34a4dd95096a1b6137c468a171ef277f92c7aa7721e70cef887d4469e4",
+  "base_config_sha256": "51c0a90e60b73b9deb83e9884b84bb60e7ce80300d2fc9b4742e9fcc711a2b6b",
+  "model_sha256": "86a6e29ccde6dc68169e0d7d455e7f846081121954e35b8e3ec74e07d27a88df",
+  "frontier_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "runner_sha256": "7ad753c8b1659b4f3c6858aa75202e10f42669bb8b5bed32282e47b33347fbc5",
+  "scenario_count": 1536,
+  "base_cell_count": 384,
+  "capacity_vectors": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "runtime_wall_seconds": 128.21366747599677,
+  "within_policy_class_capacity_monotonicity_comparisons": 6240,
+  "within_policy_class_capacity_monotonicity_violations": 0,
+  "all_rows_have_evpi_bound_check": true,
+  "chance_limit_provenance": "Prior synthetic RBRP value; not a calibrated service-level target."
+}

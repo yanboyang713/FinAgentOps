@@ -1,0 +1,9 @@
+{
+  "experiment_id": "JOINT-COMP-01",
+  "cells": 384,
+  "pair_rows": 1152,
+  "evidence_class": "post-hoc exact decomposition of preregistered synthetic grid",
+  "chance_limit": 0.1,
+  "risk_neutral_all3_crosschecked_to": "opportunity_screen_dev_v3/results.csv",
+  "note": "No sampled population inference; each row is a deterministic scenario."
+}

@@ -180,6 +180,32 @@ PYTHONPATH=src python3 -m finagentops.visualization.plot_inference_reference \
 
 The result files include `per_workflow_sensitivity.csv`, frequency/horizon `summary.csv`, `cost_break_even.svg`, and provenance/assumptions in `metadata.json`. In the 388-workflow development set, the cost-only break-even is about 58.4 workflows/hour at mean trace API cost, or 66.2/hour at median cost, for this one listed instance-hour price. This ignores throughput, queues, cold starts, outages, SLO penalties, disks, network, and quality. It is a price-amortization threshold, not a self-hosting recommendation. No compute-side economic EVPI is claimed until uncertain performance is linked to measured feasibility or cost outcomes.
 
+### Exact shared-capacity information-value diagnostic
+
+`src/finagentops/simulation/joint_resource_voi.py` is a small exact diagnostic model for two concurrent workflows, up to two sites, four tasks, eight latent states, and three binary observations. Its action oracle enumerates task routes and topological list priorities and applies earliest-available finite server slots. “Exact” means exact over that finite action/scheduling class, not over all possible resource-constrained schedules. All rates, prices, deadlines, fees, observation accuracies, and priors in this experiment are synthetic normalized assumptions; the workflows are generated rather than production traces. Added capacity has no rental cost, so the sensitivity is not a provisioning optimizer.
+
+Reproduce the preregistered risk-neutral and shared ex-ante chance grids, pairwise sensor decomposition, and capacity sensitivity with new output directories:
+
+```bash
+PYTHONPATH=src python3 scripts/run_joint_resource_opportunity_screen.py \
+  --config configs/joint_resource_voi/opportunity_screen_20261212.json \
+  --output-dir results/joint_resource_voi_20261212/opportunity_screen_rerun
+PYTHONPATH=src python3 scripts/run_joint_resource_chance_screen.py \
+  --config configs/joint_resource_voi/shared_chance_policy_screen_20261212.json \
+  --output-dir results/joint_resource_voi_20261212/chance_screen_rerun
+PYTHONPATH=src python3 scripts/analyze_joint_resource_complementarity.py \
+  --risk-neutral-reference results/joint_resource_voi_20261212/opportunity_screen_rerun/results.csv \
+  --output-dir results/joint_resource_voi_20261212/complementarity_rerun
+PYTHONPATH=src python3 scripts/run_joint_capacity_sensitivity.py \
+  --config configs/joint_resource_voi/capacity_sensitivity_20261212.json \
+  --output-dir results/joint_resource_voi_20261212/capacity_rerun
+python3 scripts/plot_joint_capacity_sensitivity.py \
+  --input results/joint_resource_voi_20261212/capacity_sensitivity_v1/results.csv \
+  --output-prefix manuscripts/extended/figures/joint-capacity-sensitivity
+```
+
+The current exact screen finds positive multi-sensor value only for the two site-compute probes; jointly they match the three-sensor policy in the registered grid. Under a synthetic shared `P(any workflow late) <= 0.10` constraint, information restores feasibility in some cases and beats the best single sensor in 38/112 comparable feasible cells. These are deterministic scenario results without confidence intervals, not measured cloud savings. Average risk-neutral deadline violation is 0.5795. Capacity sensitivity shows that more slots can reduce infeasibility while information value changes nonmonotonically; added slots are unpriced. See the research log and decisions D-052/D-053 and the exact output manifests before interpreting the numbers.
+
 Additional checked-in scenario configurations include `configs/payload_stress.json` and `configs/inspection_cost_low.json`. Their default output paths correspond to historical experiments; override `--output-dir` before rerunning to protect those results.
 
 ## CloudSim compute profile

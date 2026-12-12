@@ -1,0 +1,33 @@
+{
+  "experiment_id": "JOINT-OPP-01",
+  "evidence_class": "exploratory synthetic exact finite-state stress-test grid",
+  "config_path": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "config_sha256": "51c0a90e60b73b9deb83e9884b84bb60e7ce80300d2fc9b4742e9fcc711a2b6b",
+  "source_revision": "3d515b618687113003445bce6097cc348be0f1d8",
+  "working_tree_dirty_at_run": true,
+  "module_sha256": "86a6e29ccde6dc68169e0d7d455e7f846081121954e35b8e3ec74e07d27a88df",
+  "runner_sha256": "d5bb6d554d759d6f2e43c47f37873e96650e2ca8133d850e74a16b7029acd810",
+  "grid_cell_count": 384,
+  "seed_recorded_but_no_random_sampling": 20261212,
+  "runtime_wall_seconds": 30.201015911006834,
+  "runtime_cpu_seconds": 30.001371906,
+  "cpu_budget_minutes": 10,
+  "wall_budget_minutes": 45,
+  "minimum_exact_net_voi": 0.0,
+  "maximum_exact_net_voi": 0.516,
+  "positive_exact_net_voi_cells": 150,
+  "zero_or_negative_exact_net_voi_cells": 234,
+  "cells_evpi_covers_sensor_fee": 246,
+  "cells_with_positive_multi_sensor_gain_over_single": 118,
+  "cells_with_positive_adaptivity_gain_over_nonadaptive": 46,
+  "result_csv_sha256": "fc337976d0d6c7e2c5d926ec9154beeb5c41434cd5097ef3afb0fd082bcdeeda",
+  "parameter_provenance": {
+    "workload_structure": "generated stress-test DAG; not production trace",
+    "site_throughput_capacity_prices_deadlines_slo_penalties": "synthetic normalized assumptions; not provider measurements",
+    "infrastructure_prior": "synthetic correlated Bernoulli site degradation plus independent network degradation",
+    "sensor_accuracy_fees": "synthetic sensitivity levels; no operational telemetry calibration",
+    "quality_equivalence": "not modeled; no API/self-hosted quality comparison in this experiment",
+    "scheduling": "exact enumeration of route placements and topological list priorities under deterministic finite-slot scheduling semantics"
+  },
+  "interpretation_limit": "No measured/provider-calibrated savings, external workload generalization, or algorithmic novelty is established by this synthetic design grid."
+}

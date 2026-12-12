@@ -1,0 +1,63 @@
+{
+  "experiment_id": "JOINT-OPP-01",
+  "description": "Preregistered development-only exact finite-capacity opportunity screen. All resource, price, deadline, and sensor parameters below are synthetic, normalized scenario assumptions.",
+  "seed": 20261212,
+  "max_cells": 384,
+  "limits": {
+    "max_sites": 2,
+    "max_workflows": 2,
+    "max_tasks": 4,
+    "max_worlds": 8,
+    "max_sensors": 3,
+    "max_task_site_placements": 16,
+    "max_topological_priorities": 24,
+    "wall_budget_minutes": 45,
+    "cpu_budget_minutes": 10
+  },
+  "design": {
+    "patterns": ["two_chains", "independent_tasks"],
+    "deadlines": [1.25, 2.5],
+    "site_degradation_probability": [0.1, 0.3],
+    "site_degradation_correlation": [0.0, 0.5],
+    "network_degradation_probability": [0.1, 0.3],
+    "binary_sensor_accuracy": [0.6, 0.85, 1.0],
+    "inspection_fee": [0.0, 0.05, 0.2, 1.0]
+  },
+  "workload": {
+    "task_work_units": 1.0,
+    "cross_site_transfer_units_per_edge": 0.2,
+    "workflow_late_penalty": 2.0
+  },
+  "sites": [
+    {
+      "name": "private_cpu",
+      "slots": 1,
+      "throughput_work_units_per_second": 1.0,
+      "operating_cost_units_per_second": 0.2,
+      "activation_cost_units_per_episode": 0.05,
+      "degraded_throughput_multiplier": 0.5
+    },
+    {
+      "name": "public_accelerator",
+      "slots": 1,
+      "throughput_work_units_per_second": 2.0,
+      "operating_cost_units_per_second": 0.7,
+      "activation_cost_units_per_episode": 0.3,
+      "degraded_throughput_multiplier": 0.5
+    }
+  ],
+  "network": {
+    "base_bandwidth_transfer_units_per_second": 0.5,
+    "base_latency_seconds_per_cross_site_edge": 0.1,
+    "transfer_cost_units_per_data_unit": 0.1,
+    "degraded_bandwidth_multiplier": 0.25
+  },
+  "evidence_labels": {
+    "workload_structure": "generated stress-test DAG; not production trace",
+    "site_throughput_capacity_prices_deadlines_slo_penalties": "synthetic normalized assumptions; not provider measurements",
+    "infrastructure_prior": "synthetic correlated Bernoulli site degradation plus independent network degradation",
+    "sensor_accuracy_fees": "synthetic sensitivity levels; no operational telemetry calibration",
+    "quality_equivalence": "not modeled; no API/self-hosted quality comparison in this experiment",
+    "scheduling": "exact enumeration of route placements and topological list priorities under deterministic finite-slot scheduling semantics"
+  }
+}

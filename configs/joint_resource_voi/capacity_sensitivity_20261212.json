@@ -1,0 +1,16 @@
+{
+  "experiment_id": "JOINT-CAP-01",
+  "description": "Predeclared deterministic capacity sensitivity over the unchanged JOINT-OPP-01 grid.",
+  "base_instance_config": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "capacity_vectors": [[1, 1], [2, 1], [1, 2], [2, 2]],
+  "chance_limit": 0.10,
+  "chance_limit_provenance": "Prior synthetic RBRP value; not a calibrated service-level target.",
+  "registered_scenarios": 1536,
+  "cpu_budget_minutes": 10,
+  "evidence_class": "exploratory exact finite-list-schedule synthetic sensitivity",
+  "prohibitions": [
+    "Do not alter any base workload, cost, prior, deadline, sensor likelihood, or fee parameter.",
+    "Do not interpret deterministic grid rows as independent statistical samples.",
+    "Do not call the list-schedule optimum a global RCPSP optimum."
+  ]
+}

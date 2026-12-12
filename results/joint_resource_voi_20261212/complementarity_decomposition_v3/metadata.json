@@ -1,0 +1,21 @@
+{
+  "experiment_id": "JOINT-COMP-01",
+  "cells": 384,
+  "pair_rows": 1152,
+  "evidence_class": "post-hoc exact decomposition of preregistered synthetic grid",
+  "chance_limit": 0.1,
+  "risk_neutral_all3_crosschecked_to": "opportunity_screen_dev_v3/results.csv",
+  "note": "No sampled population inference; each row is a deterministic scenario.",
+  "source_revision": "3d515b618687113003445bce6097cc348be0f1d8",
+  "working_tree_dirty_at_run": true,
+  "config_sha256": "51c0a90e60b73b9deb83e9884b84bb60e7ce80300d2fc9b4742e9fcc711a2b6b",
+  "module_sha256": "86a6e29ccde6dc68169e0d7d455e7f846081121954e35b8e3ec74e07d27a88df",
+  "oracle_sha256": "7c91c393dc90313f7254d04d31d270c53ac746bc0c5fc98d0cb2fa6ddc55018a",
+  "runner_sha256": "4abce9130378c5de66f6d46a01901aabbd0b396a57d7596acb5454aa3600be13",
+  "runtime_wall_seconds": 25.27902743499726,
+  "all_risk_neutral_all3_crosschecks_passed": true,
+  "supersedes": [
+    "complementarity_decomposition_v1: switch accounting omitted baseline action",
+    "complementarity_decomposition_v2: switch accounting omitted baseline action"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "experiment_id": "JOINT-CHANCE-01",
+  "base_instance_config": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "chance_limit": 0.10,
+  "chance_limit_provenance": "same numerical ex-ante probability limit used in the prior synthetic RBRP model; not a calibrated service-level target",
+  "policies": [
+    "no_inspection",
+    "best_single_sensor",
+    "all_sensor_adaptive",
+    "free_perfect_state_revelation"
+  ],
+  "policy_classes": ["deterministic", "root_randomized"],
+  "action_reduction": "remove only bit-identical statewise operating-cost and any-workflow-deadline-violation vectors; retain one first representative",
+  "design_reuse": "all 384 workload and scenario cells from the base config without changing parameters",
+  "cpu_budget_minutes": 10,
+  "evidence_label": "exploratory synthetic exact finite-state shared-chance policy sensitivity; not calibrated cloud economics"
+}
