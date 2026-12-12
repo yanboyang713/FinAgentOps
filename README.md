@@ -182,7 +182,7 @@ The result files include `per_workflow_sensitivity.csv`, frequency/horizon `summ
 
 ### Exact shared-capacity information-value diagnostic
 
-`src/finagentops/simulation/joint_resource_voi.py` is a small exact diagnostic model for two concurrent workflows, up to two sites, four tasks, eight latent states, and three binary observations. Its action oracle enumerates task routes and topological list priorities and applies earliest-available finite server slots. “Exact” means exact over that finite action/scheduling class, not over all possible resource-constrained schedules. All rates, prices, deadlines, fees, observation accuracies, and priors in this experiment are synthetic normalized assumptions; the workflows are generated rather than production traces. Added capacity has no rental cost, so the sensitivity is not a provisioning optimizer.
+`src/finagentops/simulation/joint_resource_voi.py` is a small exact diagnostic model for two concurrent workflows, up to two sites, four tasks, eight latent states, and three binary observations. Its action oracle enumerates task routes and topological list priorities and applies earliest-available finite server slots. “Exact” means exact over that finite action/scheduling class, not over all possible resource-constrained schedules. All rates, prices, deadlines, fees, observation accuracies, rent, and priors are synthetic normalized assumptions; the workflows are generated rather than production traces. JOINT-CAP varies free fixed capacity. The optional JOINT-PROV extension adds a one/two-slot choice and per-episode slot rent, but does not model provider billing, provisioning delays, queueing arrivals, or rental amortization across episodes. The historical fixed-capacity behavior is preserved when `choose_provisioning=False`.
 
 Reproduce the preregistered risk-neutral and shared ex-ante chance grids, pairwise sensor decomposition, and capacity sensitivity with new output directories:
 
@@ -202,9 +202,17 @@ PYTHONPATH=src python3 scripts/run_joint_capacity_sensitivity.py \
 python3 scripts/plot_joint_capacity_sensitivity.py \
   --input results/joint_resource_voi_20261212/capacity_sensitivity_v1/results.csv \
   --output-prefix manuscripts/extended/figures/joint-capacity-sensitivity
+python3 scripts/run_joint_provisioning_screen.py \
+  --config configs/joint_resource_voi/provisioning_screen_20261212.json \
+  --output-dir results/joint_resource_voi_20261212/provisioning_screen_rerun \
+  --max-cpu-minutes 10
+MPLCONFIGDIR=/tmp/finagentops-mpl python3 scripts/analyze_joint_provisioning_screen.py \
+  --input-dir results/joint_resource_voi_20261212/provisioning_screen_rerun
 ```
 
 The current exact screen finds positive multi-sensor value only for the two site-compute probes; jointly they match the three-sensor policy in the registered grid. Under a synthetic shared `P(any workflow late) <= 0.10` constraint, information restores feasibility in some cases and beats the best single sensor in 38/112 comparable feasible cells. These are deterministic scenario results without confidence intervals, not measured cloud savings. Average risk-neutral deadline violation is 0.5795. Capacity sensitivity shows that more slots can reduce infeasibility while information value changes nonmonotonically; added slots are unpriced. See the research log and decisions D-052/D-053 and the exact output manifests before interpreting the numbers.
+
+The priced-provisioning screen evaluates 1,152 deterministic cells and reports costs by fixed activation, per-slot rent, service, transfer, and deadline penalty. At synthetic rents of 0.05/0.20/0.50 normalized units per slot/episode, exact adaptive inspection improves on the strongest optional single-sensor policy in 68/84/106 of 384 cells; mean incremental value is 0.00527/0.00524/0.01122 units. The no-information option to buy a second slot has a larger modeled cost effect, but these are synthetic normalized assumptions rather than measured cloud savings. The chance-constrained frontier for this expanded provisioning action space is not yet evaluated. No statistical confidence intervals apply to deterministic grid cells.
 
 Additional checked-in scenario configurations include `configs/payload_stress.json` and `configs/inspection_cost_low.json`. Their default output paths correspond to historical experiments; override `--output-dir` before rerunning to protect those results.
 

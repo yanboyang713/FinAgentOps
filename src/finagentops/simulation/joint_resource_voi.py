@@ -31,6 +31,7 @@ class Site:
     throughput: float
     operating_cost_per_second: float
     activation_cost: float
+    provisioning_cost_per_slot: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,10 @@ class ResourceProblem:
     base_network_bandwidth: float
     base_network_latency: float
     transfer_cost_per_unit: float
+    # When enabled, `Site.slots` is the maximum provisionable slot count and
+    # each selected slot is charged once per episode. Disabled by default to
+    # preserve the historical fixed-capacity reference model.
+    choose_provisioning: bool = False
 
 
 @dataclass(frozen=True)
@@ -72,6 +77,10 @@ class ActionMatrices:
     violations: tuple[tuple[float, ...], ...]  # action x world: any workflow late
     makespans: tuple[tuple[float, ...], ...]  # action x world: per-world max completion
     workflow_completion: tuple[tuple[tuple[float, ...], ...], ...]
+    provisioned_slots: tuple[tuple[int, ...], ...] = ()  # action x site
+    cost_component_names: tuple[str, ...] = ()
+    # component x action x world; components exclude inspection fees.
+    cost_components: tuple[tuple[tuple[float, ...], ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -157,7 +166,8 @@ def _validate_problem(problem: ResourceProblem) -> None:
     if len({site.name for site in problem.sites}) != len(problem.sites):
         raise ValueError("site names must be unique")
     if any(site.slots < 1 or site.throughput <= 0 or site.operating_cost_per_second < 0
-           or site.activation_cost < 0 for site in problem.sites):
+           or site.activation_cost < 0 or site.provisioning_cost_per_slot < 0
+           or not math.isfinite(site.provisioning_cost_per_slot) for site in problem.sites):
         raise ValueError("invalid site capacity or economics")
     if any(not math.isfinite(task.work) or task.work <= 0 for task in problem.tasks):
         raise ValueError("task work must be finite and positive")
@@ -198,26 +208,54 @@ def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
     actions: list[str] = []
     placements: list[tuple[int, ...]] = []
     priorities: list[tuple[str, ...]] = []
+    provisioned_slots: list[tuple[int, ...]] = []
     costs: list[list[float]] = []
     risks: list[list[float]] = []
     makespans: list[list[float]] = []
     workflow_finishes: list[list[tuple[float, ...]]] = []
+    component_names = ("activation", "provisioning", "service", "transfer", "late_penalty")
+    component_rows: dict[str, list[list[float]]] = {name: [] for name in component_names}
     task_index = {task_id: i for i, task_id in enumerate(task_ids)}
 
     for placement in itertools.product(range(len(problem.sites)), repeat=len(task_ids)):
         route = dict(zip(task_ids, placement))
-        for order in orders:
+        used_sites = tuple(sorted(set(placement)))
+        if problem.choose_provisioning:
+            provision_options = itertools.product(*(
+                range(1, problem.sites[i].slots + 1) if i in used_sites else (0,)
+                for i in range(len(problem.sites))
+            ))
+            provision_vectors = tuple(tuple(q) for q in provision_options)
+        else:
+            # Historical model makes the configured fixed capacity available;
+            # rent fields are intentionally ignored unless provisioning is on.
+            provision_vectors = (tuple(site.slots for site in problem.sites),)
+        for order, provision_vector in itertools.product(orders, provision_vectors):
             name = "route:" + ",".join(f"{task_id}={problem.sites[route[task_id]].name}" for task_id in task_ids)
             name += "|priority:" + ",".join(order)
+            if problem.choose_provisioning:
+                name += "|slots:" + ",".join(
+                    f"{site.name}={provision_vector[i]}" for i, site in enumerate(problem.sites)
+                )
             by_world_cost: list[float] = []
             by_world_risk: list[float] = []
             by_world_makespan: list[float] = []
             by_world_workflow_finishes: list[tuple[float, ...]] = []
+            by_world_components = {name: [] for name in component_names}
             for world in problem.worlds:
-                available = [[0.0] * site.slots for site in problem.sites]
+                available = [[0.0] * provision_vector[i] for i in range(len(problem.sites))]
                 finish: dict[str, float] = {}
-                action_cost = math.fsum(problem.sites[site_index].activation_cost
-                                        for site_index in set(placement))
+                activation_cost = math.fsum(problem.sites[site_index].activation_cost
+                                             for site_index in used_sites)
+                action_cost = activation_cost
+                provisioning_cost = 0.0
+                if problem.choose_provisioning:
+                    provisioning_cost = math.fsum(
+                        provision_vector[i] * site.provisioning_cost_per_slot
+                        for i, site in enumerate(problem.sites)
+                    )
+                    action_cost += provisioning_cost
+                service_cost = 0.0
                 transfer_cost = 0.0
                 for task_id in order:
                     task = task_by_id[task_id]
@@ -242,30 +280,45 @@ def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
                     completion = start + service
                     available[site_index][free_slot] = completion
                     finish[task_id] = completion
-                    action_cost += service * problem.sites[site_index].operating_cost_per_second
+                    task_service_cost = service * problem.sites[site_index].operating_cost_per_second
+                    service_cost += task_service_cost
+                    action_cost += task_service_cost
                 ends = tuple(max(finish[task.task_id] for task in problem.tasks
                                  if task.workflow_id == workflow)
                              for workflow in workflows)
                 violated = [end > deadlines[workflow]
                             for workflow, end in zip(workflows, ends)]
+                late_penalty_cost = math.fsum(
+                    penalties[workflow] for workflow, late in zip(workflows, violated) if late
+                )
                 action_cost += transfer_cost
-                action_cost += math.fsum(penalties[workflow] for workflow, late in zip(workflows, violated) if late)
+                action_cost += late_penalty_cost
                 by_world_cost.append(action_cost)
                 by_world_risk.append(float(any(violated)))
                 by_world_makespan.append(max(ends))
                 by_world_workflow_finishes.append(ends)
+                for name, value in zip(component_names, (activation_cost, provisioning_cost,
+                                                         service_cost, transfer_cost,
+                                                         late_penalty_cost)):
+                    by_world_components[name].append(value)
             actions.append(name)
             placements.append(tuple(placement))
             priorities.append(tuple(order))
+            provisioned_slots.append(provision_vector)
             costs.append(by_world_cost)
             risks.append(by_world_risk)
             makespans.append(by_world_makespan)
             workflow_finishes.append(by_world_workflow_finishes)
+            for component in component_names:
+                component_rows[component].append(by_world_components[component])
     return ActionMatrices(tuple(actions), tuple(placements), tuple(priorities),
                           tuple(tuple(row) for row in costs),
                           tuple(tuple(row) for row in risks),
                           tuple(tuple(row) for row in makespans),
-                          tuple(tuple(row) for row in workflow_finishes))
+                          tuple(tuple(row) for row in workflow_finishes),
+                          tuple(provisioned_slots), component_names,
+                          tuple(tuple(tuple(row) for row in component_rows[name])
+                                for name in component_names))
 
 
 def _validate_information(prior: Sequence[float], costs: Sequence[Sequence[float]],

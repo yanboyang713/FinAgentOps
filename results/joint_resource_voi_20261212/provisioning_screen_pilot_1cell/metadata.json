@@ -1,0 +1,25 @@
+{
+  "experiment_id": "JOINT-PROV-01",
+  "evidence_class": "exploratory exact finite-list-schedule synthetic sensitivity",
+  "interpretation": "Synthetic exact finite route/list-schedule model only; no measured cloud prices or calibrated inference.",
+  "config": "configs/joint_resource_voi/provisioning_screen_20261212.json",
+  "config_sha256": "16bd4ac0db097ae3ad3c861dbd8a77f8bfca39c0e6b5b6903720bb7b09101598",
+  "base_config": "configs/joint_resource_voi/opportunity_screen_20261212.json",
+  "base_config_sha256": "51c0a90e60b73b9deb83e9884b84bb60e7ce80300d2fc9b4742e9fcc711a2b6b",
+  "runner_sha256": "915b366689b8b54cf272b2f3198be7d422651f72bd807328e7d56ac665996d1c",
+  "source_sha256": "1a2592775c589b67420baa37e0742a0b4d8643767f4410e362d6b9bc239c6598",
+  "registered_cells": 1152,
+  "requested_cells": 1,
+  "completed_cells": 1,
+  "status": "complete",
+  "elapsed_wall_seconds": 0.09578704801970161,
+  "elapsed_cpu_seconds": 0.09475331,
+  "max_cpu_minutes": 1.0,
+  "fixed_one_reference_includes_slot_rent": true,
+  "policy_class": [
+    "no_information",
+    "best_optional_single_sensor",
+    "exact_adaptive_inspection",
+    "perfect_information_lower_cost"
+  ]
+}

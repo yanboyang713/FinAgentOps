@@ -182,6 +182,74 @@ def test_unpriced_slot_expansion_does_not_worsen_fixed_list_schedule():
             assert after.violations[new][world] <= before.violations[old][world] + 1e-12
 
 
+def test_disabled_provisioning_preserves_fixed_capacity_costs_and_ignores_rent():
+    tasks = (Task("a", "A", 1.0), Task("b", "B", 1.0))
+    sites = (Site("s0", 2, 1.0, 0.2, 0.1, 99.0),
+             Site("s1", 2, 1.5, 0.5, 0.2, 77.0))
+    problem = tiny_problem(tasks=tasks, sites=sites)
+    matrices = enumerate_actions(problem)
+    assert len(matrices.action_names) == 4 * 2
+    assert "provisioning" in matrices.cost_component_names
+    provisioning = matrices.cost_components[matrices.cost_component_names.index("provisioning")]
+    assert all(value == 0.0 for action in provisioning for value in action)
+
+
+def test_endogenous_provisioning_separates_activation_rent_service_and_late_penalty():
+    tasks = (Task("a", "A", 1.0), Task("b", "B", 1.0))
+    problem = tiny_problem(
+        tasks=tasks,
+        sites=(Site("s0", 2, 1.0, 1.0, 0.7, 0.4),
+              Site("s1", 2, 1.0, 1.0, 0.2, 0.1)),
+    )
+    problem = ResourceProblem(
+        tasks=problem.tasks, edges=problem.edges,
+        deadlines=(("A", 1.0), ("B", 1.0)),
+        late_penalties=(("A", 3.0), ("B", 3.0)), sites=problem.sites,
+        worlds=problem.worlds, base_network_bandwidth=problem.base_network_bandwidth,
+        base_network_latency=problem.base_network_latency,
+        transfer_cost_per_unit=problem.transfer_cost_per_unit,
+        choose_provisioning=True,
+    )
+    matrices = enumerate_actions(problem)
+    one = next(i for i, (route, slots) in enumerate(zip(matrices.placements,
+                                                         matrices.provisioned_slots))
+               if route == (0, 0) and slots == (1, 0))
+    two = next(i for i, (route, slots) in enumerate(zip(matrices.placements,
+                                                         matrices.provisioned_slots))
+               if route == (0, 0) and slots == (2, 0))
+    assert matrices.costs[one][0] == pytest.approx(6.1)
+    assert matrices.costs[two][0] == pytest.approx(3.5)
+    components = {name: matrices.cost_components[i][two][0]
+                  for i, name in enumerate(matrices.cost_component_names)}
+    assert components == pytest.approx({
+        "activation": 0.7, "provisioning": 0.8, "service": 2.0,
+        "transfer": 0.0, "late_penalty": 0.0,
+    })
+
+
+def test_exact_information_policy_matches_exhaustive_tree_with_provisioned_actions():
+    tasks = (Task("a", "A", 1.0), Task("b", "B", 1.0))
+    base = tiny_problem(tasks=tasks,
+                        sites=(Site("s0", 2, 1.0, 0.2, 0.1, 0.15),
+                               Site("s1", 2, 1.5, 0.5, 0.2, 0.25)))
+    problem = ResourceProblem(
+        tasks=base.tasks, edges=base.edges, deadlines=base.deadlines,
+        late_penalties=base.late_penalties, sites=base.sites,
+        worlds=(World("normal", 0.5, (1.0, 1.0), 1.0, (0, 0, 0)),
+                World("slow0", 0.5, (0.5, 1.0), 1.0, (1, 0, 0))),
+        base_network_bandwidth=base.base_network_bandwidth,
+        base_network_latency=base.base_network_latency,
+        transfer_cost_per_unit=base.transfer_cost_per_unit,
+        choose_provisioning=True,
+    )
+    matrices = enumerate_actions(problem)
+    prior = tuple(world.probability for world in problem.worlds)
+    sensors = (Sensor("site0", 0.1, ((0.9, 0.1), (0.1, 0.9))),)
+    policy = solve_exact_adaptive(prior, matrices.costs, sensors)
+    actual = evaluate_policy(policy, prior, matrices.costs, sensors).total_cost
+    assert actual == pytest.approx(exhaustive_policy_tree_value(prior, matrices.costs, sensors))
+
+
 def test_generated_binary_factor_prior_and_sensor_columns_are_valid():
     worlds = correlated_binary_site_prior(0.2, 0.5, 0.15)
     assert len(worlds) == 8

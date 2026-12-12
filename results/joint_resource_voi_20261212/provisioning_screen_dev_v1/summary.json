@@ -1,0 +1,259 @@
+{
+  "experiment_id": "JOINT-PROV-01",
+  "evidence_class": "exploratory deterministic synthetic factorial; no statistical sampling",
+  "source_results_sha256": "9c991c81fc58eb2d663455fa25df272ab3aa30598ebf4f8a1b15b0dd80dfc73b",
+  "run_metadata_sha256": "57b9fa36fcdadc3080be159d73cf50d5eb9de9661b16862024c051dcfc84a687",
+  "scenario_count": 1152,
+  "paired_base_cells": 384,
+  "invariants": {
+    "component_ledgers_balance": true,
+    "adaptive_no_worse_than_best_single": true,
+    "optional_single_no_worse_than_no_information": true,
+    "gross_voi_within_evpi": true,
+    "expanded_capacity_noinfo_no_worse_than_fixed_one": true,
+    "all_costs_nondecreasing_in_slot_rent_per_cell": true,
+    "extra_capacity_advantage_nonincreasing_in_rent_per_cell": true
+  },
+  "rent_sensitivity": [
+    {
+      "slot_rent_units_per_episode": 0.05,
+      "n_scenarios": 384,
+      "fixed_one_cost": {
+        "mean": 3.125,
+        "median": 3.0874999999999995,
+        "q10": 1.8599999999999999,
+        "q90": 4.4799999999999995
+      },
+      "optimized_provisioning_noinfo_cost": {
+        "mean": 2.1212500000000003,
+        "median": 2.0900000000000003,
+        "q10": 1.2300000000000002,
+        "q90": 3.42
+      },
+      "evpi": {
+        "mean": 0.3967187500000001,
+        "median": 0.35287500000000005,
+        "q10": 0.14775000000000005,
+        "q90": 0.7472500000000002
+      },
+      "best_single_gross_voi": {
+        "mean": 0.12859661458333338,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.4620000000000002
+      },
+      "best_single_net_voi": {
+        "mean": 0.10541953125000005,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.38850000000000007
+      },
+      "adaptive_gross_voi": {
+        "mean": 0.13459253906250004,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.49390000000000017
+      },
+      "adaptive_net_voi": {
+        "mean": 0.11068628906250005,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.41200000000000037
+      },
+      "adaptive_minus_best_single_net": {
+        "mean": 0.005266757812500006,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.011250000000000204
+      },
+      "noinfo_risk": {
+        "mean": 0.1625,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "single_risk": {
+        "mean": 0.13184635416666668,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_risk": {
+        "mean": 0.13147233072916667,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_expected_provision_cost": {
+        "mean": 0.12184020833333334,
+        "median": 0.1,
+        "q10": 0.09500000000000003,
+        "q90": 0.2
+      },
+      "positive_adaptive_net_value_cells": 160,
+      "positive_adaptive_over_single_cells": 68,
+      "mean_positive_adaptive_over_single_gain": 0.029741691176470627,
+      "fixed_one_to_optimized_provisioning_mean_reduction_fraction": 0.3063499520093414
+    },
+    {
+      "slot_rent_units_per_episode": 0.2,
+      "n_scenarios": 384,
+      "fixed_one_cost": {
+        "mean": 3.425,
+        "median": 3.3874999999999997,
+        "q10": 2.1599999999999997,
+        "q90": 4.779999999999999
+      },
+      "optimized_provisioning_noinfo_cost": {
+        "mean": 2.47375,
+        "median": 2.4800000000000004,
+        "q10": 1.5300000000000002,
+        "q90": 3.7199999999999998
+      },
+      "evpi": {
+        "mean": 0.42437500000000006,
+        "median": 0.38237500000000013,
+        "q10": 0.17675000000000018,
+        "q90": 0.7629999999999999
+      },
+      "best_single_gross_voi": {
+        "mean": 0.14171250000000002,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.4939
+      },
+      "best_single_net_voi": {
+        "mean": 0.11488958333333335,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.3967999999999998
+      },
+      "adaptive_gross_voi": {
+        "mean": 0.14838829427083336,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.5325000000000001
+      },
+      "adaptive_net_voi": {
+        "mean": 0.1201278776041667,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.4012500000000001
+      },
+      "adaptive_minus_best_single_net": {
+        "mean": 0.0052382942708333454,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.01975000000000009
+      },
+      "noinfo_risk": {
+        "mean": 0.1625,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "single_risk": {
+        "mean": 0.13491666666666666,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_risk": {
+        "mean": 0.13400384114583333,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_expected_provision_cost": {
+        "mean": 0.4100384895833334,
+        "median": 0.4,
+        "q10": 0.3700900000000001,
+        "q90": 0.48800000000000004
+      },
+      "positive_adaptive_net_value_cells": 172,
+      "positive_adaptive_over_single_cells": 84,
+      "mean_positive_adaptive_over_single_gain": 0.02394648809523817,
+      "fixed_one_to_optimized_provisioning_mean_reduction_fraction": 0.2660457521462791
+    },
+    {
+      "slot_rent_units_per_episode": 0.5,
+      "n_scenarios": 384,
+      "fixed_one_cost": {
+        "mean": 3.8756250000000003,
+        "median": 3.8800000000000003,
+        "q10": 2.5400000000000005,
+        "q90": 5.22
+      },
+      "optimized_provisioning_noinfo_cost": {
+        "mean": 3.0737500000000004,
+        "median": 3.0800000000000005,
+        "q10": 2.1300000000000003,
+        "q90": 4.32
+      },
+      "evpi": {
+        "mean": 0.42609375000000016,
+        "median": 0.3573750000000001,
+        "q10": 0.14325000000000032,
+        "q90": 0.7945000000000002
+      },
+      "best_single_gross_voi": {
+        "mean": 0.13660625000000007,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.4590000000000001
+      },
+      "best_single_net_voi": {
+        "mean": 0.1105645833333334,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.40900000000000025
+      },
+      "adaptive_gross_voi": {
+        "mean": 0.1512372786458334,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.5289250000000005
+      },
+      "adaptive_net_voi": {
+        "mean": 0.12178415364583339,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.4259999999999999
+      },
+      "adaptive_minus_best_single_net": {
+        "mean": 0.011219570312499995,
+        "median": 0.0,
+        "q10": 0.0,
+        "q90": 0.04499999999999993
+      },
+      "noinfo_risk": {
+        "mean": 0.1625,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "single_risk": {
+        "mean": 0.14442708333333334,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_risk": {
+        "mean": 0.14601223958333334,
+        "median": 0.1,
+        "q10": 0.0,
+        "q90": 0.3
+      },
+      "adaptive_expected_provision_cost": {
+        "mean": 0.9790635416666666,
+        "median": 1.0,
+        "q10": 0.8848,
+        "q90": 1.0000000000000002
+      },
+      "positive_adaptive_net_value_cells": 160,
+      "positive_adaptive_over_single_cells": 106,
+      "mean_positive_adaptive_over_single_gain": 0.04064448113207547,
+      "fixed_one_to_optimized_provisioning_mean_reduction_fraction": 0.18893079356481549
+    }
+  ]
+}

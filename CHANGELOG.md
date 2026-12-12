@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-12 — Exact synthetic priced-provisioning extension
+
+- Added an opt-in endogenous per-site slot decision to the finite joint-resource model, with per-episode rent separated from site activation, service, transfer, and deadline penalty costs. The default-off mode exactly reproduces all non-runtime outputs in the prior 384-cell JOINT-OPP run.
+- Registered and completed a 1,152-cell rent sensitivity. Exact adaptive inspection beats best single sensing in 68/84/106 of 384 paired cells at three synthetic rent levels, while the larger no-information cost change comes from buying extra capacity under the synthetic deadline model.
+- Added a statewise cost ledger, exact policy-tree regression, source-config-provenance outputs, summary audit, and vector figure. Results are deterministic synthetic scenarios, not calibrated provider economics or a new algorithm.
+- Updated the primary manuscript and research evidence. The expanded provisioning action set remains risk-neutral; its shared-chance analysis is queued.
+- Validation: 141 tests pass, source compilation and diff checks pass, extended manuscript compiles to 21 pages and has been visually inspected. Antigravity review remains unavailable due its recorded quota blocker. Local changes remain uncommitted beyond protocol checkpoint `d8b3e0b`; no push was made.
+
 ## 2026-12-12 — Reproducible sensor-value uncertainty analysis
 
 - Recomputed descriptive intervals from existing corrected H=1 row-level artifacts with a registered 50,000-replicate stratified workflow bootstrap (seed `20261212`); no workload experiment or input changed.
