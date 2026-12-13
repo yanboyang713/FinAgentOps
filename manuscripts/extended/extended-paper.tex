@@ -19,152 +19,178 @@
 \title{\textbf{FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds}}
 \author{Boyang Yan\\Department of Computer Science, University of Virginia}
 \date{December 13, 2026}
+\renewcommand{\arraystretch}{1.10}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-An orchestrator can buy infrastructure measurements before committing concurrent workflows to shared capacity. Which measurements can make a deadline target attainable, and how much can they save? We bound both quantities by replacing each noisy measurement with a chance to learn the entire state. The resulting relaxation represents all shared service budgets by a polynomial family of inspection prefixes. It is sharp given only the schedule table, prior, fees and common output masses when output alphabets are unrestricted. We use the bound to stop scalar searches inside a randomized policy optimizer. On 64 synthetic cases the original solver agrees with an unrestricted frontier reference on 41 optima and 23 infeasibility decisions. In exploratory replay the relaxation reduces the mean lower-bound gap from 0.486 to 0.218 cost units against free perfect information. Only one case requires inspection for feasibility. A simpler frontier solver is faster in aggregate. A depth rule chosen after examining the data also matches all tested costs. The gain is a tighter certificate within a finite model. Economic superiority and cloud savings remain unestablished.
+An orchestrator can pay to measure shared cloud resources before assigning interdependent agent tasks. A measurement may make a service target attainable even when it offers little operating cost reduction. We derive a lower bound on the cost of meeting each service target using the probability mass that a probe's output distributions share across infrastructure states. An idealized probe either reveals the state or returns no information. Prefixes of a single probe ordering generate a cost--risk envelope for every shared ex-ante service budget. Given only the deployment table, prior, fees and common masses, the envelope is sharp over unrestricted finite output alphabets. FinAgentOps uses the bound in an anytime policy search that retains a feasible randomized deployment policy once one is found. On 64 synthetic instances, exact reference calculations confirmed 41 feasible optima and 23 infeasibility decisions. In exploratory analysis, the envelope reduced the mean gap to the optimum from 0.4861 to 0.2181 normalized cost units relative to free perfect information. A simpler frontier solver ran faster in aggregate. The evidence supports tighter certificates under the model assumptions, with practical speed and cloud savings still unestablished.
 \end{abstract}
 
 \section{Introduction}
-Two agents sharing an accelerator can compete for the same execution slot. An orchestrator might reserve extra capacity, route work to a public endpoint or first measure which endpoint is congested. A probe that changes where capacity is allocated can make a service target attainable even if the monetary return on the measurement is small. Conversely, uncertainty about a resource shared by many placements can have little decision value if the same schedule minimizes risk in every infrastructure state.
+Consider two agent workflows that need the same accelerator. Reserving a second slot costs money. Sending work to another site may delay a dependent task. A congestion probe can guide both decisions, but its answer is noisy and the orchestrator pays even when the answer leaves the schedule unchanged. The relevant uncertainty concerns which schedule to choose. A highly variable resource may have little information value if one deployment remains preferable in every state.
 
-We ask how the depth of adaptive inspection affects both service and cost. A one-step policy can appear adequate when a second signal leaves expected classification error unchanged. A third signal may resolve disagreements and make a previously infeasible service budget attainable. This effect cannot be inferred from mean probe count. The operator needs to know how many purchases must be permitted on the longest path, as well as their expected expenditure.
+A probe may direct the scarce slot to the workflow most likely to miss its deadline. If no fixed deployment meets the target, inspection can make a new service commitment possible. When informed and uninformed policies are both feasible, the difference in expected expenditure measures savings. An infeasible baseline cannot support that comparison.
 
-We make three contributions. First, a channel comparison converts sensor noise into a lower bound on the cost of meeting a shared service limit. The same probe ordering serves every risk price. Second, we use this bound in an interruptible search that retains a feasible lottery even when individual trees exceed the service limit. Third, we identify when a conflict between two deployment profiles yields an exact depth curve and test the limits of both calculations against finite references. The distinction matters to operators who need to justify measurement expenditure before building a large contingent plan.
+Deciding whether to measure again is difficult. Two signals may resolve a scheduling conflict together even when each alone leaves the decision unchanged. A shared service constraint also couples branches of the policy tree. Enforcing the target after every answer can rule out feasible policies.
+
+\emph{How can an orchestrator certify the economic and service-feasibility value of costly infrastructure observations without exhaustively constructing adaptive policies?} We give the orchestrator a more informative version of each probe at its original price. The resulting cost floor and the cost of a feasible policy bound what further optimization could save.
+
+\paragraph{Contributions.}
+We derive a cost--risk envelope from the output mass shared across states. One probe order supports all risk prices and bounds mandatory inspection spending. We then use the bound to certify feasible randomized policies or limit their remaining loss. Finally, we characterize minimum inspection depth for two competing failure profiles and use exact references to distinguish service gains, savings and computational overhead.
 
 \section{Related work}
-\paragraph{Information acquisition.}
-Weitzman's search model \cite{weitzman1979} motivates paying for information only while its continuation value warrants the fee. Correlated boxes \cite{corr}, Markovian inspection \cite{gupta2019mpoi} and combinatorial selection \cite{chawla2026cics} address dependencies, multiple information states and structured selection. Here a probe reports on a shared component of many schedules. The controller then selects a capacity allocation subject to a single probability limit across all branches. Semi-myopic sensing \cite{blink} and feature acquisition \cite{voila} address the trade-off between measurements and decision loss. Our depth analysis uses Blackwell's comparison of experiments \cite{blackwell} and the binary classification structure familiar from weighted voting \cite{vote}. The additional step is to recognize when the deployment table admits that reduction and account for adaptive probe order.
+\paragraph{Costly search.}
+Weitzman orders independent boxes by reservation values \cite{weitzman1979}. Correlated Pandora search addresses dependence among prizes \cite{corr}. The Markovian price of information \cite{gupta2019mpoi} and combinatorial selection with costly information \cite{chawla2026cics} allow staged learning about components of a selection problem. Here a single reading can affect many feasible schedules, and a reading itself supplies no deployable alternative. As in noisy sensing and feature acquisition \cite{blink,voila}, a one-step gain may miss useful combinations. Pandora ordering applies directly to our idealized probes at a fixed risk price. We use it to bound real inspection trees.
 
-General Bayes risk bounds use $f$-informativity \cite{chen}. Our erasure comparison uses the Doeblin coefficient \cite{makur}. Ordering tests by cost per success is classical \cite{butter}. Indeed at each fixed price the relaxed problem is Pandora search with independent rewards $s_\lambda-p_\lambda$ on revelation and zero otherwise, with outside reward zero. Our specific result is a sharp lower curve across all service limits given only kernel overlaps and the economic table with its prior. As chance constraints can change the interpretation of information value \cite{blau}, we keep the service limit fixed across the entire policy.
+\paragraph{Comparison of experiments.}
+Blackwell's comparison \cite{blackwell} orders experiments by whether one can simulate another. The Doeblin coefficient gives the largest erasure probability compatible with this simulation \cite{makur}. General Bayes-risk bounds also use measures of informativeness \cite{chen}. We combine the erasure comparison with classical cost-per-success ordering \cite{butter}. The result of interest is the sharp envelope across service budgets when only these channel summaries are known. The comparison and ordering are established results.
+
 \paragraph{Constrained planning.}
-Walraven and Spaan \cite{walraven} already generate policies as columns of a constrained POMDP master program. We adopt this principle. Our pricing oracle exploits one-use observations, terminal scheduling and the cost of the first unexpanded measurement. RAO* \cite{santana2016rao} reasons about execution risk in a belief graph. Recursive constraints \cite{ho} alter the requirements at future beliefs. Threshold UCT \cite{uct} estimates Pareto curves online. Our comparison uses exact finite-model pricing and convex frontier search with incremental pruning \cite{cassandra1997}. All methods share one ex-ante service budget. We make no priority claim for convexification, dual prices or the general use of bounds.
+Information value depends on the semantics of the chance constraint \cite{blau}. In a partially observable Markov decision process (POMDP), RAO* searches a belief graph subject to execution risk \cite{santana2016rao}. Recursive constraints impose additional requirements at later beliefs \cite{ho}, while Threshold UCT estimates cost--reward trade-offs online \cite{uct}. We adopt the constrained policy pricing principle of Walraven and Spaan \cite{walraven}. Our scalar subproblem ends in one scheduling decision, which lets us bound all unexpanded measurements using the same deployment table. The reference solver constructs convex frontiers by pruning intermediate combinations \cite{cassandra1997}.
 
-\paragraph{Cloud scheduling.}
-Component inspection can interact with system-level scheduling \cite{memarzadeh2016voi}. LLMSched considers workload uncertainty in compound LLM applications \cite{zhu2025llmsched}. Serving systems such as PagedAttention \cite{kwon2023pagedattention} additionally manage memory and batching. We abstract a serving endpoint as a finite set of slots and choose which information to acquire before scheduling. This abstraction supports exact policy comparisons but cannot predict production token throughput.
+\paragraph{Workflow scheduling.}
+Component inspection can guide system-level scheduling \cite{memarzadeh2016voi}. LLMSched uses uncertain workflow structure and execution times to schedule compound language-model applications \cite{zhu2025llmsched}. We price optional observations before dispatch, with both capacity rental and deadline risk in the decision. Our slots abstract away memory management and batching in serving systems such as vLLM \cite{kwon2023pagedattention}. They support a scheduling comparison without predicting token throughput.
+
 \section{Problem formulation}
-\paragraph{Execution.}
-For workflow DAGs released at zero, each action $a\in\A$ specifies a compatible site $m_i$ for task $i$, slot counts $u_m$ within site capacities and a topological priority list. Each used site has at least one slot. In static world $z\in\Z$ the scheduler assigns each successive task to the earliest free slot at its site. Given work $w_i$, speed $v_m(z)$, slot release $b_i$ and transfer time $d_{ji}(z)$, completion is
+\paragraph{Deployment table.}
+Each workflow $g$ is a directed acyclic graph (DAG) of tasks. All workflows arrive at time zero. Task $i$ requires work $w_i$. A deployment $a$ in the finite menu $\A$ assigns each task to a compatible site $m_i$, reserves $u_j$ slots up to each site $j$'s capacity and selects a topological priority order. Each used site reserves at least one slot. In static state $z\in\Z$ with prior probability $p_z$, site $j$ serves each slot at speed $v_j(z)$. The scheduler places task $i$ on the earliest available slot at its site. If that slot is free at $b_i$ and edge $j\to i$ takes $d_{ji}(z)$ to transfer, completion occurs at
 \[
  F_i=\max\{b_i,\max_{j\to i}(F_j+d_{ji}(z))\}+w_i/v_{m_i}(z).
 \]
-The empty maximum is zero. Co-location sets only the transfer time to zero. The scheduler updates the slot release to $F_i$ without backfilling idle gaps. With $F_g^*$ the latest finish in workflow $g$, define
-\begin{align*}
- C_a(z)&=\sum_{m:u_m>0}(f_m+h_m u_m)+\sum_i e_{m_i}w_i/v_{m_i}(z)
- +\sum_{j\to i:m_j\ne m_i} t_{ji}+\sum_g P_g\mathbf1\{F_g^*>D_g\},\\
- R_a(z)&=\mathbf1\{\exists g:F_g^*>D_g\}.
-\end{align*}
-Here $f,h,e,t,P,D$ denote activation, slot rent, busy-time price, transfer charge, late penalty and deadline. Rent reserves capacity and the busy-time term prices incremental use. No API charge is added. A penalty prices lateness while a separate constraint limits its frequency.
+An empty maximum is zero. Co-location removes transmission time while retaining precedence. The selected slot is next available at $F_i$. The scheduler does not backfill idle gaps.
 
-\paragraph{Inspection.}
-Let $p$ be a known prior. Each optional one-use probe $s\in S$ has finite output $Y_s$, kernel $L_s(y\mid z)$ and fixed nonnegative fee $k_s$. Outputs are independent conditional on $z$, with arbitrary dependence through $z$. Readings remain valid until deployment. Measurements consume no service time. A deterministic tree stops with an action or buys an unused probe and branches on its outcome. For history $h$, the belief is proportional to $w_h(z)=p(z)\prod_{(s,y)\in h} L_s(y\mid z)$. A policy may draw a tree privately at the root independently of the world. Write $I$ for the random set purchased and $A$ for the selected action. The value is
+Let $D_g$ be the deadline, $F_g^*$ the last completion in workflow $g$ and $H_g=\mathbf1\{F_g^*>D_g\}$. Site activation, slot rent and incremental busy-time prices are $f_j,h_j,e_j$. A remote edge costs $t_{ji}$ and a late workflow incurs penalty $\phi_g$. The table records operating cost and the indicator of any deadline violation,
+\begin{align*}
+ C_a(z)&=\sum_{j:u_j>0}(f_j+h_j u_j)+\sum_i e_{m_i}w_i/v_{m_i}(z)
+ +\sum_{j\to i:m_j\ne m_i}t_{ji}+\sum_g \phi_g H_g,\\
+ R_a(z)&=\mathbf1\{\textstyle\sum_g H_g>0\}.
+\end{align*}
+Capacity rent covers reservation and the busy-time charge covers use. No external API fee is included. The penalty prices individual misses, while the service constraint limits their joint incidence.
+
+\paragraph{Observations and policies.}
+Each probe $i$ in a set $S$ of $m$ probes costs $k_i\ge0$ and returns a finite answer $Y_i$ with kernel $L_i(y\mid z)$. Probes are optional, one-use and delay-free. Answers remain valid until dispatch and are independent conditional on the state. Unconditionally they can be correlated. For a history $h$ of purchases and answers, let $I_h$ be the unused probes and $w_h(z)=p_z\prod_{(i,y)\in h}L_i(y\mid z)$. At a reachable history the posterior is $b_z=w_h(z)/\sum_{z'}w_h(z')$.
+
+A deterministic tree either dispatches a schedule or buys an unused probe and branches on its answer. A policy $\pi$ draws a tree privately, independently of the unobserved state $Z$ and all potential answers. Write $A$ for the selected schedule and $I$ for the purchased probes. Given risk limit $\epsilon\in[0,1]$, the objective is
 \[
- V_\epsilon(S)=\min_\pi\E_\pi\left[C_A(Z)+\sum_{s\in I}k_s\right]
+ V_\epsilon(S)=\min_{\pi}\E_\pi\left[C_A(Z)+\sum_{i\in I}k_i\right]
  \quad\text{subject to}\quad \E_\pi R_A(Z)\le\epsilon .
 \]
-Infeasibility gives $+\infty$. The constraint applies once across the lottery, observations and worlds. Imposing $\epsilon$ at each posterior can exclude admissible trees. Dropping the constraint gives risk-neutral cost. We compare differences only for finite values.
+The expectation includes the lottery, state and answers. For example, mixing a safe policy costing two units equally with a zero-cost policy that always fails meets a budget of $1/2$ at cost one. Discarding the unsafe component would double the cost.
 
+Write $V_d$ for this optimum with at most $d$ probes on every path, taking $+\infty$ if infeasible. The unrestricted optimum $V^*=V_m$ is relative to this menu and tree class. Let $J_d(h)$ be the least conditional risk with at most $d$ further purchases, ignoring fees. Write $J_d=J_d(\varnothing)$ and $d^*=\min\{d:J_d\le\epsilon\}$, with empty minimum $+\infty$. A cost-minimizing policy can require greater depth.
 
-Let $m=|S|$. For the remaining probes after $h$, let $J_d(h)$ be the least conditional risk achievable with at most $d$ further purchases on each path. Write $J_d=J_d(\varnothing)$, $d^*=\min\{d:J_d\le\epsilon\}$ with empty minimum $+\infty$, and $V_d$ for the constrained cost at that depth. Then $V^*=V_m$. Workload and measurement parameters are known to the optimizer, while the realized state and unpurchased answers remain hidden.
+\section{Certified policy optimization}
+\paragraph{Reduction and feasibility.}
+FinAgentOps uses a feasibility-guided version of certified, bound-guided resource-aware information acquisition (FG-CBRIA). It builds the table, merges identical profiles and removes a schedule if another is weakly cheaper and safer in every state. A block of probes can be removed if its kernel columns are jointly independent of the remaining columns and surviving payoff profiles under the prior. The controller can simulate that block privately at zero cost while preserving the distribution of deployment outcomes. Marginal independence alone is insufficient (Appendix~\ref{app:screen}).
 
-\section{Feasibility-guided CBRIA}
-\subsection{Separating service feasibility from cost}
-Our feasibility-guided variant of certified, bound-guided resource-aware information acquisition (FG-CBRIA) starts by merging identical profiles and removing actions weakly dominated in both cost and risk in every state. It may delete a block of probes whose kernel columns are jointly independent of the surviving payoff profiles and other columns (Appendix~\ref{app:screen}). It initializes a pool of deterministic policies with every surviving immediate deployment.
+Seed a pool $\mathcal P$ with immediate schedules. If none is feasible, first check whether even state-aware dispatch exceeds the budget. Otherwise read all retained probes in a fixed order and minimize conditional risk at each leaf, stopping early at zero risk. This tree attains the minimum unrestricted risk (Proposition~\ref{prop:risk}). It can be expensive to execute, but it supplies a witness without computing an entire risk curve.
 
-If none meets $\epsilon$, the controller checks the perfect-state floor $\sum_z p_z\min_a R_a(z)$. Exceeding the budget proves infeasibility. Otherwise it constructs a low-risk witness by reading every retained probe in fixed order, choosing a minimum-risk schedule at each leaf and stopping early when a schedule has zero conditional risk. If that witness fails, no adaptive ordering can restore feasibility. This procedure sidesteps a general all-depth audit. Its cost can still be exponential. The separate structural calculation in Section~\ref{sec:conflict} answers questions about specific depth limits. We measure it separately from the locked solver.
-
-\subsection{Improving the policy pool}
-For each tree $t$ write $(r_t,c_t)$ for its risk and total expected cost including inspection. For a feasible pool $P$ solve
+\paragraph{Pricing real policies.}
+For tree $t$ let $r_t$ be expected risk and $c_t$ expected total cost. The feasible pool gives the upper bound
 \[
- U=\min_{x\ge0}\left\{\sum_{t\in P}x_tc_t:\sum_t x_t=1,\quad
-                 \sum_t x_tr_t\le\epsilon\right\}.
+ U=\min_{x\ge0}\big\{\textstyle\sum_{t\in\mathcal P}x_tc_t:
+ \sum_t x_t=1,\ \sum_t x_tr_t\le\epsilon\big\}.
 \]
-We sort the pairs by risk and keep their lower convex chain. The returned lottery uses at most two adjacent vertices. A supporting price $\lambda\ge0$ is the negative slope of the crossing segment, or zero when the cheapest point is feasible. Thus $\min_{t\in P}(c_t+\lambda r_t)=U+\lambda\epsilon$. Pricing seeks a new tree below this line. It may be infeasible on its own.
+A lottery on at most two adjacent vertices of the lower convex chain suffices. Its supporting risk price $\lambda\ge0$ is the negative slope of the segment crossing the budget, or zero if the cheapest point is feasible. Thus $\min_{t\in\mathcal P}(c_t+\lambda r_t)=U+\lambda\epsilon$. A tree below this line is useful even if it cannot meet the budget alone.
 
-At history $h$ let $b$ denote the posterior, $s_\lambda(h)=\min_a\E_b[C_a+\lambda R_a]$ the best stop and $p_\lambda(h)=\E_b[\min_a(C_a+\lambda R_a)]$ the clairvoyant floor. At a search cutoff with unused probes $I_h$, the original lower and executable scalar values are
+At a history define the best immediate and state-aware scalar losses
+\[
+ s_\lambda=\min_a\E_b[C_a+\lambda R_a],\qquad
+ p_\lambda=\E_b\min_a(C_a+\lambda R_a).
+\]
+At a search cutoff, the executable score is $u_0=s_\lambda$. The original solver grants full information after the cheapest remaining payment,
 \begin{equation}\label{eq:cut}
- \ell_0(h)=\min\{s_\lambda(h),p_\lambda(h)+\min_{i\in I_h}k_i\},
- \qquad u_0(h)=s_\lambda(h).
+ \ell_0=\min\{s_\lambda,p_\lambda+\min_{i\in I_h}k_i\}.
 \end{equation}
-An empty inner minimum is infinite. Above the cutoff apply the same Bellman map to both values, recording the executing tree for $u$,
+The overlap variant replaces $\ell_0$ by the stronger bound in \eqref{eq:prefix}. For either bound, propagate the lower and executable scores separately through
 \[
- {\cal B}v(h)=\min\left\{s_\lambda(h),\min_{i\in I_h}
-        \left[k_i+\sum_y\Prb(y\mid h,i)v(h+(i,y))\right]\right\}.
+ {\cal B}v(h)=\min\left\{s_\lambda,\min_{i\in I_h}\left[k_i+
+ \sum_y\Prb(Y_i=y\mid h)v(h+(i,y))\right]\right\}.
 \]
-Here $u_d$ is an upper bound only for the scalar pricing problem. The constrained upper bound always comes from a feasible lottery.
+An empty minimum is infinite. We omit zero-probability answers. Each executable score retains a real tree. Pricing depth limits work within a pass. The lower bound still covers all deeper policies.
 
 \begin{center}
-\begin{minipage}{.95\linewidth}
+\begin{minipage}{.97\linewidth}
 \hrule\smallskip
-\textbf{Algorithm 1. FG-CBRIA with a shared service budget}
+\textbf{Algorithm 1. FinAgentOps policy search under a shared service limit}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item Reduce schedules and probes. Initialize $L=\E_p\min_a C_a$, seed the pool with stops, and find a risk witness if needed. Exit on proved infeasibility.
-\item Set pricing depth $d=0$. If all fees vanish, use full depth and one fixed order.
-\item Solve the pool for $U$, a lottery and $\lambda$. Stop if $U=L$.
-\item For the overlap variant substitute \eqref{eq:prefix} for the cutoff lower value and stop locally when it equals $s_\lambda$. Compute $(\ell_d,u_d)$ at this price with memoized histories. Update $L\gets\max(L,\ell_d(\varnothing)-\lambda\epsilon)$.
-\item If $u_d(\varnothing)<U+\lambda\epsilon$, insert its tree. Otherwise expand $d\gets\min(m,\max(1,2d))$ unless the gap is closed. Repeat from step 3.
-\item On interruption return the last completed bounds and feasible lottery if available. Without a witness or proof, report unresolved feasibility.
+\item Build and reduce the table. Set $L=\E_p\min_a C_a$. Seed $\mathcal P$ with stops. If needed, add the minimum-risk witness or return proved infeasibility.
+\item Start at pricing depth $d=0$. If all probes are free, use full depth and one fixed order. Here $m$ counts retained probes.
+\item Solve the pool for a feasible lottery, $U$ and $\lambda$. Return the lottery if $U=L$.
+\item Compute root scores $(\ell_d,u_d)$ at $\lambda$. Set $L\gets\max\{L,\ell_d-\lambda\epsilon\}$.
+\item If $u_d<U+\lambda\epsilon$, add its tree to $\mathcal P$. Otherwise, unless the gap is closed, set $d\gets\min\{m,\max(1,2d)\}$. Repeat from step 3.
+\item On interruption return the last completed interval and feasible lottery. If neither a witness nor an infeasibility proof is available, report unresolved feasibility.
 \end{enumerate}
 \smallskip\hrule
 \end{minipage}
 \end{center}
 
-The solver considers probes in ascending fee order. At the root or when at least three distinct choices remain, it skips the remaining suffix once its cheapest fee plus $p_\lambda(h)$ is at least the best executable scalar score found locally. This elimination is specific to the current price. A new price triggers a new search. Equal-fee identical kernels are interchangeable. With conditionally independent observations the remaining set and unnormalized world masses suffice as the cache key within each pricing pass.
+Within a pass the solver caches histories by unused probes and unnormalized masses. Equal-fee identical channels are interchangeable. At the root or with at least three distinct choices it scans probes by fee and skips a suffix if even its cheapest fee plus $p_\lambda$ cannot improve the local executable score. This comparison applies only at the current price (Appendix~\ref{app:solver}).
 
 \section{Theoretical analysis}
-\subsection{Inspection-dependent feasibility}
-At any history of positive probability,
+\subsection{Feasibility and economic value}
+\begin{proposition}[Feasibility sandwich]\label{prop:risk}
+Under the static observation model, let $Y_S$ denote all potential answers. For $0\le d<m$,
 \[
- J_0(h)=\min_a\E_b R_a,\qquad
- J_{d+1}(h)=\min\left\{J_0(h),\min_{i\in I_h}\sum_y\Prb(y\mid h,i)J_d(h+(i,y))\right\}.
+ \E_p\min_a R_a\le J_m=\E_{Y_S}\min_a\E[R_a\mid Y_S]\le J_{d+1}\le J_d .
 \]
-Thus another level improves risk exactly when some first probe has expected optimal continuation risk strictly below the previous depth's optimum. The best response must be recomputed in each child. A plateau at one depth is insufficient to terminate search.
-
-\begin{proposition}[Feasibility sandwich]
-With optional, one-use, delay-free measurements of a static world,
-\[
- \E_p\min_a R_a\le J_m=\E_{Y_S}\min_a\E[R_a\mid Y_S]\le J_{d+1}\le J_d.
-\]
-A depth limit is feasible exactly when $J_d\le\epsilon$. Both $J_d$ and $V_d$ weakly decrease in depth. The minimum feasible depth weakly decreases with the allowed risk.
+Depth $d$ is feasible exactly when $J_d\le\epsilon$. Both $J_d$ and $V_d$ weakly decrease in $d$.
 \end{proposition}
 \begin{proof}
-Condition on the first choice to obtain the recurrence. A lottery cannot reduce the smallest component risk. Any shorter policy remains available. All potential answers can be drawn before execution, and the controller seeing them can simulate any tree while ignoring unused answers. Minimizing risk given all answers is therefore exact. Seeing the world relaxes the decision further. The budget statement follows by set inclusion.
-\end{proof}
-
-The interval $[J_d,J_0)$ describes newly attainable budgets. On it there is no finite no-inspection comparator. Wherever both costs are finite,
+Draw all potential answers before dispatch. Seeing them allows the controller to simulate any adaptive tree. Reading them all is admissible for the risk calculation and seeing the state can only help. A lottery cannot improve on its safest component for risk alone. A larger depth preserves every shorter policy. Conditioning on the first choice gives $J_0(h)=\min_a\E_b R_a$ and
 \[
- 0\le V_0-V_d\le \E_p[\max_a C_a-\min_a C_a].
+ J_{d+1}(h)=\min\{J_0(h),\min_{i\in I_h}\textstyle\sum_y
+ \Prb(Y_i=y\mid h)J_d(h+(i,y))\}.\qedhere
 \]
-Indeed, a feasible stop pays at most the expected maximum, while every policy pays at least the expected minimum. Identical operating costs can therefore coexist with a large feasibility gain.
+\end{proof}
+Relative to no probes, the newly attainable budgets are $[J_d,J_0)$. Here there is no finite no-inspection comparator. For $\epsilon\ge J_0$,
+\[
+ 0\le V_0-V_d\le\E_p[\max_a C_a-\min_a C_a].
+\]
+A feasible stop pays at most the expected maximum and all policies pay at least the expected minimum. Equal operating costs can therefore coexist with a substantial expansion of feasibility.
 
-\subsection{A bound from common outputs}\label{sec:common}
-At a history, let $\tau_i=\sum_y\min_{z:b_z>0} L_i(y\mid z)$ be the probability mass common to all supported states and $\delta_i=1-\tau_i$. Write $s=s_\lambda(h)$ and $p'=p_\lambda(h)$. Keep probes with $\delta_i>0$ and order them by increasing $k_i/\delta_i$. Set $P_0=1$, $K_0=0$, $P_j=P_{j-1}\tau_j$ and $K_j=K_{j-1}+P_{j-1}k_j$.
+\subsection{What noisy probes can achieve}
+Perfect information ignores how much of a probe's output is uninformative. At any reachable history define the common mass $\tau_i=\sum_y\min_{z:b_z>0}L_i(y\mid z)$ and let $\delta_i=1-\tau_i$. Consider an ideal measurement that independently reveals the state with probability $\delta_i$ and otherwise returns an erasure. The fee stays fixed.
 
-\begin{proposition}[One order for all prices]\label{prop:prefix}
-Under the static conditionally independent model, a lower bound on unrestricted scalar continuation cost is
+For example, a symmetric binary reading of accuracy 0.75 has two outputs with common mass 0.25 each when both bit values remain possible. The ideal probe then reveals the entire infrastructure state half the time. The real reading describes just one component. This difference explains both the computational simplification and the potential looseness of the bound.
+
+\needspace{11\baselineskip}
+\begin{proposition}[One order for all risk prices]\label{prop:prefix}
+Among the remaining probes omit those with $\delta_i=0$ and sort by increasing $k_i/\delta_i$. Define $P_0=1$, $K_0=0$, $P_j=P_{j-1}\tau_j$ and $K_j=K_{j-1}+P_{j-1}k_j$. With $j$ ranging over all prefix lengths including zero, the relaxed scalar optimum is
 \begin{equation}\label{eq:prefix}
- B_\lambda=\min_{j\ \mathrm{prefix\ length}}\{K_j+P_j s+(1-P_j)p'\},
+ B_\lambda=\min_j\{K_j+P_j s_\lambda+(1-P_j)p_\lambda\}.
 \end{equation}
-including the empty prefix. It dominates \eqref{eq:cut}. Stopping is scalar-optimal if every $k_i\ge\delta_i(s-p')$. For risk alone, put $f_R=\E_b\min_a R_a$ and instead sort all $\tau_i$ increasingly. Then
-\[
- J_d(h)\ge f_R+(J_0(h)-f_R)\prod_{i=1}^d\tau_{(i)} .
-\]
-Both bounds are sharp over channels with the given common masses and unrestricted finite output alphabets.
+This lower bound on the true scalar minimum dominates \eqref{eq:cut}. Stopping is scalar-optimal if $k_i\ge\delta_i(s_\lambda-p_\lambda)$ for every remaining probe.
 \end{proposition}
 \begin{proof}
-Suppose each probe independently reveals $z$ with probability $\delta_i$ and otherwise reports an erasure. We can simulate its real answer by sampling the normalized common mass on erasure and the normalized state-specific remainder on revelation. Thus even complementary measurement plans can be simulated at their original fees. Revelation allows immediate optimal dispatch. Erasure leaves the belief unchanged, so a deterministic relaxed policy needs only a list.
+Let $a_i(y)=\min_{z:b_z>0} L_i(y\mid z)$. On erasure draw a simulated answer from $a_i/\tau_i$. On revelation draw from $(L_i(\cdot\mid z)-a_i)/\delta_i$, ignoring null events. This reproduces the real kernel. Independent private draws reproduce any adaptive path with its fees, including plans using complementary signals.
 
-Swapping adjacent tests $i,j$ compares $k_i+\tau_i k_j$ with $k_j+\tau_j k_i$ and leaves the suffix unchanged. In sorted order the optimal excess above $p'$ is computed backwards from $v=s-p'$ by $v\gets\min(v,k_i+\tau_i v)$. Ratios above the initial excess are skipped. Each remaining update averages its ratio and the suffix value, so the result stays at least as large as the next ratio encountered. Thus a prefix suffices. Randomizing lists cannot lower the scalar minimum. Any nonempty list pays at least the cheapest fee. Ignoring fees, minimize the chance of no revelation in $d$ trials. Literal erasure channels attain the bounds for two or more supported states. With a single state the stop is exact.
+In the relaxation dispatch immediately on revelation. Erasure leaves the belief unchanged, so a deterministic policy needs only a list. Swapping adjacent tests compares $k_i+\tau_i k_j$ with $k_j+\tau_j k_i$ and leaves the suffix unchanged. Thus the stated order suffices. Let $g=s_\lambda-p_\lambda$. Scan the sorted list backwards from excess $v=g$ and update $v\gets\min\{v,k_i+\tau_i v\}$. Skip ratios at least $g$. For $\delta_i>0$, the purchase value $\delta_i(k_i/\delta_i)+\tau_i v$ averages the ratio and suffix excess. It stays at least as large as the next ratio in the reverse scan. Hence a prefix suffices. Its expected fees are $K_j$ and its probability of no revelation is $P_j$. Randomization cannot lower the scalar minimum. Every nonempty prefix pays at least the cheapest fee.
 \end{proof}
 
-At the root, $B_\lambda-\lambda\epsilon$ bounds the shared optimum below. Appendix~\ref{app:hull} constructs its best value over all prices and a mandatory fee curve without enumerating trees. This relaxation can certify a real incumbent but its idealized signals cannot be executed. The local threshold tests all remaining probes together. Deleting one probe on the basis of its standalone value would lose this guarantee.
+At a fixed price this is Pandora search with common reward $g$ on success and zero otherwise. The order applies to the relaxed experiment. In the real model, the stopping condition tests \emph{all} remaining probes together. One probe's low standalone value cannot justify deleting it.
 
-\subsection{A reduction for competing schedules}\label{sec:conflict}
-For the risk audit only, discard failure sets that contain another failure set. If one set remains, risk is constant in depth. Suppose two incomparable sets $A,B$ remain. On $A\cap B$ both schedules fail. Outside $A\cup B$ both succeed. Only the conflict sides $A\setminus B,B\setminus A$ matter for selection. Write $f,l,r$ for the respective masses of the intersection and two sides.
+\subsection{One envelope across service budgets}
+\begin{proposition}[All-budget envelope]\label{prop:env}
+For the finite randomized model at the root,
+\[
+ \underline V(\epsilon)=\sup_{\lambda\ge0}\{B_\lambda-\lambda\epsilon\}\le V^* .
+\]
+This is the exact relaxed cost for each budget. With the table, prior, fees and common masses fixed, it is sharp over arbitrary finite output alphabets.
+\end{proposition}
+\begin{proof}
+Each prefix combines a blind dispatch with probability $P_j$ and a state-aware dispatch otherwise. Take the convex hull of these risk--cost pairs, including $K_j$. By Proposition~\ref{prop:prefix} this hull and all relaxed policies have the same minimum at every nonnegative risk price. A supporting line of the finite lower chain therefore gives the same constrained value at every feasible budget. Below minimum risk the supremum diverges. Literal erasure channels have exactly the specified overlaps on supports of at least two states and attain this curve. On singleton support the immediate stop is exact.
+\end{proof}
+The result allows a separate revelation symbol for every state. Actual binary telemetry can be less informative. For $n$ states, $a$ schedules and binary risk, merging the immediate and state-aware chains requires at most $(m+1)(a+n)$ candidate pairs across prefixes (Appendix~\ref{app:hull}). This polynomial arithmetic count assumes the table is available and excludes rational bit growth.
 
+Two consequences aid planning. Put $f_R=\E_p\min_a R_a$. Setting operating costs to zero gives a mandatory fee floor by interpolating the lower chain of $(f_R+P_j(J_0-f_R),K_j)$. For a risk-only depth limit, order \emph{all} overlaps increasingly instead. The ideal policy minimizes the chance of no revelation in $d$ trials, giving $J_d\ge f_R+(J_0-f_R)\prod_{i=1}^d\tau_{(i)}$. If this exceeds $\epsilon$, depth $d$ is impossible. The converse requires a real witness.
+
+\subsection{When two schedules compete}\label{sec:conflict}
+For risk alone, discard any failure set $\{z:R_a(z)=1\}$ strictly containing another. One minimal set makes $J_d$ constant. For exactly two minimal sets $A,B$, let $f,l,r$ be the masses of $A\cap B$, $A\setminus B$ and $B\setminus A$, respectively. Only the latter two sides affect the choice.
+\needspace{14\baselineskip}
 \begin{proposition}[Ordered conflict signals]\label{prop:order}
-On the conflict sides suppose each informative probe is a binary symmetric channel for the side, after relabeling, with constant accuracy $q_i\ge1/2$. Other readings have the same joint law on both sides and are conditionally independent of informative readings given the side. Let $P_L(y),P_R(y)$ be the two likelihoods of the answers from the $d$ most accurate informative probes, using all if fewer exist. Then
+On the conflict sides suppose each informative probe is a binary symmetric channel for the side, after relabeling, with constant accuracy $q_i\ge1/2$. Other readings have the same joint law on both sides and are conditionally independent of informative readings given the side. Let $P_L(y)$ and $P_R(y)$ be the likelihoods on the first and second side of answer vector $y$ from the $d$ most accurate informative probes, using all if fewer exist. Then
 \[
  J_d=f+\sum_y\min\{lP_L(y),rP_R(y)\}.
 \]
@@ -172,40 +198,42 @@ Every feasible policy with random purchase count $N$ pays expected fees of at le
 \begin{equation}\label{eq:fee}
  2\sum_{d=0}^{m-1} k_{(d+1)}[J_d-\epsilon]_+,
 \end{equation}
-where $k_{(j)}$ is the $j$th cheapest fee.
+where $[x]_+=\max(x,0)$ and $k_{(j)}$ is the $j$th cheapest fee.
 \end{proposition}
 \begin{proof}
-A more accurate independent reading can simulate a weaker one by a private random flip. The top $d$ readings suffice even for an adaptive order. Match each request to the weakest unused reading at least as accurate, simulating irrelevant answers jointly in advance. The exchange argument in Appendix~\ref{app:proof} proves that no realized request sequence exhausts the needed qualities. Bayes classification then gives the expression.
+A more accurate independent reading can simulate a weaker one by a private random flip. The top $d$ readings suffice even for an adaptive order. Match each request to the weakest unused reading at least as accurate, simulating irrelevant answers jointly in advance. The exchange argument in Appendix~\ref{app:proof} proves that no realized request sequence exhausts the needed qualities. Bayes classification \cite{vote} then gives the expression.
 
-Truncate any feasible tree just before its $(d+1)$st purchase. On truncated paths toss a fair coin between the two schedules. This can add at most $1/2$ risk on a conflict state and cannot hurt elsewhere. Therefore $J_d\le\epsilon+\Prb(N>d)/2$. A path with $N$ purchases pays at least the sum of the $N$ cheapest fees. Taking expectations gives \eqref{eq:fee}.
+Truncate each tree in a feasible lottery immediately before purchase $d+1$ if reached. On truncated paths toss a fair coin between the two schedules. This can add at most $1/2$ risk on a conflict state and cannot hurt elsewhere. Therefore $J_d\le\epsilon+\Prb(N>d)/2$. A path with $N$ purchases pays at least the sum of the $N$ cheapest fees. Taking expectations gives \eqref{eq:fee}.
 \end{proof}
 
-This reduction is for service risk. Removing a schedule solely because of its failure set can lose economic value. In particular, a cheaper schedule with higher risk may be a useful lottery component. The depth curve and expenditure inequality are supplementary diagnostics, developed after the locked run.
+Risk-only reduction can discard a cheap lottery component. We use it for depth analysis alone.
 
-\subsection{Certified depth expansion}
+\subsection{What an interrupted search certifies}
 \begin{proposition}[Anytime interval]\label{prop:bound}
-For finite tables, known kernels, nonnegative fees and a feasible pool, every completed iteration of Algorithm 1 satisfies $L\le V^*\le U$. Without interruption, exact arithmetic gives finite termination at $V^*$. The absolute loss of the incumbent is at most $U-L$.
+With a feasible pool and exact arithmetic, Algorithm 1 maintains $L\le V^*\le U$. Without interruption it terminates at $V^*$.
 \end{proposition}
 \begin{proof}
-Any continuation either stops or pays at least the cheapest remaining fee before incurring at least the expected clairvoyant cost. This proves \eqref{eq:cut} and validates the price-specific suffix test. Monotonicity of the Bellman map propagates the lower bound. For a feasible policy, adding $\lambda(r-\epsilon)$ cannot increase its cost. Thus the unrestricted scalar minimum minus $\lambda\epsilon$ bounds $V^*$ below, even for mixtures containing infeasible trees. Each pool extension retains its feasible incumbent. Strict scalar improvement introduces a previously absent tree. There are finitely many such trees and the depth never decreases. At full depth the scalar bounds coincide. Failure to improve then gives $L=U$ by the supporting price identity.
+Both cutoffs lower-bound every continuation. Taking conditional expectations and minima preserves order. For any feasible policy, adding $\lambda(r_t-\epsilon)$ in expectation can only reduce cost. Subtracting $\lambda\epsilon$ once at the root therefore gives a valid lower bound, even when individual trees exceed the budget. The pool retains its feasible lottery. Each strict pricing improvement adds a previously absent tree. There are finitely many trees and every unsuccessful pass either closes the gap or increases depth. At full depth the scalar bounds agree, so failure to improve the supporting line proves equality.
 \end{proof}
+The remaining possible saving is at most $U-L$. There are up to $3^m$ partial assignments of binary answers. A full memoized pricing pass takes $O(3^m[n(a+m)+m^2])$ arithmetic and indexing work excluding bit complexity. A fixed-order witness may visit $2^{m+1}-1$ nodes. Neither the number of passes nor schedule enumeration is covered by the polynomial envelope calculation.
 
-For $m$ binary probes there are at most $3^m$ partial assignments. With $n$ worlds and $a$ schedules, a full scalar pass takes $O(3^m[n(a+m)+m^2])$ arithmetic and indexing work apart from integer bit complexity. The first risk witness takes at most $2^{m+1}-1$ nodes. Worst-case policy generation remains exponential or worse. A bound on the cost of deeper search follows immediately. For any feasible depth-$d$ policy of cost $C$, $0\le V_d-V^*\le C-L$. This statement does not make $d^*$ economically optimal.
 \section{Performance evaluation}
-\subsection{Paired design and controls}
-Two concurrent workflows each contain two unit tasks, either connected in sequence or independent. Both have deadline 1.25 or 2.5 seconds. We enumerate site assignments, one or two slots per used site and all topological orders. Private and public sites have speeds $(1,2)$ units/s, activation $(0.05,0.30)$, busy prices $(0.2,0.7)$ per second and slot rent 0.2. Each late workflow costs 2. A remote edge carries 0.2 units at price 0.1 per unit and takes $0.1+0.2/b$ seconds with bandwidth $b=0.5$ normally and $0.125$ under degradation. Site degradation halves speed. All costs are synthetic normalized units.
+\paragraph{Design and scope.}
+Two simultaneous workflows each contain two unit tasks, either sequential or independent. We enumerate assignments to private and public sites, one or two reserved slots per used site and all topological orders. Three binary degradation factors give eight states. Two independent readings conditional on each factor have accuracies 0.60 and 0.75. All prices and workload parameters are synthetic. Costs below use normalized units. Appendix~\ref{app:design} specifies the generator and controls.
 
-Three binary degradation factors define eight worlds. Both sites have marginal degradation probability $p_c$ and joint degradation probability $p_c^2+\rho p_c(1-p_c)$. Link degradation is independent with probability $p_n$. Two probes per factor have accuracies 0.60 and 0.75. Each has the same fee within a draw. After development on 48 previously examined cases and 12 validation draws, we froze the methods, budgets and analysis before generating 64 new synthetic cases. Structure, deadline, probabilities, fee and service budget vary independently as specified in Appendix~\ref{app:design}. The sampling distribution is a sensitivity design. It has no estimated population weights.
+After 48 development and 12 validation cases, we locked the original solver, timing comparison and sampling plan for 64 draws. The overlap bound, structural shortcut and stronger controls were evaluated later on those same cases. We label these comparisons exploratory. Appendix~\ref{app:reproduce} gives reproduction instructions.
 
-The reference computes the lower convex risk--cost chain over all adaptive trees after action dominance. It combines answer branches by summing their unnormalized pairs, pruning after each combination. Static CBRIA adds global block and individual probe tests. Root-only CBRIA, the registered timing control, also compares a common minimum-risk stop with a paid perfect-information relaxation at the root. Adaptive CBRIA repeats this at each history. A full-depth policy pricing control uses the same master problem as FG-CBRIA. Direct pricing skips incremental depth expansion but retains price-specific pruning. All controllers can randomize across initial choices. Each depth cap optimizes its own admissible trees exactly within floating-point tolerance.
+\subsection{RQ1. Do the policies meet the budget at the reference cost?}
+The frontier combines risk--cost pairs across all answers. Pricing seeks one minimizing tree per price. Root-only CBRIA screens paid branches at the root. Direct pricing searches full depth with pruning. Both permit root lotteries and charge identical fees. Table~\ref{tab:overall} compares the original methods and exact restricted classes. All unrestricted methods matched 41 finite optima and 23 infeasibility decisions. No locked call timed out. Mean total cost on feasible cases was 2.26553 units, including operating cost 2.20160 and fees 0.06392 before rounding. We checked risk against each case's own limit.
 
 \begin{table}[ht]
 \centering
-\caption{Locked results on 64 draws. Timing includes policy solver preprocessing but excludes the common table build and independent replay. Losses count costs above the full reference by more than $10^{-8}$ among feasible pairs.}
+\caption{Original 64 draws. Solver wall time includes preprocessing and excludes table construction and replay. Losses count gaps above $10^{-8}$ on common feasible cases.}
 \label{tab:overall}
 \begin{tabular}{lrrrrr}
 \toprule
-Method & Feasible & Losses & Mean ms & Median ms & Max ms\\
+Method & Feasible & Losses & \multicolumn{3}{c}{Solver wall time (ms)}\\
+\cmidrule(lr){4-6} & & & Mean & Median & Maximum\\
 \midrule
 Unrestricted frontier &41&0&34.08&31.13&59.81\\
 Static CBRIA &41&0&13.02&3.85&57.70\\
@@ -224,86 +252,95 @@ At most four &41&0&7.90&4.06&24.69\\
 \end{tabular}
 \end{table}
 
-\subsection{Economic scope and service feasibility}
-All unrestricted methods agreed on feasibility and cost. FG-CBRIA certified 41 optimal solutions and 23 infeasible problems, with no timeouts. Among feasible cases the mean cost was 2.26553 units, including 2.20160 in operation and 0.06392 in fees before rounding. Operating cost includes 0.42743 in slot rent. The mean miss probability of 0.09673 spans different budgets. We checked feasibility against each individual budget.
+An additional rational frontier calculation checked all 448 depth risks. Exact replay of both the revised FG-CBRIA and overlap lotteries confirmed optimal cost and service feasibility in every feasible case. This check shares the simulated deployment table (Appendix~\ref{app:review}).
 
-Relative to no inspection, the unrestricted policy saved 0.11797 units on average across the 40 common cases. Compared with optimal single sensing it saved only 0.00254. A third purchase restored feasibility in one case. All eight strict improvements over depth three occurred when measurements were free. Depth four matched all tested optima with a lower worst observed runtime than FG-CBRIA, although a depth cap alone provides no unrestricted certificate.
+\subsection{RQ2. How much does the overlap bound tighten the certificate?}
+On the 41 feasible cases, replacing free state revelation with the all-budget envelope reduced the mean gap (optimum minus lower bound) from 0.4861 to 0.2181 units (Figure~\ref{fig:bounds}a). The envelope reached the optimum in 12 cases. Both relaxations detected 21 of 23 infeasible budgets. Charging for noisy information thus improved the cost floor without resolving more infeasibility decisions. At a supporting price of the immediate policy pool, the overlap cutoff certified 12 of 40 feasible stops versus eight with \eqref{eq:cut}. The envelope leaves room for tighter bounds using the actual binary likelihoods.
 
 \begin{figure}[ht]
-\centering
-\includegraphics[width=.90\linewidth]{figures/fgdepth.pdf}
-\caption{The sole locked instance requiring positive depth for feasibility. Left, a second reading leaves minimum risk unchanged. Right, completed pricing passes reduce both the incumbent cost and uncertainty about the optimum. The risk audit and the wall-time trace are separate computations.}
+\centering\includegraphics[width=.96\linewidth]{figures/publication_bounds.pdf}
+\caption{Two uses of lower bounds. (a) Each point compares gaps to the same optimum in normalized units. Points below the line favor overlap. Some coincide. (b) Original FG-CBRIA on case 55. Each step records a completed update. The incumbent becomes available only after the feasibility witness.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{RQ3. When does deeper inspection change the decision?}
+Across 40 cases with feasible immediate dispatch, unrestricted inspection saved 0.11797 units on average relative to no probes and 0.00254 relative to an optimal one-probe policy. Four probes matched every unrestricted optimum. All eight losses at depth three occurred with free readings.
+
+Only case 55 required positive depth for feasibility. With independent tasks, a 1.25-second deadline and budget 0.15, the two minimal failure sets overlap with probability 0.1088. Each conflict side has mass 0.0912. One reading of accuracy 0.75 errs with probability 0.25 on a conflict. A second equally accurate reading can tie, leaving the same error. A third reading of accuracy 0.60 breaks ties, giving error $0.25^2+2(0.75)(0.25)(0.40)=0.2125$. Hence $J_0=0.20$, $J_1=J_2=0.1544$ and $J_3=0.14756$. The general depth bounds alone bracket $d^*$ between two and four (Figure~\ref{fig:depth}a and Appendix~\ref{app:replay}).
+
+At unit fee the tail bound \eqref{eq:fee} requires 0.1176 units. The prefix fee floor raises this to $125/114\approx1.09649$. The optimal policy spends 1.73361 on average even though it must allow at least three purchases on some paths. Its total cost is 4.40681, down from the initial feasible lottery's 6.49321 (Figure~\ref{fig:bounds}b). There is no feasible no-probe policy against which to claim a saving.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{figures/publication_depth.pdf}
+\caption{(a) Minimum risk and the strongest of the tested partition bounds in case 55. The limit is first met at depth three. (b) Exploratory comparison by fee. Each bar sums five-run case medians within a fee group (17, 17, 15 and 15 cases). Compare methods within groups. The other inputs vary across groups.}
 \label{fig:depth}
 \end{figure}
 
-In Figure~\ref{fig:depth}, independent tasks face deadline 1.25 and $\epsilon=0.15$. With $p_c=0.20$ and $\rho=0.43$, both sites degrade with probability 0.1088. Each conflict side has mass 0.0912. The best reading gives error 0.25 on those sides. Two readings of accuracy 0.75 can tie, giving the same error. A third reading of accuracy 0.60 resolves disagreements. Error falls to $0.25^2+2(0.75)(0.25)(0.40)=0.2125$. Thus $J_0=0.20$, $J_1=J_2=0.1544$ and $J_3=0.14756$. This is a scheduling consequence of the two undominated failure sets. The fourth informative reading adds no risk improvement here.
+\subsection{RQ4. Do stronger certificates make optimization faster?}
+In the registered comparison FG-CBRIA beat root-only CBRIA on 37 draws and lost on 27. Mean paired time saved was 4.25 ms (95\% bootstrap interval 1.14--7.66 ms). Including common table construction reduced the aggregate saving to 4.3\%. The 17 free-probe cases accounted for more than the entire difference. With positive fees FG-CBRIA took about 22.7 ms longer in aggregate.
 
-At a unit fee, \eqref{eq:fee} requires at least 0.1176 units of inspection spending. The prefix relaxation raises the mandatory fee bound to $125/114\approx1.09649$ by pricing the probability of acquiring enough information to meet the target. The optimum spends 1.73361. The initial witness lottery costs 6.49321. The solver lowers this to 4.40681 and certifies optimality at about 12.6 ms. The policy uses 1.73 probes on average even though no policy limited to two purchases can be feasible.
+\paragraph{Stronger controls reverse the ranking.}
+Giving root-only search the same early risk rejection and fixed-order free readings reduced its aggregate time to 339.9 ms versus 473.1 ms for FG-CBRIA in a five-round comparison (Figure~\ref{fig:depth}b). In a separate exploratory replay the overlap bound reduced pricing visits from 11,823 to 10,923 but summed median CPU time including replay changed only from 473 to 462 ms. The bound itself takes work. Appendix~\ref{app:timing} separates the timing protocols.
 
-\subsection{Time to a useful answer}
-\begin{figure}[ht]
+A practical challenger selected after seeing the losses uses all free readings in fixed order. For paid probes it checks the perfect-risk floor, permits up to three readings and falls back to unrestricted search if the cap returns no solution. It matched every tested objective and feasibility decision. The rule had the lowest aggregate time, while enhanced root had the lowest median (Table~\ref{tab:ctrl}). The shallow rule cannot certify an unrestricted optimum when it accepts a feasible restricted policy (Appendix~\ref{app:review}).
+
+\begin{table}[ht]
 \centering
-\includegraphics[width=.94\linewidth]{figures/fg01.pdf}
-\caption{Completed results available by wall-time budget, excluding table generation. FG is the proposed solver, Direct uses full depth with pruning, Full price uses unrestricted scalar search, Root is the root-only frontier and Cap 3 is the depth-three restriction. Resolved counts include proofs of infeasibility. Cap 3 has no general unrestricted guarantee.}
-\label{fig:time}
-\end{figure}
+\caption{Exploratory comparison on the same 64 cases. Wall times include policy replay and exclude shared table construction. Each case contributes its median over five shuffled trials.}
+\label{tab:ctrl}
+\begin{tabular}{lrrrc}
+\toprule
+Method & Sum (ms) & Median (ms) & Max (ms) & Guaranteed class\\
+\midrule
+Enhanced root &341.18&1.74&38.93&Unrestricted\\
+Overlap pricing &488.40&2.35&55.68&Unrestricted\\
+Shallow with fallback &191.01&2.84&9.22&Restricted\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-At 5 ms FG-CBRIA had a feasible incumbent on all 41 feasible draws versus 26 returned policies from root-only CBRIA. The latter exposes only a final answer. This is an interface-sensitive comparison. Direct pricing also reached all 41 by 5 ms. Median time to a first feasible lottery was 1.76 ms for FG-CBRIA versus 1.74 ms for direct pricing. The mean absolute certificate width among the 41 draws fell from 0.214 units at 5 ms to 0.0395 at 10 ms and zero at 100 ms. At 5 ms the root-only frontier had already resolved 47 instances including infeasibility, versus 41 for FG-CBRIA.
+\paragraph{Time to a usable policy.}
+By 5 ms both FG-CBRIA and direct pricing had feasible incumbents on all 41 feasible cases. Root-only search had returned 26 feasible policies but had already resolved 47 cases including infeasibilities. It exposes only completed results. Among the 41 feasible cases, mean FG-CBRIA certificate width fell from 0.214 units at 5 ms to 0.0395 at 10 ms and zero at 100 ms (Figure~\ref{fig:time}).
 
-\subsection{What explains the timing difference?}
-The primary paired mean saving against root-only CBRIA was 4.25 ms (95\% bootstrap interval 1.14 to 7.66 ms). FG-CBRIA was faster on 37 draws and slower on 27. Individual differences ranged from a loss of 18.28 ms to a gain of 49.81 ms. Solver time totaled 476.1 versus 747.8 ms. Including 5,588.8 ms for common table construction reduces the end-to-end saving to 4.3\%.
 
-Disaggregation changes the interpretation. In 17 free-measurement cases FG-CBRIA saved 294.5 ms in aggregate, more than the full difference. At positive fees it took about 22.7 ms longer in total. Free answers can be acquired in a fixed order and ignored as needed. Searching over their permutations confounds any benefit attributed to feasibility guidance.
 
-We therefore repeated the comparison after giving the root frontier the same perfect-state infeasibility check and a fixed-order free-probe solver. This exploratory control took 339.9 ms versus 473.1 ms for FG-CBRIA, summing per-case medians across five runs. FG-CBRIA was faster in only ten cases. Thus the choice of comparator reverses the aggregate timing conclusion.
-
-\subsection{When does the risk calculation help?}
-The all-depth audit is a separate decision tool for choosing a service-compatible depth cap. The general rational recursion took 4,710 ms across the locked sample, about ten times the entire FG-CBRIA solve. All 64 tables admitted the post-hoc structural reduction. Forty-nine had a single minimal failure set. The remaining 15 had two conflicting sets. All seven depth values per case matched the general audit within $10^{-12}$.
-
-To control for arithmetic overhead we implemented an integer dynamic program with identical risk-profile pruning. The sum of per-instance median times over five rounds was 136.8 ms for the integer recurrence and 34.4 ms for the reduction. On the 15 conflicts alone, totals were 129.1 and 20.5 ms. This acceleration concerns risk curves only. The economic solver did not use the post-hoc shortcut in its locked evaluation.
-
-\subsection{Do common outputs sharpen the certificate?}
-We revisited the same 64 cases after developing Proposition~\ref{prop:prefix}. Among 40 cases admitting immediate deployment, the original cutoff certifies eight immediate optima at a supporting price of the stop pool. The overlap test certifies twelve. On the 41 feasible cases the all-price relaxation cuts the mean gap to the unrestricted reference from 0.4861 units with free perfect information to 0.2181. Pricing visits fall from 11,823 to 10,923 across all draws, but summed median CPU time falls only from 473 to 462 ms. No optimum changed. Appendix~\ref{app:replay} examines unresolved cases.
-
-\paragraph{Adversarial control.}
-A separate rational frontier verified every depth on the same tables. A simple rule chosen \emph{after} seeing the failures uses free probes in fixed order, otherwise caps purchases at three and falls back to unrestricted search on failure. It matched all 41 finite optima and all 23 infeasibility decisions. Including replay, summed median wall times were 191 ms for this rule, 341 ms for enhanced root and 488 ms for overlap pricing. Only the unrestricted methods certify optimality in general (Appendix~\ref{app:review}).
+\subsection{RQ5. Where does the framework reach its limits?}
+The risk-only shortcut matched all seven depth values on each draw. Forty-nine tables had one minimal failure set and 15 had two. Across all draws the shortcut took 34.4 ms versus 136.8 ms for an integer risk recursion, summing five-run case medians. This diagnostic was separate from economic optimization. In exploratory chain workloads with ten and twelve probes, the one-second solver limit left a cost interval of width 0.035064 in both cases. Adding a third chain pushed table construction above three seconds (Appendix~\ref{app:scale}).
 
 \section{Discussion and limitations}
-Most draws are structurally easy. The independent-block test removes both network readings on 48 of 64 draws. Only four workload and deadline combinations occur. The timing comparison mixes solver structure, numerical precision and implementation overhead. A bound that is sharp over unrestricted alphabets may be loose for binary telemetry.
+An operator deciding whether to offer a service commitment needs a risk witness. An operator deciding whether to pay for more measurements needs an economic comparison against a feasible alternative. If a simple policy already meets the target, a lower bound can justify stopping even when the optimizer finds no cheaper deployment. Near a feasibility threshold, however, the distinction between a lower bound and an attainable policy is critical. In perturbations of earlier examples the required depth fell to one or the target became impossible.
 
-The main evidence comes from two synthetic sites and eight static states. Only one of the 64 locked cases needed positive depth for feasibility. In perturbations of two earlier examples, required depth changed from three to one or the target became unattainable. Under larger probe sets FG-CBRIA retained a bounded incumbent but exhausted a one-second budget in two chain cases. Grouping binary answers helps only under identifiable signal structure. It neither solves general correlated information acquisition nor removes schedule enumeration.
-
-Public traces, hardware benchmarks and price sheets do not jointly identify the service counterfactuals and observation kernels in this evaluation. No claim follows about measured GPU performance, model quality or provider savings. Inspection delay, state expiration, switching between episodes and action-dependent observations would change the feasible policies. The structural results require new validation on independent deployment families. The post-hoc control and risk shortcut have yet to receive an external replication.
+The sample favors simple policies. There are four combinations of task structure and deadline, and the independent-block test removes both network probes in 48 draws. Pricing and frontier code also differ in arithmetic precision. The timing results provide no general ranking. Synthetic costs, binary telemetry and static states omit measurement delays, stale observations and production queueing. Public traces and serving benchmarks do not jointly identify the required counterfactuals. The results establish neither provider savings nor empirical inference performance. Mathematical priority for the combined envelope remains open, and the study lacks independent external replication.
 
 \section{Conclusion}
-Common output mass limits how much a sequence of measurements can reduce risk and cost. A single ordered family provides certificates for every service budget. Full likelihoods can further identify exact depth for competing failure profiles. For general finite tables, witness construction and bounded pricing give an interruptible alternative to constructing every cost--risk frontier. The original study identified one feasibility benefit from deeper inspection. Subsequent checks support the bounds but favor simpler controls on aggregate runtime.
+Common output masses bound what measurements can achieve before the orchestrator constructs all adaptive policies. The envelope is sharp for those summaries over unrestricted finite alphabets. Paired with a feasible lottery, it limits the remaining possible savings. It tightened cost bounds on the tested tables, while simpler methods remained competitive. Its practical value depends on whether the operator needs a certificate of the decision.
 
 \clearpage
 \begingroup\small\begin{thebibliography}{99}\raggedright
 \bibitem{weitzman1979} M.~L. Weitzman. Optimal search for the best alternative. \emph{Econometrica}, 47(3):641--654, 1979.
-\bibitem{gupta2019mpoi} A. Gupta, H. Jiang, Z. Scully, and S. Singla. The Markovian price of information. In \emph{Integer Programming and Combinatorial Optimization (IPCO)}, LNCS 11480, pp. 233--246. Springer, 2019. \href{https://doi.org/10.1007/978-3-030-17953-3_18}{doi:10.1007/978-3-030-17953-3\_18}.
-\bibitem{kwon2023pagedattention} W. Kwon et al. Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of SOSP}, 2023. \url{https://arxiv.org/abs/2309.06180}.
-\bibitem{zhu2025llmsched} B. Zhu, C. Chen, X. Fan, and Y. Zhu. LLMSched: Uncertainty-aware workload scheduling for compound LLM applications. In \emph{2025 IEEE 45th International Conference on Distributed Computing Systems (ICDCS)}, pp. 527--537, 2025. \href{https://doi.org/10.1109/ICDCS63083.2025.00058}{doi:10.1109/ICDCS63083.2025.00058}.
-\bibitem{chawla2026cics} S. Chawla, D. Christou, A. Harlev, and Z. Scully. Combinatorial selection with costly information. In \emph{Proceedings of SODA}, pp. 664--717, 2026. \href{https://doi.org/10.1137/1.9781611978971.26}{doi:10.1137/1.9781611978971.26}.
-\bibitem{cassandra1997} A. R. Cassandra, M. L. Littman, and N. L. Zhang. Incremental pruning: A simple, fast, exact method for partially observable Markov decision processes. In \emph{Proceedings of UAI}, pp. 54--61, 1997.
-\bibitem{santana2016rao} P. Santana, S. Thi\'ebaux, and B. Williams. RAO*: An algorithm for chance-constrained POMDP's. In \emph{AAAI}, pp. 3308--3314, 2016. \href{https://doi.org/10.1609/aaai.v30i1.10423}{doi:10.1609/aaai.v30i1.10423}.
-\bibitem{memarzadeh2016voi} M. Memarzadeh and M. Pozzi. Value of information in sequential decision making: Component inspection, permanent monitoring and system-level scheduling. \emph{Reliability Engineering \& System Safety}, 152:137--151, 2016. \href{https://doi.org/10.1016/j.ress.2016.05.014}{doi:10.1016/j.ress.2016.05.014}.
 \bibitem{corr} S. Chawla et al. Pandora's Box with correlations: Learning and approximation. arXiv:1911.01632.
+\bibitem{gupta2019mpoi} A. Gupta, H. Jiang, Z. Scully, and S. Singla. The Markovian price of information. In \emph{Integer Programming and Combinatorial Optimization (IPCO)}, LNCS 11480, pp. 233--246. Springer, 2019. \href{https://doi.org/10.1007/978-3-030-17953-3_18}{doi:10.1007/978-3-030-17953-3\_18}.
+\bibitem{chawla2026cics} S. Chawla, D. Christou, A. Harlev, and Z. Scully. Combinatorial selection with costly information. In \emph{Proceedings of SODA}, pp. 664--717, 2026. \href{https://doi.org/10.1137/1.9781611978971.26}{doi:10.1137/1.9781611978971.26}.
 \bibitem{blink} D. Tolpin and S. E. Shimony. Semi-myopic sensing plans for value optimization. arXiv:0906.3149.
-\bibitem{ball} R. D. Shachter. Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). arXiv:1301.7412.
-\bibitem{uct} M. Kure\v{c}ka et al. Threshold UCT: Cost-constrained Monte Carlo tree search with Pareto curves. arXiv:2412.13962.
-\bibitem{azure} Microsoft Azure. Azure Public Dataset. Azure LLM inference traces. \url{https://github.com/Azure/AzurePublicDataset}.
-\bibitem{voila} M. Bilgic and L. Getoor. VOILA: Efficient feature-value acquisition for classification. In \emph{AAAI}, 2007.
-\bibitem{walraven} E. Walraven and M. T. J. Spaan. Column generation algorithms for constrained POMDPs. \emph{Journal of Artificial Intelligence Research}, 62:489--533, 2018. \url{https://doi.org/10.1613/jair.1.11216}.
-\bibitem{ho} Q. H. Ho et al. Recursively-constrained partially observable Markov decision processes. In \emph{UAI}, PMLR 244:1658--1680, 2024.
+\bibitem{voila} M. Bilgi\c{c} and L. Getoor. VOILA: Efficient feature-value acquisition for classification. In \emph{AAAI}, 2007.
 \bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics}, 24(2):265--272, 1953.
+\bibitem{makur} A. Makur and J. Singh. Doeblin coefficients and related measures. \href{https://arxiv.org/abs/2309.08475}{arXiv:2309.08475}, 2024 revision.
+\bibitem{chen} X. Chen, A. Guntuboyina, and Y. Zhang. On Bayes risk lower bounds. \emph{Journal of Machine Learning Research}, 17(218):1--58, 2016. \url{https://jmlr.org/papers/v17/16-185.html}
+\bibitem{butter} R. Butterworth. Some reliability fault-testing models. \emph{Operations Research}, 20(2):335--343, 1972. \href{https://doi.org/10.1287/opre.20.2.335}{doi:10.1287/opre.20.2.335}.
+\bibitem{blau} R. A. Blau. Stochastic programming and decision analysis: An apparent dilemma. \emph{Management Science}, 21(3):271--276, 1974.
+\bibitem{santana2016rao} P. Santana, S. Thi\'ebaux, and B. Williams. RAO*: An algorithm for chance-constrained POMDP's. In \emph{AAAI}, pp. 3308--3314, 2016. \href{https://doi.org/10.1609/aaai.v30i1.10423}{doi:10.1609/aaai.v30i1.10423}.
+\bibitem{ho} Q. H. Ho et al. Recursively-constrained partially observable Markov decision processes. In \emph{UAI}, PMLR 244:1658--1680, 2024.
+\bibitem{uct} M. Kure\v{c}ka et al. Threshold UCT: Cost-constrained Monte Carlo tree search with Pareto curves. arXiv:2412.13962.
+\bibitem{walraven} E. Walraven and M. T. J. Spaan. Column generation algorithms for constrained POMDPs. \emph{Journal of Artificial Intelligence Research}, 62:489--533, 2018. \url{https://doi.org/10.1613/jair.1.11216}.
+\bibitem{cassandra1997} A. R. Cassandra, M. L. Littman, and N. L. Zhang. Incremental pruning: A simple, fast, exact method for partially observable Markov decision processes. In \emph{Proceedings of UAI}, pp. 54--61, 1997.
+\bibitem{memarzadeh2016voi} M. Memarzadeh and M. Pozzi. Value of information in sequential decision making: Component inspection, permanent monitoring and system-level scheduling. \emph{Reliability Engineering \& System Safety}, 152:137--151, 2016. \href{https://doi.org/10.1016/j.ress.2016.05.014}{doi:10.1016/j.ress.2016.05.014}.
+\bibitem{zhu2025llmsched} B. Zhu, C. Chen, X. Fan, and Y. Zhu. LLMSched: Uncertainty-aware workload scheduling for compound LLM applications. In \emph{2025 IEEE 45th International Conference on Distributed Computing Systems (ICDCS)}, pp. 527--537, 2025. \href{https://doi.org/10.1109/ICDCS63083.2025.00058}{doi:10.1109/ICDCS63083.2025.00058}.
+\bibitem{kwon2023pagedattention} W. Kwon et al. Efficient memory management for large language model serving with PagedAttention. In \emph{Proceedings of SOSP}, pp. 611--626, 2023. \href{https://doi.org/10.1145/3600006.3613165}{doi:10.1145/3600006.3613165}.
 \bibitem{vote} D. Berend and A. Kontorovich. A finite sample analysis of the naive Bayes classifier. \emph{Journal of Machine Learning Research}, 16:1519--1545, 2015.
+\bibitem{ball} R. D. Shachter. Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). arXiv:1301.7412.
+\bibitem{azure} Microsoft Azure. Azure Public Dataset. Azure LLM inference traces. \url{https://github.com/Azure/AzurePublicDataset}.
 \bibitem{mlperf} MLCommons. MLPerf Inference, Llama 3.1 8B benchmark documentation. \url{https://docs.mlcommons.org/inference/benchmarks/language/llama3_1-8b/}.
 \bibitem{prices} Google Cloud. GPU pricing. \url{https://cloud.google.com/products/compute/gpus-pricing}.
-\bibitem{makur} A. Makur and J. Singh. Doeblin coefficients and related measures. \href{https://arxiv.org/abs/2309.08475}{arXiv:2309.08475}, 2024 revision.
-\bibitem{butter} R. Butterworth. Some reliability fault-testing models. \emph{Operations Research}, 20(2):335--343, 1972. \href{https://doi.org/10.1287/opre.20.2.335}{doi:10.1287/opre.20.2.335}.
-\bibitem{blau} R. A. Blau. Stochastic programming and decision analysis: An apparent dilemma. \emph{Management Science}, 21(3), 1974.
-\bibitem{chen} X. Chen, A. Guntuboyina, and Y. Zhang. On Bayes risk lower bounds. \emph{Journal of Machine Learning Research}, 17(218):1--58, 2016. \url{https://jmlr.org/papers/v17/16-185.html}
 \end{thebibliography}\endgroup
 \clearpage
 \appendix
@@ -315,7 +352,7 @@ Consider the support of the prior. A deployment's failure set contains exactly t
 \paragraph{Simulation argument for Proposition~\ref{prop:order}.}
 Let the informative qualities be $q_1\ge\cdots\ge q_t\ge1/2$ and take $h=\min(d,t)$. Conditional on the side, the likelihood of each informative answer is constant over latent states on that side. Conditional independence given state thus factors the joint law of informative answers away from the nuisance readings on each side. The implementation checks equality of the \emph{joint distribution of nuisance kernel columns} between sides. This implies equality of the joint nuisance answer laws by averaging their product kernels. Merely comparing marginal output probabilities is insufficient.
 
-Generate one nuisance answer vector in advance from this common law. To simulate an informative request with accuracy $q$, take the smallest unused $q'\ge q$ among the first $h$. If $q'>1/2$, flip its answer independently with probability $(q'-q)/(2q'-1)$. The resulting accuracy is $q'(1-\delta)+(1-q')\delta=q$. If $q'=1/2$, no flip is needed. Every realized sequence has a feasible matching into the top $h$ by sorting its requested qualities. The online greedy assignment also succeeds. At each step, take any feasible matching of the realized suffix. If the weakest adequate reading is unused, move the current request to it. If it serves another request, swap the two assignments. The reading displaced from the current request is at least as accurate and hence sufficient for the other request. Induction establishes the claim without knowledge of later requests. Since the assignment depends only on past simulated answers and the current request, unused readings remain independent conditional on the side. The simulation therefore reproduces every adaptive transcript on the conflict states.
+Generate one nuisance answer vector in advance from this common law. To simulate an informative request with accuracy $q$, take the smallest unused $q'\ge q$ among the first $h$. If $q'>1/2$, flip its answer independently with probability $\eta=(q'-q)/(2q'-1)$. The resulting accuracy is $q'(1-\eta)+(1-q')\eta=q$. If $q'=1/2$, no flip is needed. Every realized sequence has a feasible matching into the top $h$ by sorting its requested qualities. The online greedy assignment also succeeds. At each step, take any feasible matching of the realized suffix. If the weakest adequate reading is unused, move the current request to it. If it serves another request, swap the two assignments. The reading displaced from the current request is at least as accurate and hence sufficient for the other request. Induction establishes the claim without knowledge of later requests. Since the assignment depends only on past simulated answers and the current request, unused readings remain independent conditional on the side. The simulation therefore reproduces every adaptive transcript on the conflict states.
 
 Outside the conflict the choice between the two schedules has constant loss within a state. Consequently only decisions on the conflict sides contribute to excess risk. For answer vector $y$, choosing the schedule that fails on the less likely side incurs unconditional mass $\min(lP_L(y),rP_R(y))$. This rule realizes the lower bound by acquiring the top $h$ directly. The procedure never assumes that these are the cheapest readings or that a deployable controller sees the side. It applies at a posterior after recomputing the support, masses and kernel assumptions.
 
@@ -354,14 +391,14 @@ Fix a tree, a group and all potential outcomes except $Y_s$. Within the group th
 \end{proof}
 
 \subsection{When observations help}
-A common risk minimizer makes $J_d$ constant. More generally, let $a_0$ minimize prior expected risk. The value of all measurements equals the sum over complete answer vectors of their probabilities times the conditional excess risk of $a_0$ over the best response. All terms are nonnegative. Hence strict risk improvement is possible exactly when $a_0$ is strictly suboptimal for some positive-probability complete answer. The condition is independent of tie-breaking among prior minimizers. The full-answer minimum exceeding $\epsilon$ is necessary and sufficient for infeasibility under any depth.
+A common risk minimizer makes $J_d$ constant. More generally, let $a_0$ minimize prior expected risk. The value of all measurements equals the sum over complete answer vectors of their probabilities times the conditional excess risk of $a_0$ over the best response. All terms are nonnegative. Hence strict risk improvement is possible exactly when $a_0$ is strictly suboptimal for some positive-probability complete answer. The condition is independent of tie-breaking among prior minimizers. No depth suffices exactly when the full-answer minimum exceeds $\epsilon$.
 
 A Blackwell improvement of a channel at unchanged fee cannot increase $J_d$ or $V_d$ if its original answer can be simulated with private noise and the conditional law of all other answers is preserved. A larger action set with unchanged old outcomes also cannot raise either minimum. These statements compare nested experiments and nested capacities. Neither implies that the \emph{difference} between no information and full information increases with capacity. In the two-site symmetric conflict, increasing the probability that both sites are degraded simultaneously increases unavoidable risk while shrinking the disagreement mass. A different dependence structure may make a formerly irrelevant sensor predictive.
 
 \paragraph{Counterexamples.}
 For independent fair bits and two actions predicting their parity, take violation to be a wrong prediction. Then $J_0=J_1=1/2$ and $J_2=0$. The two bit sensors each have identical marginal distributions on the parity classes, but their joint law identifies the class. For a separate cost example, let both actions have zero risk and misclassification cost one in a binary fair state. A perfect reading costs 0.1. Here $d^*=0$ but $V_0=0.5$ and $V_1=0.1$. Finally, a safe action with $(r,c)=(0,2)$ and a risky one with $(1,0)$ at budget 0.5 yield optimum cost one by randomization. Discarding every individually infeasible column would double that cost.
 
-\section{Solver specification and comparison policies}
+\section{Solver specification and comparison policies}\label{app:solver}
 \paragraph{Master calculation.}
 For a fixed finite pool, the achievable risk--cost set is its convex hull. Dominated points can be discarded since the constraint is an upper bound. Let $(r_1,c_1),(r_2,c_2)$ be adjacent lower-chain vertices with $r_1\le\epsilon<r_2$. The lottery weight on the second is $(\epsilon-r_1)/(r_2-r_1)$. The price $(c_1-c_2)/(r_2-r_1)$ supports this edge. When a cheapest vertex is feasible we take it and price zero. This also covers a one-point pool. Initialization supplies a floor and any available witness. Only completed pricing passes update the interval. A positive pricing improvement can leave the immediate incumbent unchanged at a kink but still adds a missing column.
 
@@ -385,20 +422,23 @@ The clock includes preprocessing. Checks at recursive entries and between passes
 
 \clearpage
 \section{Experimental design, provenance and controls}\label{app:design}
+\paragraph{Deployment parameters.}
+Private and public sites have respective speeds $(1,2)$ work units/s, activation charges $(0.05,0.30)$ and busy prices $(0.2,0.7)$ per second. Each late workflow incurs a penalty of 2. A remote edge carries 0.2 units at price 0.1 per unit and takes $0.1+0.2/\beta$ seconds at bandwidth $\beta=0.5$ normally or $0.125$ under degradation. Site degradation halves speed. Each site degrades with probability $p_c$. With correlation $\rho$, both degrade with probability $p_c^2+\rho p_c(1-p_c)$. Network degradation has independent probability $p_n$.
+
 \paragraph{Sampling.}
 Two workflows arrive simultaneously. Four tasks give 16 routes. The two chains have six topological interleavings, while independent tasks have 24 permutations. Jobs are nonpreemptive. Each used site reserves one or two slots at 0.2 per slot. Transfer time is additive on precedence edges without a link queue. A single shared reading affects both workflows. The posterior is recomputed only from purchased readings.
 
-Development used 48 exposed synthetic cases. The pilot lacked the free-order shortcut and early perfect-state infeasibility test. Validation used 12 draws (seed 7201). The 64 draws (7202) followed local protocol and source lock \texttt{88f92b3}. Use that revision for historical FG-01 timing. Later controls are exploratory. Draws are independent within the following generator. Choose independent tasks or chains and deadline 1.25 or 2.5 with equal probabilities. Draw $p_c,p_n$ uniformly on integer hundredths from 0.10 to 0.30 and $\rho$ from 0 to 0.50. Choose $\epsilon$ uniformly from $0,0.025,0.05,0.075,0.10,0.15,0.20,0.30$ and common fee from $0,0.05,0.20,1$. At each quality tier probe private compute, public compute and network. Both answers have symmetric error. All laws and prices are supplied equally to every solver.
+Development used 48 exposed synthetic cases. The pilot lacked the free-order shortcut and early perfect-state infeasibility test. Validation used 12 draws (seed 7201). The 64 draws (7202) followed local protocol and source lock \texttt{88f92b3}. Use that revision for historical FG-01 timing and \texttt{8b075f1} for subsequent controls. Later controls are exploratory. Draws are independent within the following generator. Choose independent tasks or chains and deadline 1.25 or 2.5 with equal probabilities. Draw $p_c,p_n$ uniformly on integer hundredths from 0.10 to 0.30 and $\rho$ from 0 to 0.50. Choose $\epsilon$ uniformly from $0,0.025,0.05,0.075,0.10,0.15,0.20,0.30$ and common fee from $0,0.05,0.20,1$. At each quality tier probe private compute, public compute and network. Errors are symmetric. All laws and prices are supplied equally to every solver.
 
 \begin{table}[ht]
 \centering\small
 \caption{Parameter provenance and limits on transfer. No monetary conversion is applied.}
 \begin{tabularx}{\linewidth}{lX}
 \toprule
-Evidence class & Use and missing compatibility information\\
+Evidence class & Role in the evaluation\\
 \midrule
 Measured here & Wall time and Python allocations on an Intel N100 CPU, Linux, Python 3.14. No local accelerator measurements.\\
-Trace-derived & Azure traces \cite{azure} describe invocations and token counts. They lack matched DAG schedules, counterfactual resource assignments and sensor likelihoods. No trace parameter enters the model.\\
+Workload traces & Azure traces \cite{azure} describe invocations and token counts. They lack matched DAG schedules, counterfactual resource assignments and sensor likelihoods. No trace parameter enters the model.\\
 Serving benchmarks & MLPerf Llama 3.1 8B documentation \cite{mlperf} distinguishes server configurations. The abstract slots lack a matching model revision, quality, precision, GPU, engine, length distribution, offered load and latency target. Throughput is not imported.\\
 Published prices & Google Cloud \cite{prices} distinguishes GPU and machine configurations and purchase modes. No matched rental, utilization or billing interval is available. No provider price is used.\\
 Synthetic & Task work, edges, speed, slots, activation, rental, incremental service charge, deadline, penalty, link, priors, fees and kernels are scenario assumptions.\\
@@ -408,12 +448,12 @@ Model-derived & Completion, operating expenditure, violation indicators, optimal
 \end{table}
 
 \paragraph{Baseline semantics.}
-The frontier alternatives use the same stopping and one-use semantics. They convexify partial sums, which is valid since a product of lotteries represents a sum of convex combinations and marginals give the converse. The root and adaptive frontier controls additionally check for an action attaining the risk minimum in every positive-prior state. If the least expected cost of such a stop minus the expected statewise minimum cost fits within the probe fee, that stop dominates buying this probe next. A depth cap limits every path, including paths in low-probability lottery components. The fixed-set comparison on validation selects the cheapest feasible result among all 64 forced subsets with contingent deployments, without mixing across subsets. Of nine mutually feasible cases the unrestricted solver strictly improved one.
+The unrestricted frontier uses action dominance. Static CBRIA adds the block and individual probe tests of Appendix~\ref{app:screen}. They convexify partial sums, which is valid since a product of lotteries represents a sum of convex combinations and marginals give the converse. Root-only and adaptive CBRIA also test for a common safest schedule at the root or at every history, respectively. If the least expected cost of such a stop minus the expected statewise minimum cost fits within the probe fee, that stop dominates buying this probe next. A depth cap limits every path, including paths in low-probability lottery components. The fixed-set comparison on validation selects the cheapest feasible result among all 64 forced subsets with contingent deployments, without mixing across subsets. Of nine mutually feasible cases the unrestricted solver strictly improved one.
 
-An optimized one-probe lottery bounds the cost of any feasible one-step greedy, random or uncertainty-guided rule from below. The original recurrent RBRP at horizon one has this inspection restriction. Longer horizons observe execution outcomes and would change the information model. No performance ranking against recurrent RBRP, approximate Monte Carlo planning or unrestricted greedy sequential policies is claimed. The exact full-depth price control is a finite-table implementation of the column-generation principle, not a reproduction of an external software package.
+An optimal one-probe lottery bounds the cost of any feasible one-step greedy or random policy from below. Full-depth pricing uses the same master without the fee suffix test. Direct pricing retains that test. Recurrent policies observing execution outcomes have a different information model.
 
 \clearpage
-\section{Computational ablations and statistical checks}
+\section{Computational ablations and statistical checks}\label{app:timing}
 \begin{table}[ht]
 \centering\small
 \caption{Locked ablations. Times sum over 64 cases in milliseconds. Nodes count scalar cache misses over all passes, including cutoff leaves and excluding the separate risk witness. Cuts count skipped first choices. All variants preserve the tested optimum.}
@@ -456,10 +496,10 @@ Fee & Cases & Root & Enhanced Root & Direct & FG\\
 The registered comparison used shuffled order (7203) and one wall measurement per method per draw. We resampled the 64 paired differences 10,000 times (7204), reporting the 250th and 9,750th ordered means. The median paired saving was 1.37 ms. This interval reflects variation over generator draws and timing noise, without independent machine replication. Economic differences use common feasible cases at $10^{-8}$ tolerance. Replayed risk tolerance is $10^{-9}$. Conditional subgroups, challenge rounds and perturbations are descriptive.
 
 \clearpage
-\section{Scale, sensitivity and failure analysis}
+\section{Scale, sensitivity and failure analysis}\label{app:scale}
 \begin{table}[ht]
 \centering\small
-\caption{Exploratory scale cases. Times in ms, including the 1 s cooperative limit for each FG and direct pricing call. A and B are two previously examined tight independent cases. C is a chain case. Stars indicate bounded incumbents. At three and four probes both A and B are infeasible.}
+\caption{Exploratory scale cases. Times in ms, including the 1 s cooperative limit for each FG and direct pricing call. A and B have independent tasks with a 1.25 s deadline. C has two chains. Stars indicate unfinished solves with bounded incumbents. At three and four probes both A and B are infeasible.}
 \begin{tabular}{rrrrrrr}
 \toprule
 Probes & A FG & A Direct & B FG & B Direct & C FG & C Direct\\
@@ -473,20 +513,20 @@ Probes & A FG & A Direct & B FG & B Direct & C FG & C Direct\\
 \bottomrule
 \end{tabular}
 \end{table}
-The three-factor quality tiers are 0.60, 0.75, 0.90 and 0.80 in that order, truncated at the indicated count. The experiments therefore vary both quality and quantity. C uses $(p_c,\rho,p_n)=(0.1,0,0.1)$, deadline 2.5, budget 0.10 and fee 0.05. Both unfinished FG calls returned $[1.4569,1.491964]$, a width of 0.035064 units. Search without memoization also hit the limit on C at six probes. A separate repeat of the three 0.60 channels reduced scalar nodes from 973 to 387 using symmetry across the three cases. In a separate validation tracing pass, average peak Python allocations including replay were 216.8 KiB for FG, 335.5 for root, 322.5 for full-depth pricing and 130.2 for depth three. This excludes shared tables and process overhead.
+The three-factor accuracy tiers are 0.60, 0.75, 0.90 and 0.80 in that order, truncated at the indicated count. The experiments therefore vary both quality and quantity. C uses $(p_c,\rho,p_n)=(0.1,0,0.1)$, deadline 2.5, budget 0.10 and fee 0.05. Both unfinished FG calls returned $[1.4569,1.491964]$, a width of 0.035064 units. Search without memoization also hit the limit on C at six probes. When the three 0.60 channels were repeated, symmetry reduction lowered the total scalar node count from 973 to 387 across the three cases. In a separate validation tracing pass, average peak Python allocations including replay were 216.8 KiB for FG, 335.5 for root, 322.5 for full-depth pricing and 130.2 for depth three. This excludes shared tables and process overhead.
 
 \paragraph{Resource and signal scaling.}
-Adding a third two-task chain to C with two slots per site raised the table from 360 schedules (80 distinct profiles) to 22,680 (420). Table construction increased from 39.4 to 3,310.5 ms, compared with 61.1 ms for the three-chain FG solve. One slot per site made three chains infeasible. At two chains the second available slot lowered optimal cost from 2.1260 to 1.6933. The first exploratory run stopped at the original four-task guard. A six-task opt-in enabled the complete rerun without changing the default.
+Adding a third two-task chain to C with two slots per site raised the table from 360 schedules (80 distinct profiles) to 22,680 (420). Table construction increased from 39.4 to 3,310.5 ms, compared with 61.1 ms for the three-chain FG solve. One slot per site made three chains infeasible. At two chains the second available slot lowered optimal cost from 2.1260 to 1.6933. The first attempt stopped at the four-task guard. The completed run explicitly allowed six tasks.
 
-The depth calculation alone also admits larger informative panels. On the locked conflict in Figure~\ref{fig:depth}, repeating two private/public quality pairs yields minimum risks of 0.14756, 0.13161, 0.12323, 0.11823 and 0.11507 at 4, 8, 12, 16 and 20 readings. The last curve took 18.1 ms. These are independent conditional repetitions. No unrestricted cost claim is made for 20 sensors.
+The depth calculation alone also admits larger informative panels. For case 55 in Figure~\ref{fig:depth}a, repeating two private/public quality pairs yields minimum risks of 0.14756, 0.13161, 0.12323, 0.11823 and 0.11507 at 4, 8, 12, 16 and 20 readings. The last curve took 18.1 ms. Repeated answers are independent given the state. No unrestricted cost claim is made for 20 sensors.
 
 \paragraph{Perturbing the depth requirement.}
 The parameter tuple $(p_c,\rho,p_n,\epsilon,k)$ for A is $(.15,.22,.30,.10,.09)$. For B it is $(.29,.18,.11,.20,.75)$. Depth-two risks of 0.100275 and 0.205581 fall to 0.09281625 and 0.19291815 at depth three. In each case we separately vary $p_c$ by $\pm0.01$, $\rho$ by $\pm0.05$, deadline, speeds and bandwidth by $\pm5\%$, accuracy by $\pm0.02$ and budget by $\pm0.005$. Ten of fourteen one-coordinate changes per case retain depth three. Four in A and two in B require only one probe. Higher degradation or lower accuracy makes B infeasible. Bandwidth has no effect in these two edgeless graphs. These ranges are diagnostic, without a measured probability model for estimation error.
 
 \clearpage
-\section{Reproduction and verification}
+\section{Reproduction and verification}\label{app:reproduce}
 \paragraph{Coverage of the risk grid.}
-The eight service limits were sampled before opening the locked outcomes. A varying risk budget is paired with the same model within each comparison. Comparisons across rows below are descriptive because the other inputs also vary. The structural reduction and fee inequality were developed after this evaluation. They are separate from the registered solver test.
+The eight service limits were sampled before opening the locked outcomes. A varying risk budget is paired with the same model within each comparison. Comparisons across rows below are descriptive because the other inputs also vary. The structural reduction and fee inequality were derived after this evaluation.
 
 \begin{table}[h]
 \centering
@@ -508,14 +548,14 @@ Budget & Draws & Depth 0 & Depth 3 & Infeasible\\
 \end{table}
 
 \paragraph{How to reproduce the comparisons.}
-Use Linux, Python 3.14, the repository dependencies, Matplotlib, pytest and a TeX installation with latexmk. The scripts write exclusively to new output files. The first commands regenerate the figures from archived data. The remaining commands provide independent reruns to a temporary directory. The challenge and depth scripts read the archived locked cases to preserve the original pairing. The pilot is historical and used an earlier variant. Timings, traced allocations and the last completed step under timeouts vary by machine.
+From the repository root use Linux, Python 3.14, project dependencies, Matplotlib, pytest and latexmk. The plotting script reads archived data only. Solver commands below document replication into new files. Challenge and depth scripts read the original locked rows to preserve pairing. Timings, allocations and interruption points vary by machine.
 \begingroup\small
 \begin{verbatim}
 export PYTHONPATH=src
 out=$(mktemp -d)
 export MPLCONFIGDIR="$out/mpl"
 python -m pytest -q
-python scripts/summarize_fg01.py
+python manuscripts/extended/figures/publication.py
 (cd manuscripts/extended && latexmk -pdf -halt-on-error extended-paper.tex)
 python scripts/run_fg01.py validation "$out/validation.jsonl"
 timeout 360 python scripts/run_fg01.py confirm "$out/confirm.jsonl"
@@ -529,10 +569,9 @@ timeout 180 python scripts/integer_fg01.py "$out/integer.jsonl"
 \paragraph{Checking the guarantees.}
 Separate regression cases cover a lottery that needs an individually infeasible tree, time limits with unresolved feasibility, parity, asymmetric prior masses, free measurements and dependent nuisance signals. On 100 random four-state tables, seven solver variants are checked against exhaustive frontier optimization with independently evaluated trees. For finite reference values the locked harness checks each recorded interval against the unrestricted reference and replays final policies by outcome. An exact-mass depth recursion checks service feasibility without using the pricing solver. These checks cannot validate an erroneous shared schedule table, and floating-point agreement is not a substitute for the exact-arithmetic proofs.
 
-\paragraph{Independent arithmetic checks.}
-Forty random four-state tables (seed 9101) exercise scalar and risk bounds against direct recursion. For 25 two-state erasure families (seed 9103), exhaustive lists with contingent terminal actions reproduce the relaxed hull. To rerun with the environment and temporary directory above,
+\paragraph{Separate arithmetic checks.}
+Forty random four-state tables (seed 9101) exercise scalar and risk bounds against direct recursion. For 25 two-state erasure families (seed 9103), exhaustive lists with contingent terminal actions reproduce the relaxed hull. The following commands use the temporary directory defined above.
 \begin{verbatim}
-python scripts/plot_theory01.py
 timeout 240 python scripts/theory01.py "$out/paired.jsonl"
 python scripts/summarize_theory01.py "$out/paired.jsonl"
 python scripts/theory02.py "$out/prices.jsonl"
@@ -541,34 +580,34 @@ python scripts/theory02.py "$out/prices.jsonl"
 
 \clearpage
 \section{From prefix costs to shared service budgets}\label{app:hull}
-\begin{proposition}[Relaxed randomized frontier]
-Let $A$ be the convex hull of the $(\E R_a,\E C_a)$ of immediate schedules. Let $D=\sum_z b_z\,\mathrm{conv}\{(R_a(z),C_a(z)):a\in\A\}$, a weighted Minkowski sum. At the root the lower cost boundary under a risk cap of the erasure experiment equals that of
+\paragraph{Supporting the envelope (Proposition~\ref{prop:env}).}
+At the root take $b=p$. Let $A$ be the convex hull of the $(\E_p R_a,\E_p C_a)$ of immediate schedules. Let $D=\sum_z b_z\,\mathrm{conv}\{(R_a(z),C_a(z)):a\in\A\}$, a weighted Minkowski sum. At the root the lower cost boundary under a risk cap of the erasure experiment equals that of
 \[
  \mathrm{conv}\bigcup_j\big[(0,K_j)+P_j A+(1-P_j)D\big].
 \]
 Consequently no larger universal lower bound at any budget is possible given just the table, prior, fees and overlaps if output alphabets are unrestricted.
-\end{proposition}
+
 \begin{proof}
 Each set describes achievable relaxed pairs. Purchase until first revelation or end of prefix, dispatching by state after revelation and blindly otherwise. The revelation event is independent of the state. Private randomness implements each convex combination. For every $\lambda\ge0$ the minimum of cost plus priced risk over the displayed hull equals \eqref{eq:prefix}. This is also the optimum over all relaxed policies by Proposition~\ref{prop:prefix}. For any finite randomized policy set the feasible value equals the maximum over nonnegative prices of the minimal scalar score minus $\lambda\epsilon$. Indeed the cheapest point either qualifies at price zero or the crossing edge of the lower chain provides a supporting slope $-\lambda$. At the minimum attainable risk use a sufficiently steep finite supporting line. A smaller budget gives unbounded dual value as $\lambda$ grows. Thus the capped values agree everywhere. Literal erasures attain the relaxed curve, proving sharpness in this class.
 \end{proof}
 
 \paragraph{Computing the curve.}
-For binary risks each state's efficient chain has at most one edge. Walk from safest to cheapest by merging edges of $A$ and the state chains in descending order of supporting price. Between successive prices each component optimizer is fixed. Tied edges can be traversed individually on the same supporting line. Scale the resulting pairs for each prefix and hull the union. With $a$ schedules and $n$ states this yields at most $(m+1)(a+n)$ candidates. After $O(na+nm+a\log a+n\log n+m\log m)$ preprocessing for binary reports, sorting these candidates dominates the remaining work. This polynomial calculation bounds a problem with an explicit table. Building the table may itself require exponential work.
+For binary risks each state's efficient chain has at most one edge. Walk from safest to cheapest by merging edges of $A$ and the state chains in descending order of supporting price. Between successive prices each component optimizer is fixed. Tied edges can be traversed individually on the same supporting line. Scale the resulting pairs for each prefix and hull the union. With $a=|\A|$ schedules and $n=|\Z|$ states this yields at most $(m+1)(a+n)$ candidates. After $O(na+nm+a\log a+n\log n+m\log m)$ preprocessing for binary reports, sorting these candidates dominates the remaining work. This polynomial calculation bounds a problem with an explicit table. Building the table may itself require exponential work.
 
 \paragraph{Inspection expenditure.}
-Set all operating costs to zero. With $g_R=J_0-f_R>0$, the lower chain interpolates $(f_R+P_jg_R,K_j)$. The marginal fee per unit risk reduction is $k_j/(\delta_j g_R)$ whenever $P_{j-1}>0$. These ratios are ordered. Every feasible real policy must spend at least this amount in expectation as read from the interpolated curve. When $g_R=0$ the budget is either impossible or met without probes. The full relaxed lower bound dominates the sum of this fee floor and the free perfect-information constrained operating value, since any feasible relaxed policy pays at least each component minimum.
+Set all operating costs to zero. With $g_R=J_0-f_R>0$, the lower chain interpolates $(f_R+P_jg_R,K_j)$. The marginal fee per unit risk reduction is $k_j/(\delta_j g_R)$ whenever $P_{j-1}>0$. These ratios are ordered. At budget $\epsilon$, the minimum fee on this chain at risk at most $\epsilon$ bounds expected real spending below. When $g_R=0$ the budget is either impossible or met without probes. The full relaxed lower bound dominates the sum of this fee floor and the free perfect-information constrained operating value, since any feasible relaxed policy pays at least each component minimum.
 
 \paragraph{Depth and resource partitions.}
 A hard cap on purchases can skip cheap low-yield tests. With initial excess $g=1$ and $(\delta,k)=(0.1,0.01),(0.9,0.2)$, the second alone achieves 0.3 versus 0.91 for the first. Optimize a sorted subsequence by
 $H_{i,d}=\min\{H_{i+1,d},k_i+\tau_i H_{i+1,d-1}\}$ with terminal or zero-depth value $g$. Sorting follows from the exchange proof. This takes $O(md)$ after sorting. At a computational cutoff use the unrestricted bound, since deeper policies remain admissible. Revealing a resource partition for free before applying either bound also relaxes the problem. Average cell bounds at a common price and take the maximum over partitions, including no split. Revealing more can loosen this bound through the resulting change in stop cost.
 
-\clearpage
-\section{Certificate replay and counterexamples}\label{app:replay}
-\paragraph{Feasibility without operating savings.}
-Two unit-cost schedules fail on opposite values of a fair bit. A probe of accuracy $q>1/2$ lowers risk to $1-q$. If a fraction $x$ of cases are probed, minimum risk is $1/2-x(q-1/2)$. The minimum cost for $\epsilon\ge1-q$ is $1+k\max\{0,(1/2-\epsilon)/(q-1/2)\}$. At $q=3/4$, $k=0.1$, $\epsilon=3/8$, randomizing costs 1.05 versus 1.10 deterministically. At or above risk budget $1/2$ there are no savings.
-
 \paragraph{A dependence trap.}
 For independent fair bits $X,N$ predict $X$ at unit error cost. Measuring $N$ costs 0.01. The unsplit scalar bound is 0.01. Revealing $N$ for free makes the sensor constant in each cell and certifies 0.5. Revealing $X$ instead gives zero. Add a second 0.01 probe of $X$ xor $N$. Together they achieve 0.02, despite both being useless alone. Dropping $N$ from the state and assuming independent readings given $X$ would falsely certify 0.5. Thus even states with identical schedule outcomes may encode indispensable signal dependence.
+
+\clearpage
+\section{Certificate quality and stopping decisions}\label{app:replay}
+\paragraph{Feasibility without operating savings.}
+Two unit-cost schedules fail on opposite values of a fair bit. A probe of accuracy $q>1/2$ lowers risk to $1-q$. If a fraction $x$ of cases are probed, minimum risk is $1/2-x(q-1/2)$. The minimum cost for $\epsilon\ge1-q$ is $1+k\max\{0,(1/2-\epsilon)/(q-1/2)\}$. At $q=3/4$, $k=0.1$, $\epsilon=3/8$, randomizing costs 1.05 versus 1.10 deterministically. At or above risk budget $1/2$ there are no savings.
 
 \begin{table}[h]
 \centering
@@ -589,10 +628,12 @@ We shuffled the three methods within each round (seed 9102, two seconds per solv
 
 The depth audit takes the maximum lower bound over the unsplit table and three splits by a single degradation bit. Its upper bound uses the first $d$ probes ordered by decreasing $\delta_i$ with input-order ties and optimal risk dispatch. This certifies depth zero in 40 cases. Cell bounds improve 60 of 448 lower entries but leave two impossible cases unresolved. In draw 55 the resulting interval $[2,4]$ brackets the exact minimum depth three. At budget 0.15 the fee floor is $125/114$ against 1.73361 spent by the optimal policy. Total cost is bounded below by 3.70868 against 4.40681 achieved. The offline four-way audit including fixed-order evaluation took a median 214 ms, too expensive for routine use here.
 
+\paragraph{Time budgets.}
+Figure~\ref{fig:time} distinguishes an available policy from a completed proof. A frontier method that returns only its final result receives no credit for intermediate incumbents.
 \begin{figure}[ht]
-\centering
-\includegraphics[width=.85\linewidth]{figures/overlap.pdf}
-\caption{Left, the lower bound in draw 55 excludes depth one but cannot exclude two. Right, gaps in synthetic cost units to the optimum for 41 feasible cases. Points below the dotted diagonal favor the prefix bound. Coincident cases overlap.}
+\centering\includegraphics[width=.94\linewidth]{figures/publication_anytime.pdf}
+\caption{Locked solver traces at wall-time budgets, excluding table generation. (a) Feasible policies available, including intermediate incumbents. (b) Completed unrestricted decisions, including infeasibility proofs. Depth three gives no general unrestricted certificate.}
+\label{fig:time}
 \end{figure}
 \clearpage
 \section{Adversarial validation on exposed instances}\label{app:review}
@@ -601,34 +642,30 @@ We rebuilt the tables for all 64 draws and checked the generated parameters agai
 
 All 448 depth risks agreed within $10^{-12}$. Every stored finite cost agreed at its own depth within $10^{-8}$. We also evaluated the revised original and overlap pricing lotteries recursively, multiplying each reached branch by its exact conditional likelihood. Both returned exact optimum cost and obeyed the rational service budget on every feasible case. For both, the other 23 cases were infeasible in the reference. No audit solve timed out. Cost and violation entries inherit the simulator's floating-point scheduling decisions.
 
-\paragraph{Numerical correction.}
-In the earlier code, a floating 0.1 and the exact fraction representing its binary expansion compared equal during dominance checks. Under the solver's subsequent decimal conversion the float becomes $1/10$, strictly cheaper. This could discard the true minimizing action in a mixed-type input. The revised code aligns comparisons before reductions and checks kernel normalization before deletion. Archived costs use homogeneous floats. Historical timings describe the original implementation.
+\paragraph{Numerical precision.}
+The original dominance check equated the floating-point number 0.1 with the exact fraction representing its binary expansion. Under the solver's subsequent decimal conversion the float becomes $1/10$, strictly cheaper. This could discard the true minimizing action in a mixed-type input. The revised code aligns comparisons before reductions and checks kernel normalization before deletion. Archived costs use homogeneous floats. Historical timings describe the original implementation.
 
 \begin{table}[h]
 \centering\small
-\caption{Post-selection replay on 64 cases. Each entry summarizes case medians over five shuffled rounds in milliseconds. Panel A uses internal solve times. Panel B uses a common external timer including policy replay. Comparisons are within panels.}
-\begin{tabular}{llrrrr}
+\caption{Exploratory solver wall times (ms) on 64 cases, excluding replay. Each case contributes the median of five runs. The last column counts paired wins over enhanced root. The separate fallback comparison in Table~\ref{tab:ctrl} includes replay.}
+\begin{tabular}{lrrrr}
 \toprule
-Panel & Method & Sum & Median & Maximum & Faster than enhanced root\\
+Method & Sum & Median & Maximum & Faster cases\\
 \midrule
-A & Enhanced root &342.83&1.88&39.64&---\\
-  & Original pricing rule &501.44&2.39&51.56&8\\
-  & Overlap pricing &482.79&2.18&55.45&12\\
-  & Direct pricing &540.50&2.60&85.96&6\\
-  & Depth three &288.99&3.04&10.77&24\\
-\midrule
-B & Enhanced root &341.18&1.74&38.93&---\\
-  & Overlap pricing &488.40&2.35&55.68&12\\
-  & Fee-dependent depth rule &191.01&2.84&9.22&34\\
+Enhanced root &342.83&1.88&39.64&---\\
+Original pricing rule &501.44&2.39&51.56&8\\
+Overlap pricing &482.79&2.18&55.45&12\\
+Direct pricing &540.50&2.60&85.96&6\\
+Depth three &288.99&3.04&10.77&24\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Why the simple rule works here.}
-Depth three loses eight free cases in A. In B, the rule delegates 17 free cases to enhanced root, rejects 16 paid cases by the perfect-risk floor, returns 30 depth-three solutions and calls enhanced root once after an empty result. It has the lowest aggregate time but the highest median in B. A smaller sum does not imply faster typical decisions. For a counterexample take four fair independent bits, unit loss for wrong parity, zero risk and fee 0.05 per exact bit. Every three-probe policy has error $1/2$ since at least one bit remains uniform. Immediate stopping costs 0.5 and prevents fallback. Buying all costs 0.2. Hence the empirical tie cannot justify pruning.
+Depth three loses eight free cases. In Table~\ref{tab:ctrl} the rule delegates 17 free cases to enhanced root, rejects 16 paid cases by the perfect-risk floor, returns 30 depth-three solutions and calls enhanced root once after an empty result. It has the lowest aggregate time but the highest median in B. A smaller sum does not imply faster typical decisions. For a counterexample take four fair independent bits, unit loss for wrong parity, zero risk and fee 0.05 per exact bit. Every three-probe policy has error $1/2$ since at least one bit remains uniform. Immediate stopping costs 0.5 and prevents fallback. Buying all costs 0.2. Hence the empirical tie cannot justify pruning.
 
 \paragraph{Reproduction.}
-Use the environment in Appendix G. Each batch has 180 CPU seconds and a 240-second shell limit. Seeds 9137 and 9138 determine timing order. The data were already examined so neither panel constitutes independent confirmation.
+Use the environment in Appendix~\ref{app:reproduce}. Each batch has 180 CPU seconds and a 240-second shell limit. Seeds 9137 and 9138 determine timing order for the solver comparison and the fallback comparison, respectively. Neither reanalysis constitutes independent confirmation.
 \begingroup\small
 \begin{verbatim}
 timeout 240 python scripts/review01.py audit "$out/exact.jsonl"
