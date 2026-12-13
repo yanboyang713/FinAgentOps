@@ -1,5 +1,9 @@
 # Iterative research log
 
+## 2026-12-12 — Certified screening
+
+Started at a56c3d4. Corrected a risk-boundary discrepancy before locking f1d9e1c. The 48-draw synthetic test confirmed objective agreement and rejected the three-probe CPU hypothesis. Repeated timing against symmetry isolated a smaller six-probe speed advantage. See CERTIFIED_SCREENING_RESEARCH_REPORT.md for artifacts, compute budgets, failed runs and internal review.
+
 ## 2026-12-12 — JOINT-OPP-01, joint capacity and information opportunity audit
 
 - **Start checkpoint/source state:** `3d515b618687113003445bce6097cc348be0f1d8`; dirty-at-run artifacts record source and config hashes. CPU-only; no GPU or cloud resources. Antigravity read-only review was attempted through the authorized wrapper against the current dirty source; it failed immediately on individual quota (review record `agy_JOINT-OPP-01_20261212T195129Z.md`). No repeated attempt or bypass; no independent AGY validation is claimed.

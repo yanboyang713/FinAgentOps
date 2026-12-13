@@ -1,5 +1,9 @@
 # FinAgentOps collaborative research task queue
 
+## 2026-12-12 — Certified screening
+
+Completed CERT-01 and CERT-02. Codex validated the randomized static solver and timing comparison and rebuilt the primary paper. External replication and matching workload telemetry remain open. Antigravity quota exhausted, no retries.
+
 Update ownership and status before starting work. “AGY” means Google Antigravity. A review does not itself validate a claim.
 
 ## Iteration budget policy
@@ -213,3 +217,5 @@ Before an iteration starts, its owner records a wall-clock cap, local CPU/runtim
 CERT-01 scaling validation uses the first cell per pattern/deadline at .85 accuracy and .05 fee, adding 0–3 conditionally independent network readouts of the same latent factor. Compare raw, dominance, singleton screen and joint network block. All grid rows retained. Primary metric paired solver CPU time after profile construction, secondary replayed total/risk and histories. No tuning or statistical sampling.
 
 CERT-01 lock after development. Codex owns runner, solver, tests, new cert01 outputs, paper and records. Scale3 adds exchangeable-probe caching as a strong control and after block fallback for k>3. Fresh synthetic validation of the locked block rule on 48 iid generator draws (Python seed 730921, runner fresh split), 300 CPU seconds per split. Primary hypotheses are equal feasibility and cost within 1e-8 versus raw and reduced aggregate CPU versus dominance. Report paired mean single minus block on mutually feasible draws with percentile bootstrap (10000 resamples seed 731), wins/ties/losses at 1e-8. No tuning. This checks interpolation only.
+
+CERT-02 exploratory timing audit. Lock 12 shuffled complete repeats (seed 730922) of scale3 at three and six sensors for dominance, symmetry, CBRIA, and block without symmetry. Test whether the single-pass improvement survives process clock noise, separate the fallback from the deletion itself. Collect garbage before each timed call, 180 CPU seconds, no fresh workload reuse or parameter selection. Codex owns timing script and cert02 output.

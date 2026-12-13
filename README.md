@@ -1,8 +1,12 @@
 # FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
+## 2026-12-12 — Certified screening
+
+The [current paper](manuscripts/extended/extended-paper.pdf) studies CBRIA, a screening algorithm for randomized, shared-chance placement of concurrent workflows. The new benchmark uses small synthetic DAGs. Screening preserved the tested optima but added CPU overhead on three probes. Six probes with repeated readings showed a 2.18× solver speedup over symmetry reduction. See the [research record and reproduction commands](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md).
+
 FinAgentOps is a research framework for cost-efficient AI agent orchestration under infrastructure uncertainty and costly information acquisition. Its objective is to minimize end-to-end expenditure over agent placement, inference placement/architecture, communication, and information actions subject to quality, resource, availability, and service constraints. “Cost-optimal” describes this objective; it does not imply that the current heuristics or the general problem have a global-optimality guarantee.
 
-The workload source is Open Agent Traces (OAT), a generated benchmark rather than production telemetry. Cloud prices, availability, link capacities, latency distributions, and failure penalties are modeled scenario inputs. CloudSim Plus contributes relative compute speed factors only; this repository does not claim production-cloud calibration or validation.
+The historical workload source is Open Agent Traces (OAT), a generated benchmark rather than production telemetry. Cloud prices, availability, link capacities, latency distributions, and failure penalties are modeled scenario inputs. CloudSim Plus contributes relative compute speed factors only; this repository does not claim production-cloud calibration or validation.
 
 ## Research objectives and questions
 

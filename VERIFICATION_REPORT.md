@@ -1,5 +1,9 @@
 # Repository restructure verification report
 
+## 2026-12-12 — Certified screening
+
+146 tests passed, including independent small-tree enumeration, 100 random tables, threshold, symmetry and counterexample checks. Compilation and diff checks passed. Raw and screened feasibility and costs agreed across 448 paired cases at 1e-8. Replayed risk was within 1e-9 of the budget or below. Both references agreed on development and fresh draws. All seven PDF pages were inspected after compilation. No TeX warnings remained. PDF SHA-256 77bedf7e5a7b1ad90440d19d519ab7f88342e89f4252b97faf88fc50d511fa8b. See research/CERTIFIED_SCREENING_RESEARCH_REPORT.md for commands, negative results and validation limits.
+
 ## Overnight research closeout (2026-12-12)
 
 - **Research baseline:** the prior validated checkpoint was `4e8bab4549a44468c016959d9d9a19d5be8be37c`. This closeout adds the preregistered post-hoc STAT-01 bootstrap analysis, evidence-aligned manuscript updates, and documentation. No GPU or paid cloud resources were used. The requested 10:00 EST deadline had elapsed when this environment resumed; work was limited to verification and closeout.

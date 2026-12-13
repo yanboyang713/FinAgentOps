@@ -1,5 +1,9 @@
 # Literature matrix (living; initial verified set)
 
+## 2026-12-12 — Certified screening
+
+[Bayes-ball](https://arxiv.org/abs/1301.7412) identifies graphical irrelevance. The CBRIA block rule instead checks the distribution of surviving profiles. [Semi-myopic sensing](https://arxiv.org/abs/0906.3149) studies restricted sensing plans. The conditional fee bound controls replacement across all trees. [Correlated Pandora](https://arxiv.org/abs/1911.01632) treats correlated search. [Threshold UCT](https://arxiv.org/abs/2412.13962) estimates constrained trade-offs online. Our finite convex search is an exact-arithmetic reference with an offline deletion step. Priority remains unresolved. [Azure traces](https://github.com/Azure/AzurePublicDataset) lack the joined counterfactual costs and measurement kernels for this evaluation. No serving calibration inferred.
+
 The current targeted pool contains 40 distinct academic research publications/preprints plus 9 dataset, software, benchmark, and provider-documentation records, spanning costly information acquisition, workflow placement, serving, and simulation. This is not yet a systematic review: comprehensive search, full-text screening, and claim-by-claim synthesis remain open. Only citations that directly support manuscript claims should be used.
 
 | Work / canonical record | Type | Problem, assumptions, method, guarantee/evaluation | Relationship and action |

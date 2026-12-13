@@ -1,5 +1,9 @@
 # FinAgentOps Algorithmic Research Roadmap
 
+## 2026-12-12 — Certified screening
+
+The static CBRIA implementation establishes a restricted reduction. Its most important open question is whether informative, nonexchangeable channels admit useful risk-preserving simulation bounds. Benchmark against action dominance and symmetry including preprocessing. Strong economic superiority remains unestablished.
+
 **Status (updated 2026-12-12 after sensor-subset decomposition):** JOINT-PROV-CHANCE-01 finds all-sensor net VOI positive versus no information in 128/288 deterministic and 130/288 randomized feasible cells; incremental gain over best single is 0.01147/0.00625 mean normalized units. JOINT-PROV-SUBSET-01 finds the compute pair explains nearly all randomized bundle value; adding network improves deterministic policies in 13/296 cases (mean 0.00170) and changes no randomized outcome beyond `4.44e-16`. This is a limited exact opportunity signal, not an algorithmic result. The study remains a tiny finite model (two sites/workflows, up to four tasks/eight worlds) with simultaneous arrivals, list scheduling, synthetic prices/risk/observation models, and no calibrated inference or independent workload source. It offers no novel scalable algorithm or measured cloud benefit. Prior RBRP still ties best-single on its evaluated OAT matrices. Antigravity review remains quota-blocked.
 
 ## 1. Target and current gap

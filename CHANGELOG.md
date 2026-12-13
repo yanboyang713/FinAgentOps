@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Certified screening
+
+Added CBRIA, exact-reference comparisons, locked synthetic replay, timing ablations and a reproducible vector figure. Replaced the active manuscript with a focused paper on screening. The earlier 22-page version remains at a56c3d4.
+
 ## 2026-12-12 — Exact synthetic priced-provisioning extension
 
 - Added an opt-in endogenous per-site slot decision to the finite joint-resource model, with per-episode rent separated from site activation, service, transfer, and deadline penalty costs. The default-off mode exactly reproduces all non-runtime outputs in the prior 384-cell JOINT-OPP run.

@@ -1,5 +1,9 @@
 # Research plan
 
+## 2026-12-12 — Certified screening
+
+The locked synthetic interpolation check is complete. Before generalizing, prioritize matched telemetry and a comparison against symmetry on distinct sensor families. A recurrent extension would need a bound on future belief changes. Avoid extending the one-episode certificate by assumption.
+
 ## Updated after JOINT-PROV-SUBSET-01 (2026-12-12)
 
 The exact synthetic screen includes optional one/two-slot provisioning at a synthetic per-episode rent. At rent 0.20 and shared epsilon 0.10, all-sensor net value versus no information is positive in 128/288 deterministic and 130/288 randomized feasible cells; incremental mean gain over best single is 0.01147/0.00625 units. An exact subset decomposition attributes nearly all root-randomized value to the two compute sensors; the network sensor adds a mean 0.00170 deterministic units in 13/296 cases and no randomized value beyond numerical tolerance. This is a limited conditional opportunity, not a safe screening rule or algorithmic contribution. The model still has two sites/four tasks/eight states, simultaneous arrivals, a finite list-schedule action class, synthetic penalties/rents/likelihoods, and no independent workloads. No novel scalable successor is established.

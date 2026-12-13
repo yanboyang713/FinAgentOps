@@ -67,10 +67,10 @@ def measure(data, method, memory=False):
         best = min(candidates,key=value)
         result = best[0],sum(x[1] for x in candidates),best[2],{}
     else:
-        mode = {'exchange':'dominance','single':'dominance','none':'dominance','block':'screen'}.get(method,method)
+        mode = {'exchange':'dominance','single':'dominance','none':'dominance','block_only':'screen','block':'screen'}.get(method,method)
         result = solve(p,c,r,s,EPS,mode=mode,limit={'single':1,'none':0}.get(method),
                        symmetry=len(s)>3 and method in ('exchange','block'),
-                       block=tuple(range(2,len(s))) if method=='block' else ())
+                       block=tuple(range(2,len(s))) if method in ('block','block_only') else ())
     elapsed = (time.process_time_ns()-start)/1e6
     peak = tracemalloc.get_traced_memory()[1] if memory else None
     if memory:

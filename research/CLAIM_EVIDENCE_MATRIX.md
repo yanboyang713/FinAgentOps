@@ -1,5 +1,9 @@
 # Claim–evidence matrix
 
+## 2026-12-12 — Certified screening
+
+Paper Propositions 1–2 give sufficient conditions for randomized one-episode deletion. See src/finagentops/simulation/cbria.py and tests/test_cbria.py. Table 1 uses results/cert01_dev2.jsonl. The 2/20/0 paired fresh result uses results/cert01_fresh.jsonl. Figure 1 and peak allocations use results/cert01_scale3.jsonl. Table 2 uses results/cert02.jsonl. scripts/summarize_cert01.py checks objective agreement and reproduces summaries. These synthetic results establish neither field performance nor novelty priority.
+
 ## Framework-level claim boundary (2026-12-11)
 
 The title *FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds* states the research objective. It is not a claim that the current code jointly optimizes inference architecture and agent placement, or that any current heuristic is globally optimal. Current validated evidence concerns the narrower link-inspection simulator and is tracked below. API/self-hosted/hybrid inference economics, joint compute/inference/network inspection, recurrent executions, and scalable guarantees are proposals until independently implemented and evaluated.

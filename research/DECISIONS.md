@@ -1,5 +1,9 @@
 # FinAgentOps research and collaboration decisions
 
+## 2026-12-12 — Certified screening
+
+Restrict CBRIA to static randomized inspection. Keep the original recurrent solver intact. Report the symmetry-aware control and include certificate overhead. Treat identical conditional kernels as exchangeable only with equal fees and conditional independence. Do not screen from observed standalone value.
+
 Durable choices are recorded here. New entries should include a date, rationale/evidence, alternatives considered, and consequences. This complements the evolving research plan and iteration log rather than copying them.
 
 ## D-034 — Freeze research evidence and transition to manuscript development (2026-12-11)
