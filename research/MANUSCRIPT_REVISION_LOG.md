@@ -111,3 +111,7 @@
 ## 2026-12-13 — Abstract refinement
 
 Integrated the proposed framing and verified 55.1% decrease in the mean lower-bound gap on the 41 feasible cases. Clarified the distinction between ideal probes and executable decisions. The PDF remains 9 + 1 + 10 pages.
+
+## 2026-12-13 · Introduction
+
+Focused the three contributions on envelope sharpness, interruption after feasibility and the symmetric binary probe case. Checked the rebuilt first page and verified unchanged text on pages 2–20. No research runs or algorithm changes.

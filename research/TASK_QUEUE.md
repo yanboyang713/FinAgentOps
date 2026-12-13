@@ -281,3 +281,7 @@ PAPER-FINAL completed. Manuscript 5026fb7, [editorial review](FINAL_MANUSCRIPT_R
 PAPER-ABSTRACT. Codex owns the active abstract, compiled PDF and editorial records. Check the proposed percentage against frozen THEORY-02 only. No experimental work.
 
 PAPER-ABSTRACT complete. Frozen figures and evidence preserved.
+
+PAPER-CONTRIBUTIONS. Codex owns introduction, PDF and revision records. Editorial changes only, research freeze preserved.
+
+PAPER-CONTRIBUTIONS complete. Checked the three claims against the manuscript and verified pagination.

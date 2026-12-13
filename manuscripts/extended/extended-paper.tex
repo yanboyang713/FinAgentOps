@@ -28,16 +28,18 @@ Deploying interdependent AI agents across heterogeneous hybrid clouds requires d
 \end{abstract}
 
 \section{Introduction}
-Consider two agent workflows that need the same accelerator. Reserving a second slot costs money. Sending work to another site may delay a dependent task. A congestion probe can guide both decisions, but its answer is noisy and the orchestrator pays even when the answer leaves the schedule unchanged. The relevant uncertainty concerns which schedule to choose. A highly variable resource may have little information value if one deployment remains preferable in every state.
+Two agent workflows compete for one accelerator slot. Reserving a second slot costs money, while routing a task elsewhere may delay its successors. A congestion probe can guide both decisions. Its value depends on whether the answer changes which schedule the orchestrator should choose.
 
-A probe may direct the scarce slot to the workflow most likely to miss its deadline. If no fixed deployment meets the target, inspection can make a new service commitment possible. When informed and uninformed policies are both feasible, the difference in expected expenditure measures savings. An infeasible baseline cannot support that comparison.
+A measurement can make a deadline target attainable when no fixed schedule meets it. In that case there is no feasible baseline for estimating savings. Even when both policies are feasible, a single probe can appear worthless if only a combination of readings changes the decision. A shared service limit further couples the branches of the inspection policy.
 
-Deciding whether to measure again is difficult. Two signals may resolve a scheduling conflict together even when each alone leaves the decision unchanged. A shared service constraint also couples branches of the policy tree. Enforcing the target after every answer can rule out feasible policies.
+\emph{How can an orchestrator certify the economic and service-feasibility value of costly infrastructure observations without exhaustively constructing adaptive policies?}
 
-\emph{How can an orchestrator certify the economic and service-feasibility value of costly infrastructure observations without exhaustively constructing adaptive policies?} We give the orchestrator a more informative version of each probe at its original price. The resulting cost floor and the cost of a feasible policy bound what further optimization could save.
-
-\paragraph{Contributions.}
-We derive a cost--risk envelope from the output mass shared across states. One probe order supports all risk prices and bounds mandatory inspection spending. We then use the bound to certify feasible randomized policies or limit their remaining loss. Finally, we characterize minimum inspection depth for two competing failure profiles and use exact references to distinguish service gains, savings and computational overhead.
+This paper makes three contributions.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Information-value bounds.} From the output probability mass shared across states, we derive a lower cost--risk envelope for all service budgets. Given the schedule table, prior, fees and overlaps, this bound is sharp over unrestricted finite output alphabets.
+\item \textbf{Feasibility-aware optimization.} We integrate the bound with constrained policy pricing. Once the solver finds a feasible randomized policy, it retains an executable policy and a valid bound on its optimality gap even if search is interrupted.
+\item \textbf{Inspection depth and computational cost.} For two competing failure profiles and symmetric binary probes, we derive the minimum feasible inspection depth. Exact comparisons on 64 synthetic instances distinguish feasibility gains from savings and show why tighter bounds need not yield faster decisions.
+\end{enumerate}
 
 \section{Related work}
 \paragraph{Costly search.}
