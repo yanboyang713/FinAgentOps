@@ -1,5 +1,9 @@
 # FinAgentOps Algorithmic Research Roadmap
 
+## 2026-12-13 — Internal adversarial review
+
+The [review](FINAL_ADVERSARIAL_REVIEW.md) identifies the strongest remaining benchmark challenge. A post-hoc three-probe rule with free-signal handling matched every exposed optimum. Future claims require a fresh comparison with enhanced root and that rule, separating typical runtime from aggregate time and service feasibility from savings.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 The [all-budget relaxation](FEASIBILITY_GUIDED_THEORY.md) gives a sharp bound over arbitrary finite output alphabets at fixed overlaps. Priority questions concern fixed binary reports and dependencies that survive conditioning. Avoid repeated tuning on FG-01, which has been examined.

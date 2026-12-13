@@ -1,5 +1,9 @@
 # FinAgentOps research and collaboration decisions
 
+## 2026-12-13 — Internal adversarial review
+
+Report both enhanced root and the post-selection fee-dependent cap. Do not promote the cap to an exact policy despite its empirical tie. Keep exact decimal semantics throughout FG reductions. The original timing lock remains historical.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 Keep full likelihoods for exact feasibility decisions. Use the overlap prefix hull as a lower bound and recover executable policies only from real trees. Keep the original FG mode as default because a smaller search did not reliably yield lower CPU time. No unconditional per-sensor deletion.

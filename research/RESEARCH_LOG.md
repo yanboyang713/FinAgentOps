@@ -1,5 +1,9 @@
 # Iterative research log
 
+## 2026-12-13 — Internal adversarial review
+
+REVIEW-01 reproduced an exact decimal comparison error and corrected it before dominance and symmetry. An independent code path verified every depth against the archived tables. REVIEW-02 constructed a fee-dependent cap after observing the loss pattern. It matched all finite objectives on the exposed cases but failed a constructed parity case. See [internal verdict and evidence](FINAL_ADVERSARIAL_REVIEW.md).
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 Starting from ca2a9e5, tested whether kernel overlap can rule out costly continuations. The price-local threshold closed four additional stop cases but alone cost more CPU in aggregate. Then solved the ideal experiment for all budgets and recovered a mandatory inspection fee floor of 125/114 in draw 55. The risk interval remained [2,4]. Full proofs, counterexamples, budgets and exploratory results are in [the theory record](FEASIBILITY_GUIDED_THEORY.md). No Antigravity retry or independent replication.

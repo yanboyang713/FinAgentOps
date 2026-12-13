@@ -1,5 +1,9 @@
 # Literature matrix (living; initial verified set)
 
+## 2026-12-13 — Internal adversarial review
+
+[Chen et al.](https://jmlr.org/papers/v17/16-185.html) derive general Bayes risk bounds using f-informativity. The FinAgentOps bound instead prices independent erasure experiments. At each price these obey [Weitzman's search rule](https://scholar.harvard.edu/files/weitzman/files/optimalsearchbestalternative.pdf) with a common reward. See the [review](FINAL_ADVERSARIAL_REVIEW.md) for the distinction between scalar ordering and the proposed all-budget construction.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 | Primary work | Relevance and limit |

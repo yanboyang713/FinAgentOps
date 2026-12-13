@@ -1,5 +1,14 @@
 # Claim–evidence matrix
 
+## 2026-12-13 — Internal adversarial review
+
+| Claim | Artifact | Limit |
+|---|---|---|
+| Corrected FG and overlap return exact cost and risk-feasible mixtures for all 41 feasible cases | results/review01_exact.jsonl, scripts/review01.py | Same simulated tables, other 23 infeasible |
+| Enhanced root faster than overlap on 52/64 cases | results/review01_paired.jsonl | Five repeats within each case, solver time only |
+| Fee-dependent depth rule matches the 64 reference outcomes | results/review02.jsonl, scripts/review02.py | Selected after inspection, disproved as a general rule in tests/test_overlap.py |
+| No priority, broad speed or real cloud savings claim | [Internal review](FINAL_ADVERSARIAL_REVIEW.md) | No external referee or calibrated system |
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 | Claim | Evidence | Scope |

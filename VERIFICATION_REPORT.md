@@ -1,5 +1,11 @@
 # Repository restructure verification report
 
+## 2026-12-13 — Internal adversarial review
+
+[Internal adversarial review](research/FINAL_ADVERSARIAL_REVIEW.md) starting at df9eefd. All 162 tests passed on Python 3.14.10, compileall and Git whitespace checks passed. Rational reference checked 448 risk entries, 41 exact feasible optima and 23 infeasibility decisions. Historical bootstrap reproduced. Stronger control beat overlap pricing in 52/64 solver-time comparisons. All new evidence is exploratory.
+
+LaTeX compiled without warnings. Visually inspected all 20 pages. Main 1–9, references 10, supplement 11–20. PDF SHA-256 87a056e4405acea5d5d64cd7ef14d254b1b195e8be9c1343611774c5b018ab49. Delivery revision via git log -1 --format=%H -- research/FINAL_ADVERSARIAL_REVIEW.md.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 Base ca2a9e5, CPU-only Python 3.14.10. Full regression with PYTHONPATH=src MPLCONFIGDIR=/tmp/certplt python -m pytest -q passed 160 tests. Python compilation and diff checks passed. The independent reference recursions in tests/test_overlap.py use seeds 9101 and 9103. Replay and verification commands are in [the theory record](research/FEASIBILITY_GUIDED_THEORY.md). All three methods recovered 41 finite objectives and 23 infeasible cases on the exposed 64 rows. Rational prefix hulls matched the literal erasure oracle. The stronger overlap relaxation is exact for that ideal channel family. Its gaps to actual probes are positive in 29 feasible rows above tolerance. Audit was internal with no external reviewer. No new holdout.

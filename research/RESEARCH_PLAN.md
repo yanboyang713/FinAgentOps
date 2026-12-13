@@ -1,5 +1,9 @@
 # Research plan
 
+## 2026-12-13 — Internal adversarial review
+
+Treat the fee-dependent depth rule as a challenger for independent testing. Require fresh evidence before generalizing any speed or cost comparison. Prioritize a sharp binary-output result or operationally measured workload evidence over timing repeats on FG-01.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 Retain the envelope as an optional cost certificate. The principal theoretical limitation is that the ideal experiment can reveal an entire world in one reading. A stronger universal result would require more information about the physical output alphabet or the conflict structure. Evaluate on new models before claiming general speed gains.

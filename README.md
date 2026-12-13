@@ -1,8 +1,12 @@
 # FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
+## 2026-12-13 — Internal adversarial review
+
+The [current paper](manuscripts/extended/extended-paper.pdf) contains nine main pages, one reference page and ten supplementary pages. The [internal review](research/FINAL_ADVERSARIAL_REVIEW.md) gives a **weak reject** verdict. Exact arithmetic verified all 64 exposed cases after a mixed-number correction. Enhanced root search was faster overall than overlap pricing. An exploratory fee-dependent depth cap matched every tested optimum but fails a four-bit parity example. The defensible result concerns information bounds under a finite model.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
-The [paper](manuscripts/extended/extended-paper.pdf) now contains nine main pages, one reference page and nine supplementary pages. A noisy probe can be bounded by an ideal measurement that either reveals the state or says nothing. A single order of these ideal probes bounds all shared service budgets. The [proofs, limitations and reproduction instructions](research/FEASIBILITY_GUIDED_THEORY.md) explain why this does not justify ranking real sensors by that order. The 64-case replay improves lower bounds without establishing a practical speed advantage.
+The historical paper at df9eefd contains nine main pages, one reference page and nine supplementary pages. A noisy probe can be bounded by an ideal measurement that either reveals the state or says nothing. A single order of these ideal probes bounds all shared service budgets. The [proofs, limitations and reproduction instructions](research/FEASIBILITY_GUIDED_THEORY.md) explain why this does not justify ranking real sensors by that order. The 64-case replay improves lower bounds without establishing a practical speed advantage.
 
 ## 2026-12-12 — Feasibility-guided CBRIA
 

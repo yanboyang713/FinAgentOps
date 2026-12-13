@@ -265,3 +265,10 @@ THEORY-01 benchmark fixed before timing. All 64 exposed cases, 5 paired randomiz
 THEORY-02 follow-up. Codex owns the same module/tests, scripts/theory02.py and results/theory02.jsonl. On the same 64 exposed cases check a polynomial all-price prefix hull against perfect information and FG optima, and measure mandatory fee floors. Up to 90 CPU seconds. No tuning or fresh confirmation.
 
 THEORY-01 and THEORY-02 completed. See [derivations and rejected conjectures](FEASIBILITY_GUIDED_THEORY.md). The unrestricted-alphabet sharpness result and exposed-case checks are recorded. Fixed-alphabet tightness, external replication and novelty remain open.
+
+### REVIEW-01 — internal adversarial review, 2026-12-13
+Codex owns the review, FG numeric validation, regression cases, audit script, review outputs, manuscript and research records. Reproduce mixed numeric inputs and attack certificates. Audit all 64 exposed FG-01 draws against a separate rational risk-cost frontier, subject to 180 CPU seconds. Compare the overlap variant, original FG, enhanced root, direct pricing and depth three on the same draws in five shuffled rounds (seed 9137), 180 CPU seconds total, report per-case medians, finite pairs and timeouts. No independent holdout, algorithm tuning, GPU or external review.
+
+REVIEW-02 exploratory counterbaseline. After inspecting losses on exposed cases, use the enhanced frontier for all-free measurements, a perfect-risk rejection and depth three at positive fees, falling back to enhanced unrestricted when depth three returns empty. Five shuffled rounds, seed 9138, same 64 cases, external wall including replay, shared build excluded, 180 CPU seconds. Compare enhanced and overlap. No claim that this rule was selected independently or is universally exact.
+
+REVIEW-01 and REVIEW-02 complete. [Internal review and dispositions](FINAL_ADVERSARIAL_REVIEW.md). Retain external review, new workload validation and fixed-output sharpness as unresolved questions.

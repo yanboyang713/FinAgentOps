@@ -131,3 +131,26 @@ def test_nuisance_partition_and_conditional_dependence_trap():
     # Marginalizing the shared nuisance would make both probes look useless.
     s.append(binary(1,(0,1,1,0),Q(1,100)))
     assert exact([Q(1,4)]*4,tab,s,2)==Q(1,50)
+
+
+def test_decimal_semantics_before_dominance_symmetry_and_screening():
+    # A binary float converted to a fraction is slightly larger than 1/10.
+    assert optimize([1],[[Q(.1)],[.1]],[[0],[0]],[],0)['upper']==Q(1,10)
+    perfect = [binary(i,(1,0),k) for i,k in enumerate((Q(.1),.1))]
+    out = optimize([1,1],[[1,0],[0,1]],[[0,0]]*2,perfect,1,mode='overlap')
+    assert out['upper']==Q(1,10)
+    malformed = InspectionSensor('x',0,((.5,),(.500000000001,)))
+    with pytest.raises(ValueError,match='normalized'):
+        optimize([1],[[1]],[[0]],[malformed],0,block=(0,))
+
+
+def test_paid_depth_three_can_fail_even_with_feasible_stop():
+    from finagentops.simulation.cbria import solve
+    # Until all four bits are known parity remains fair on every path.
+    p = [Q(1,16)]*16
+    s = [binary(j,tuple((z>>j)&1 for z in range(16)),Q(1,20)) for j in range(4)]
+    c = [[int(z.bit_count()%2 != a) for z in range(16)] for a in range(2)]
+    r = [[0]*16]*2
+    assert exact(p,c,s,3)==Q(1,2)
+    assert solve(p,c,r,s,0,limit=3)[0]
+    assert optimize(p,c,r,s,0,mode='overlap')['upper']==Q(1,5)

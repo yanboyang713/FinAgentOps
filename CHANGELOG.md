@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Internal adversarial review
+
+Corrected mixed decimal and rational comparisons before FG reductions. Enforced exact binary kernel checks before deletion. Added a separate integer frontier, exact lottery replay, stronger baseline challenge and Appendix J. Preserved all prior outputs.
+
 ## 2026-12-13 — Inspection bounds from common output mass
 
 Added optional gate and overlap pricing modes, a rational all-budget relaxation, counterexamples, exposed-case replay and a vector comparison. The default FG solver and historical artifacts are retained.

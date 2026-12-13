@@ -4,7 +4,7 @@ from math import lcm
 from time import perf_counter_ns
 
 from .cbria import undominated, independent_block, hull
-from .pandora_frontier import _validate
+from .pandora_frontier import _validate, InspectionSensor
 
 
 def dot(a, b):
@@ -31,6 +31,17 @@ def optimize(prior, costs, risks, sensors, epsilon, *, block=(), mode="fg",
         raise ValueError("indicator risk required")
     p = [Q(str(x)) for x in prior]
     eps = Q(str(epsilon))
+    # Canonicalize before dominance, independence and exchangeability. Python
+    # compares Fraction(float) equal to float, unlike our decimal semantics.
+    if min(p)<0:
+        raise ValueError("negative rational mass")
+    if not all(type(x) is float for row in costs for x in row):
+        costs = [tuple(Q(str(x)) for x in row) for row in costs]
+    sensors = [InspectionSensor(t.name,Q(str(t.cost)),tuple(
+        tuple(Q(str(x)) for x in row) for row in t.likelihood)) for t in sensors]
+    for t in sensors:
+        if len(t.likelihood)!=2 or any(min(a,b)<0 or a+b!=1 for a,b in zip(*t.likelihood)):
+            raise ValueError("exactly normalized binary kernels required")
     actions = undominated(costs,risks)
     ids = list(range(len(sensors)))
     if not set(block)<=set(ids):
@@ -39,14 +50,12 @@ def optimize(prior, costs, risks, sensors, epsilon, *, block=(), mode="fg",
         ids = [i for i in ids if i not in block]
     kernel, denom, leader = {}, {}, {}
     for i in ids:
-        rows = [tuple(Q(str(x)) for x in row) for row in sensors[i].likelihood]
-        if len(rows)!=2 or any(a+b!=1 for a,b in zip(*rows)):
-            raise ValueError("exactly normalized binary kernels required")
+        rows = sensors[i].likelihood
         denom[i] = lcm(*(x.denominator for x in rows[0]))
         kernel[i] = tuple(int(x*denom[i]) for x in rows[0])
         leader[i] = [j for j in ids if j<i and sensors[j].cost==sensors[i].cost
                      and kernel[j]==kernel[i] and denom[j]==denom[i]]
-    fees = {i:Q(str(sensors[i].cost)) for i in ids}
+    fees = {i:sensors[i].cost for i in ids}
     c = {a:[Q(str(x)) for x in costs[a]] for a in actions}
     unit = lcm(*(x.denominator for a in actions for x in c[a]),
                *(x.denominator for x in fees.values()))
