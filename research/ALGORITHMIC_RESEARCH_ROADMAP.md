@@ -1,5 +1,9 @@
 # FinAgentOps Algorithmic Research Roadmap
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+FG-CBRIA now exposes a feasible lottery, lower bound and cooperative timeout status. The pressure point is cheap informative sensing on large nonexchangeable panels. Test against the enhanced root frontier and direct pricing before claiming improvement. Structural risk analysis applies only after verifying the conflict-channel assumptions. Fresh data and a proof of broader applicability are still needed.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 A history-level stopping rule is now available. The stronger all-price test is proved for a clairvoyant relaxation and remains unimplemented. Any further runtime work should include root-only screening and optimized shallow policies. The latter may sacrifice feasibility. Claims of novelty require a broader comparison with acquisition and constrained planning literature.

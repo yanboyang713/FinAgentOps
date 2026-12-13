@@ -158,11 +158,11 @@ def _topological_orders(tasks: Sequence[Task], edges: Sequence[tuple[str, str, f
     return orders
 
 
-def _validate_problem(problem: ResourceProblem) -> None:
+def _validate_problem(problem: ResourceProblem, max_tasks: int = 4) -> None:
     if len(problem.sites) < 1 or len(problem.sites) > 2:
         raise ValueError("the registered exact prototype supports one or two sites")
-    if len(problem.tasks) > 4 or len(problem.tasks) > 0 and len(problem.worlds) > 8:
-        raise ValueError("the registered exact prototype is limited to four tasks/eight worlds")
+    if max_tasks not in (4, 6) or len(problem.tasks) > max_tasks or len(problem.worlds) > 8:
+        raise ValueError("expected at most eight worlds and the selected four- or six-task bound")
     if len({site.name for site in problem.sites}) != len(problem.sites):
         raise ValueError("site names must be unique")
     if any(site.slots < 1 or site.throughput <= 0 or site.operating_cost_per_second < 0
@@ -190,7 +190,7 @@ def _validate_problem(problem: ResourceProblem) -> None:
         raise ValueError("invalid infrastructure world")
 
 
-def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
+def enumerate_actions(problem: ResourceProblem, *, max_tasks: int = 4) -> ActionMatrices:
     """Enumerate route assignments and topological list priorities exactly.
 
     Each site has ``slots`` nonpreemptive servers. For a fixed route and task
@@ -198,7 +198,7 @@ def enumerate_actions(problem: ResourceProblem) -> ActionMatrices:
     complete and after its earliest site server becomes free. The finite
     priority-list action class and all its members are explicit.
     """
-    _validate_problem(problem)
+    _validate_problem(problem, max_tasks)
     task_ids = tuple(task.task_id for task in problem.tasks)
     task_by_id = {task.task_id: task for task in problem.tasks}
     deadlines = dict(problem.deadlines)

@@ -76,3 +76,27 @@ def test_free_signals_with_mixed_risk_and_irrelevant_block():
     s = [probe(0,(.75,.75,.25,.25),0),probe(1,(1,0,1,0),0)]
     for m in ('fg','plain','single_step','noscreen','uncached','nosym'):
         assert optimize(p,c,r,s,.1,mode=m,block=(1,))['upper']==1
+
+
+def test_conflict_and_joint_nuisance():
+    from finagentops.simulation.conflict_depth import conflict_curve,fee_floor
+    r = [[0,0,1,1],[1,1,0,0]]
+    p = [1]*4
+    s = [probe(i,(a,a,1-a,1-a),.1) for i,a in enumerate([.75,.75,.625,.625])]
+    j = conflict_curve(p,r,s)
+    assert j==[Q(1,2),Q(1,4),Q(1,4),Q(13,64),Q(13,64)]
+    assert fee_floor(j,[.1]*4,.25)==Q(1,20)
+    # Individually independent, jointly identifying by parity.
+    assert conflict_curve(p,r,[probe(1,(0,1,0,1),0),probe(2,(0,1,1,0),0)]) is None
+    assert conflict_curve(p,r,[])==[Q(1,2)]
+
+
+def test_unequal_conflict_and_fee_bound():
+    from finagentops.simulation.conflict_depth import conflict_curve,fee_floor
+    r = [[1,1,0,0],[1,0,1,0]]
+    p = [1,2,3,4]
+    s = [probe(0,(0,.75,.25,0),.2),probe(1,(1,.5,.5,0),.1)]
+    curve = conflict_curve(p,r,s)
+    assert curve==[Q(3,10),Q(9,40),Q(9,40)]
+    out = optimize(p,[[0]*4]*2,r,s,.25)
+    assert 0<fee_floor(curve,[.2,.1],.25)<=out['upper']

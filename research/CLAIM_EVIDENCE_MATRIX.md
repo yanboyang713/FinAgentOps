@@ -1,5 +1,9 @@
 # Claim–evidence matrix
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+Main Propositions 1–3 and Appendices A–C give the static service, conflict reduction, fee and dual bracket arguments. Table 1 and both figures use results/fg01_confirm.jsonl. Appendix E adds fg01_challenge. Appendix F uses fg01_stress2 and the risk-only scaling rows in fg01_conflict. The 448 risk entries were compared to fg01_integer and the rational Bellman audit. The structural speed comparison and enhanced root evaluation are post-hoc. See scripts/summarize_fg01.py. Primary paired timings and the stronger comparator support no universal solver ranking.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 Main Proposition 3 supplies the implemented conditional test. Appendix A gives a stronger unimplemented all-price relaxation. Table 3 uses results/cert03_locked.jsonl. Table 4 uses that file and results/cert03_risk.jsonl. Tables 5–7 and Figure 2 draw on cert03_dev, cert03_validation and cert03_locked. Post-hoc repeat timing, validation memory and depth-three results use cert03_control. All are JSONL in results. The independent risk recursion checks maximum depth, without optimizing cost. The two extra feasible cases do not show economic superiority.

@@ -1,5 +1,9 @@
 # Repository restructure verification report
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+154 tests passed. Python compilation, archived result checks and Git whitespace checks passed. Seed 7101 covers 100 small instances and seven price variants. Locked results agree with the unrestricted frontier (41 feasible optima, 23 infeasible) with cost tolerance 1e-8 and replayed risk tolerance 1e-9. Both all-depth audits agreed within 1e-12. Larger scale time limits and partial results are recorded in research/FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md. All 16 pages inspected. Main 1–8, references 9, supplement 10–16. No TeX errors, warnings or overfull boxes. PDF SHA-256 82f2a36abe762a411841788c9fb866fc2e98ba7f23122f96904c6b95a09dadd5. Solver freeze 88f92b3. Use git log -1 -- manuscripts/extended/extended-paper.pdf for the delivery revision.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 CERT-03 started at 86afd46. All 148 tests passed. Python compilation and diff checks passed. Four unrestricted solvers matched on feasibility and cost within 1e-8 across 48 development, four validation and 48 locked cases. Replayed service risk was checked against each draw’s own budget with 1e-9 tolerance. Independent exact rational depth checks agreed on all 48 locked feasibility labels at depths two and six. The post-hoc depth-three comparator recovered all 31 feasible cases. The compiled PDF has main pages 1–8, references 9 and supplements 10–13. All pages were rendered and visually inspected. The log has no unresolved references or box warnings. SHA-256 55e37d4d6026af7968f5a89494fdb4096e5ea1e7316986dd8ce29ed094ed4597. Retrieve the checkpoint with git log -1 -- manuscripts/extended/extended-paper.pdf.

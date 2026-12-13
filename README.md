@@ -1,8 +1,12 @@
 # FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+The [active paper](manuscripts/extended/extended-paper.pdf) covers feasibility-guided policy pricing, bounds on unfinished searches and the minimum inspection depth needed for a shared service limit. It includes eight main pages, one reference page and seven supplementary pages. FG-CBRIA agreed with the unrestricted reference on 64 synthetic cases. A strengthened root control ran faster overall. The separate two-profile shortcut calculated risk curves about four times faster than integer dynamic programming on this sample. See [results, restrictions and commands](research/FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md).
+
 ## 2026-12-12 — Adaptive CBRIA
 
-The [single manuscript](manuscripts/extended/extended-paper.pdf) contains eight main pages, one reference page and four supplementary pages. Adaptive CBRIA tests whether even paid clairvoyance can justify a next probe without sacrificing service feasibility. Root-only screening was faster in the locked synthetic evaluation. Two cases required three probes on some paths. See [CERT-03](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md) and Appendix D for reproduction.
+The historical manuscript at 41f7836 contains eight main pages, one reference page and four supplementary pages. Adaptive CBRIA tests whether even paid clairvoyance can justify a next probe without sacrificing service feasibility. Root-only screening was faster in the locked synthetic evaluation. Two cases required three probes on some paths. See [CERT-03](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md) and Appendix D for reproduction.
 
 ## 2026-12-12 — Certified screening
 

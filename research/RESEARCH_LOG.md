@@ -1,5 +1,9 @@
 # Iterative research log
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+Started at 41f7836. Replayed CERT-03 and locked FG-01 at 88f92b3. The registered timing comparison favored FG, but fee stratification and FG-03 reversed the claim against an enhanced competitor. FG-04 reduced two-profile risk to weighted binary testing. Integer timing control FG-04B confirmed a specialized computational advantage. A failed four-task guard and the six-task retry are preserved. Full record in FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 CERT-03 started at 86afd46. Hypothesis tested using six distinct noisy channels after development and mixed-fee checks. Total CPU fell relative to static search but rose relative to the root-only ablation. Only 18 histories disappeared despite 520 interior cuts. CERT-03A found two cases first feasible at depth three. CERT-03B recovered those cases under a three-probe cap, which matched 30/31 feasible costs. This comparator is exploratory. See CERTIFIED_SCREENING_RESEARCH_REPORT.md.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+Added the FG-CBRIA solver, exact binary conflict depth audit, paired benchmarks and a six-task opt-in for small schedule enumeration. Preserved the default four-task limit, the failed stress prefix and historical controls. Rebuilt the paper and two vector figures.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 Added optional adaptive and root-only branch tests, an independent minimum-risk recursion and a depth-three control. The single PDF now separates references and supplementary materials. The previous static solver remains the default.

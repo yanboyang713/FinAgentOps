@@ -1,5 +1,9 @@
 # FinAgentOps collaborative research task queue
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+FG-01 to FG-04B complete. Locked solver and protocol at 88f92b3. Post-hoc stronger root frontier and structural risk audit recorded separately. Open issues include field calibration, comparison on new deployment families and external mathematical review. Antigravity quota unavailable.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 CERT-03, 03A and 03B complete. Codex only. Locked evaluation, independent risk recursion, timing controls and consolidated paper delivered. Solver and runner hashes below match the evaluated files. No external review or new production evidence.
@@ -242,3 +246,13 @@ Can a full-observation feasibility witness and scalar price separation avoid exh
 FG-01 lock. Freeze source hashes and comparison before opening confirm. Historical 48 development rows use pilot (without free/read and infeasibility shortcuts), validation uses 12 synthetic seed 7201. Confirm seed 7202, 64 iid cases per scripts/run_fg01.py with six reports, independent uniform pattern and deadline choices, site/link probabilities in hundredths .10–.30, correlation .00–.50, budgets {0,.025,.05,.075,.10,.15,.20,.30}, fee {0,.05,.20,1}. Same eight-world provisioning as CERT-03. Method order seed 7203. Wall timeout 360s and CPU 300s. All price variants get 2s cooperative per query. Reference frontiers run to completion. Primary endpoints are exact agreement in feasibility and final cost within 1e-8 against full, then paired mean solver wall ms saved against initial (root-only CBRIA), 95% paired percentile interval 10000 resamples seed 7204. One observation per draw. Report all, count bounded/unresolved separately, WTL signs on times, costs at tolerance. Secondary online milestones at 2, 5, 10, 25 and 100 ms from complete trace snapshots. Other ablations descriptive. No tuning after lock.
 e5b74a3fedfd7059bd73c404cd76c4792516606886fe0d20e0c245f701461afb  src/finagentops/simulation/fg_cbria.py
 306337fc16d60b0e2029fa5a3cdb68c166422d92c982ef9cb7501c037ed3b72e  scripts/run_fg01.py
+
+FG-02 exploratory controls, scripts/stress_fg01.py. 300 CPU s, 360s wall. Up to 12 distinct probes on both prior CERT-03 depth exceptions and a chain case, 1s anytime cut, horizons 3,4,6,8,10,12. Vary one coordinate at a time around the two exceptions. Enumerate one to three concurrent chains with one or two slots. Measure fixed subset cost, memory, memoization and symmetry on small exposed validation cases. No changes to frozen solver.
+
+FG-02 retry. Preserve 34-row partial after four-task validation error. Codex owns opt-in six-task enumeration limit in joint_resource_voi.py, unchanged default. Same protocol, new output stress2, three chains at most 22,680 schedule rows.
+
+FG-03 exploratory challenge. Disaggregate gain by fee. Equalize the zero-fee shortcut and perfect-state risk floor on the root frontier, timed in five paired rounds on all consumed FG-01 cases (seed 7311). Charge preprocessing. No changes to FG or fresh claims. 180 CPU seconds. Codex owns scripts/challenge_fg01.py and results/fg01_challenge.jsonl.
+
+FG-04 post-hoc structural analysis. Codex owns conflict_depth.py, tests, scripts/conflict_fg01.py and results/fg01_conflict.jsonl. After examining the locked risk profiles, test two-profile reduction against all 64 audit curves. Synthetic all-prefix risk only up to 20 informative binary probes via repeated quality tiers, with exact likelihood-pair aggregation. No full economic enumeration beyond prior limits. CPU 90s. No holdout or new tuning claims.
+
+FG-04B explanatory control. Codex owns scripts/integer_fg01.py and results/fg01_integer.jsonl. Compare grouped depth analysis to integer Bellman after risk-only profile reduction on the same exposed 64 cases. Five paired rounds seed 7320, 120 CPU seconds, no confirmatory interpretation.

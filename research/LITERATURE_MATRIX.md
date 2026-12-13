@@ -1,5 +1,9 @@
 # Literature matrix (living; initial verified set)
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+[Walraven and Spaan](https://www.erwinwalraven.nl/publications/column-generation-algorithms-for-constrained-pomdps.pdf) establish constrained POMDP policy columns. [RAO*](https://ojs.aaai.org/index.php/AAAI/article/download/10423/10282) considers chance-constrained belief search. [Ho et al.](https://proceedings.mlr.press/v244/ho24a.html) distinguish recursive feasibility. [Blackwell](https://doi.org/10.1214/aoms/1177729032) and [Berend and Kontorovich](https://www.jmlr.org/papers/v16/berend15a.html) ground channel comparison and binary voting. The candidate contribution is recognizing competing failure profiles and bounding tail expenditure, without a priority claim. [MLPerf](https://docs.mlcommons.org/inference/benchmarks/language/llama3_1-8b/) and [GPU pricing](https://cloud.google.com/products/compute/gpus-pricing) provide unmatched performance and billing contexts. No parameters imported.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 Bilgic and Getoor, [VOILA, AAAI 2007](https://ocs.aaai.org/Library/AAAI/2007/aaai07-194.php), balance feature and misclassification costs. Our test imposes shared ex-ante risk and compares a common minimum-risk action with paid clairvoyance. The value of perfect information and convex separation are established tools. This comparison does not establish priority.

@@ -1,5 +1,9 @@
 # Research plan
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+The cost of exact all-depth risk auditing rules it out as mandatory preprocessing. Use a full-answer witness only if immediate deployment fails. The two-profile shortcut is a candidate for deployment families with competing failure sets. Validate against non-symmetric channels and new workload families before generalization. Do not reuse FG-01 as a fresh test.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 The next unresolved issue is whether useful pruning can be predicted from the number of distinct reachable histories rather than the number of branch cuts. The 48 locked draws are consumed. Replication needs new draws and external evidence on probe fees, validity and quality before operational recommendations.

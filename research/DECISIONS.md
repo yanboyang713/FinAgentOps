@@ -1,5 +1,9 @@
 # FinAgentOps research and collaboration decisions
 
+## 2026-12-12 — Feasibility-guided CBRIA
+
+Keep feasibility and economic pricing separate. A common risk floor or full-answer witness can decide feasibility without a full depth audit. Never terminate at minimum feasible depth without a cost certificate. Retain an enhanced root control with free measurements and perfect-risk prechecks. Count risk-only profile dominance solely in the risk diagnostic. No push authorized.
+
 ## 2026-12-12 — Adaptive CBRIA
 
 Keep adaptive screening optional. Use the same common-risk-minimizer test at the root as the strong exact control. Distinguish maximum path length from expected acquisitions and feasibility from cost conditional on feasibility. Maintain a single manuscript under ten main pages with separate reference and supplement page boundaries.
