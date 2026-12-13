@@ -107,3 +107,7 @@
 - Rewrote the main narrative around certification under a shared service budget. Promoted the all-budget envelope, clarified its output-alphabet qualification and separated the operational policy from the lower bound.
 - Reorganized the evidence into five evaluation questions. Retained the timing reversal, the shallow fallback comparator, negative results, counterexamples and original reproduction protocols. Redrew three vector figures from existing records.
 - Nine main pages, one reference page and ten supplementary pages. See [final review](FINAL_MANUSCRIPT_REVIEW.md) for the file fingerprint, evidence checks and unresolved submission-policy question.
+
+## 2026-12-13 — Abstract refinement
+
+Integrated the proposed framing and verified 55.1% decrease in the mean lower-bound gap on the 41 feasible cases. Clarified the distinction between ideal probes and executable decisions. The PDF remains 9 + 1 + 10 pages.

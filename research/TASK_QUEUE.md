@@ -277,3 +277,7 @@ REVIEW-01 and REVIEW-02 complete. [Internal review and dispositions](FINAL_ADVER
 Codex owns the active manuscript, its presentation graphics, final manuscript review and revision log. Frozen at 8b075f1. Editorial review, bibliography verification and read-only artifact checks only. No solver, experiment, configuration or regression runs.
 
 PAPER-FINAL completed. Manuscript 5026fb7, [editorial review](FINAL_MANUSCRIPT_REVIEW.md). Research freeze preserved.
+
+PAPER-ABSTRACT. Codex owns the active abstract, compiled PDF and editorial records. Check the proposed percentage against frozen THEORY-02 only. No experimental work.
+
+PAPER-ABSTRACT complete. Frozen figures and evidence preserved.

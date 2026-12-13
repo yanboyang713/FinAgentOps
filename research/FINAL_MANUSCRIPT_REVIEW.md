@@ -4,7 +4,7 @@ Internal editorial and mathematical review. No independent external peer review 
 
 ## Submission file
 
-[One compiled paper](../manuscripts/extended/extended-paper.pdf) and [LaTeX source](../manuscripts/extended/extended-paper.tex). The final manuscript Git revision is `5026fb737cbaf31b4f17af19a751e6f8ebd83e6e`. The subsequent records-only checkpoint can be identified with `git log -1 --format=%H -- research/FINAL_MANUSCRIPT_REVIEW.md`. Both revisions contain the same paper.
+[One compiled paper](../manuscripts/extended/extended-paper.pdf) and [LaTeX source](../manuscripts/extended/extended-paper.tex). The abstract update follows manuscript revision `5026fb7`. Identify the final revision with `git log -1 --format=%H -- manuscripts/extended/extended-paper.pdf`. Only page 1 changed in the follow-up. The revised abstract identifies the reported 55.1% as a decrease in mean additive lower-bound gap over the 41 feasible instances, verified against results/theory02.jsonl. The rebuilt first page was visually checked and extracted text for pages 2–20 matches the preceding version.
 
 | Component | PDF pages | Count |
 |---|---|---:|
@@ -13,7 +13,7 @@ Internal editorial and mathematical review. No independent external peer review 
 | Supplementary Appendices A–J | 11–20 | 10 |
 | Complete PDF | 1–20 | 20 |
 
-SHA-256 `d9c590a5d8afb5303ec565568cc685e7c7a7bba38614a1724a4d1e434d03102b`
+SHA-256 `8fca157073193df053101b176a0dfb65cacbe370ebb4b0f94b82ace6b6bc4c45`
 
 The author line matches the prior manuscript and revision records, Boyang Yan, Department of Computer Science, University of Virginia. The PDF metadata matches the title and author. The standard 10-point article class, letter paper and 0.85-inch margins are unchanged. The references and supplement start on separate pages.
 
