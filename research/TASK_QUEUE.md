@@ -272,3 +272,8 @@ Codex owns the review, FG numeric validation, regression cases, audit script, re
 REVIEW-02 exploratory counterbaseline. After inspecting losses on exposed cases, use the enhanced frontier for all-free measurements, a perfect-risk rejection and depth three at positive fees, falling back to enhanced unrestricted when depth three returns empty. Five shuffled rounds, seed 9138, same 64 cases, external wall including replay, shared build excluded, 180 CPU seconds. Compare enhanced and overlap. No claim that this rule was selected independently or is universally exact.
 
 REVIEW-01 and REVIEW-02 complete. [Internal review and dispositions](FINAL_ADVERSARIAL_REVIEW.md). Retain external review, new workload validation and fixed-output sharpness as unresolved questions.
+
+### PAPER-FINAL — 2026-12-13
+Codex owns the active manuscript, its presentation graphics, final manuscript review and revision log. Frozen at 8b075f1. Editorial review, bibliography verification and read-only artifact checks only. No solver, experiment, configuration or regression runs.
+
+PAPER-FINAL completed. Manuscript 5026fb7, [editorial review](FINAL_MANUSCRIPT_REVIEW.md). Research freeze preserved.

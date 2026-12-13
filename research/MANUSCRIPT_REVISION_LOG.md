@@ -100,3 +100,10 @@
 - Added exact 8-subset decomposition results. The text reports the compute-pair increment over best singleton and the small deterministic network contribution; it explicitly states that the randomized full bundle equals the compute pair only on the tested synthetic grid.
 - Replaced the claim that shared-chance provisioning remained untested. The manuscript now bounds exactness to the finite route/slot/list-priority earliest-slot action class and makes no practical or global-scheduling optimality claim.
 - Rebuilt the 22-page PDF twice and visually inspected the complete page montage plus the new results page/table at full resolution. No new algorithmic superiority or calibrated cloud savings are claimed.
+
+## 2026-12-13 — Submission manuscript
+
+- Editorial freeze at 8b075f1. Final paper 5026fb7. No application code, observations, configurations or regression records changed.
+- Rewrote the main narrative around certification under a shared service budget. Promoted the all-budget envelope, clarified its output-alphabet qualification and separated the operational policy from the lower bound.
+- Reorganized the evidence into five evaluation questions. Retained the timing reversal, the shallow fallback comparator, negative results, counterexamples and original reproduction protocols. Redrew three vector figures from existing records.
+- Nine main pages, one reference page and ten supplementary pages. See [final review](FINAL_MANUSCRIPT_REVIEW.md) for the file fingerprint, evidence checks and unresolved submission-policy question.
