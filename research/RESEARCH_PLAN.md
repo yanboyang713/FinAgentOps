@@ -1,5 +1,9 @@
 # Research plan
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+Retain the envelope as an optional cost certificate. The principal theoretical limitation is that the ideal experiment can reveal an entire world in one reading. A stronger universal result would require more information about the physical output alphabet or the conflict structure. Evaluate on new models before claiming general speed gains.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 The cost of exact all-depth risk auditing rules it out as mandatory preprocessing. Use a full-answer witness only if immediate deployment fails. The two-profile shortcut is a candidate for deployment families with competing failure sets. Validate against non-symmetric channels and new workload families before generalization. Do not reuse FG-01 as a fresh test.

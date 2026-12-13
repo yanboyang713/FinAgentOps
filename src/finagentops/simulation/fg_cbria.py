@@ -21,7 +21,7 @@ def optimize(prior, costs, risks, sensors, epsilon, *, block=(), mode="fg",
     start = perf_counter_ns()
     elapsed = lambda: (perf_counter_ns()-start)/1e6
     if mode not in ("fg","cg","root","every","fixed","unguided","direct",
-                    "noscreen","uncached","nosym","plain","single_step"):
+                    "noscreen","uncached","nosym","plain","single_step","overlap","gate"):
         raise ValueError(mode)
     n = len(prior)
     _validate(prior, range(len(costs)), list(zip(*costs)), list(zip(*risks)), sensors, epsilon)
@@ -116,6 +116,17 @@ def optimize(prior, costs, risks, sensors, epsilon, *, block=(), mode="fg",
 
     free = bool(ids) and not any(fee.values()) and mode not in ('plain','cg')
 
+    # Optional stronger pricing tests on the original support. For a binary
+    # response the common mass is one minus the column range.
+    use_overlap = mode in ('overlap','gate') and not free
+    ratios = {}
+    if use_overlap:
+        for i in ids:
+            spread = max(kernel[i])-min(kernel[i])
+            if spread:
+                ratios[i] = Q(fee[i]*denom[i],spread)
+    ranked = sorted(ratios,key=ratios.get,reverse=True)
+
     def pricing(price,depth):
         # Scalar score is (cost in ticks)*den + risk*num. Bounds are
         # unnormalized, so disjoint child values add without rounding.
@@ -145,6 +156,24 @@ def optimize(prior, costs, risks, sensors, epsilon, *, block=(), mode="fg",
             if ordered:
                 total = sum(w)
                 optimistic = dot(w,floor) if screen or not d else None
+                if use_overlap and (screen or not d):
+                    gap = best-optimistic
+                    cheapest = next((j for j in reversed(ranked) if j in left),None)
+                    if cheapest is None or gap*ratios[cheapest].denominator <= (
+                            total*den*ratios[cheapest].numerator):
+                        stats['cuts'] += len(ordered)
+                        ordered = []
+                    elif not d and mode=='overlap':
+                        # In unnormalized units the unused kernel denominators
+                        # still divide every term of this suffix recursion.
+                        val = gap
+                        for j in ranked:
+                            if j in left:
+                                spread = max(kernel[j])-min(kernel[j])
+                                assert val % denom[j] == 0
+                                val = min(val,total*fee[j]*den+val//denom[j]*(denom[j]-spread))
+                        lo = optimistic+val
+                        ordered = []
                 for pos,i in enumerate(ordered):
                     charge = total*fee[i]
                     if not d:

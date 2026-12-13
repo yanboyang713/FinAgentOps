@@ -1,5 +1,9 @@
 # FinAgentOps research and collaboration decisions
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+Keep full likelihoods for exact feasibility decisions. Use the overlap prefix hull as a lower bound and recover executable policies only from real trees. Keep the original FG mode as default because a smaller search did not reliably yield lower CPU time. No unconditional per-sensor deletion.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 Keep feasibility and economic pricing separate. A common risk floor or full-answer witness can decide feasibility without a full depth audit. Never terminate at minimum feasible depth without a cost certificate. Retain an enhanced root control with free measurements and perfect-risk prechecks. Count risk-only profile dominance solely in the risk diagnostic. No push authorized.

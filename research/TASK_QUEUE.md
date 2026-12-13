@@ -256,3 +256,12 @@ FG-03 exploratory challenge. Disaggregate gain by fee. Equalize the zero-fee sho
 FG-04 post-hoc structural analysis. Codex owns conflict_depth.py, tests, scripts/conflict_fg01.py and results/fg01_conflict.jsonl. After examining the locked risk profiles, test two-profile reduction against all 64 audit curves. Synthetic all-prefix risk only up to 20 informative binary probes via repeated quality tiers, with exact likelihood-pair aggregation. No full economic enumeration beyond prior limits. CPU 90s. No holdout or new tuning claims.
 
 FG-04B explanatory control. Codex owns scripts/integer_fg01.py and results/fg01_integer.jsonl. Compare grouped depth analysis to integer Bellman after risk-only profile reduction on the same exposed 64 cases. Five paired rounds seed 7320, 120 CPU seconds, no confirmatory interpretation.
+
+### THEORY-01 — 2026-12-13
+Codex owns overlap.py, test_overlap.py, theory01 scripts and results, derivations, paper and records. Test a sequential erasure relaxation on the 64 exposed FG cases and exact small counterexamples. Exhaustive checks use at most 4 signals, 4 states, 4 actions. Compare arbitrary risk tables, convex lotteries, fee ordering, conditional independence and resource partitions. CPU-only, 180 s per batch, no new held-out claims. Internal adversarial review, no Antigravity retry.
+
+THEORY-01 benchmark fixed before timing. All 64 exposed cases, 5 paired randomized-order rounds (seed 9102) of old, gate-only and full-envelope price solver with 2s cooperative cap, 180 CPU seconds. Compare exact objective, every anytime bound, unique pricing visits, CPU and distinct certified stop cases. Risk intervals use one through six probes, a fixed descending-informativeness order for upper bounds and three binary-factor partitions plus the unsplit lower bound. Exploratory, no statistical or external validation claim.
+
+THEORY-02 follow-up. Codex owns the same module/tests, scripts/theory02.py and results/theory02.jsonl. On the same 64 exposed cases check a polynomial all-price prefix hull against perfect information and FG optima, and measure mandatory fee floors. Up to 90 CPU seconds. No tuning or fresh confirmation.
+
+THEORY-01 and THEORY-02 completed. See [derivations and rejected conjectures](FEASIBILITY_GUIDED_THEORY.md). The unrestricted-alphabet sharpness result and exposed-case checks are recorded. Fixed-alphabet tightness, external replication and novelty remain open.

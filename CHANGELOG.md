@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+Added optional gate and overlap pricing modes, a rational all-budget relaxation, counterexamples, exposed-case replay and a vector comparison. The default FG solver and historical artifacts are retained.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 Added the FG-CBRIA solver, exact binary conflict depth audit, paired benchmarks and a six-task opt-in for small schedule enumeration. Preserved the default four-task limit, the failed stress prefix and historical controls. Rebuilt the paper and two vector figures.

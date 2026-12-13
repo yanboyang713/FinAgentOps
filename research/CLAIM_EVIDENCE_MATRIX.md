@@ -1,5 +1,13 @@
 # Claim–evidence matrix
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+| Claim | Evidence | Scope |
+|---|---|---|
+| One prefix order supports all risk prices and yields a sharp relaxed frontier | [Proofs](FEASIBILITY_GUIDED_THEORY.md), manuscript Proposition 2 and Appendix H, tests/test_overlap.py | Static one-use conditionally independent measurements, arbitrary finite output alphabets for sharpness, randomized shared budget |
+| 8 to 12 stop certificates, 11823 to 10923 pricing visits | results/theory01.jsonl and scripts/summarize_theory01.py | 40 eligible stops, 64 total exposed cases, little runtime difference |
+| Average gap 0.4861 to 0.2181, mandatory fees at least 125/114 in case 55 | results/theory02.jsonl and results/fg01_confirm.jsonl | 41 feasible synthetic cases, normalized cost units, no realized savings inferred |
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 Main Propositions 1–3 and Appendices A–C give the static service, conflict reduction, fee and dual bracket arguments. Table 1 and both figures use results/fg01_confirm.jsonl. Appendix E adds fg01_challenge. Appendix F uses fg01_stress2 and the risk-only scaling rows in fg01_conflict. The 448 risk entries were compared to fg01_integer and the rational Bellman audit. The structural speed comparison and enhanced root evaluation are post-hoc. See scripts/summarize_fg01.py. Primary paired timings and the stronger comparator support no universal solver ranking.

@@ -1,8 +1,12 @@
 # FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+The [paper](manuscripts/extended/extended-paper.pdf) now contains nine main pages, one reference page and nine supplementary pages. A noisy probe can be bounded by an ideal measurement that either reveals the state or says nothing. A single order of these ideal probes bounds all shared service budgets. The [proofs, limitations and reproduction instructions](research/FEASIBILITY_GUIDED_THEORY.md) explain why this does not justify ranking real sensors by that order. The 64-case replay improves lower bounds without establishing a practical speed advantage.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
-The [active paper](manuscripts/extended/extended-paper.pdf) covers feasibility-guided policy pricing, bounds on unfinished searches and the minimum inspection depth needed for a shared service limit. It includes eight main pages, one reference page and seven supplementary pages. FG-CBRIA agreed with the unrestricted reference on 64 synthetic cases. A strengthened root control ran faster overall. The separate two-profile shortcut calculated risk curves about four times faster than integer dynamic programming on this sample. See [results, restrictions and commands](research/FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md).
+The historical paper at ca2a9e5 covers feasibility-guided policy pricing, bounds on unfinished searches and the minimum inspection depth needed for a shared service limit. It includes eight main pages, one reference page and seven supplementary pages. FG-CBRIA agreed with the unrestricted reference on 64 synthetic cases. A strengthened root control ran faster overall. The separate two-profile shortcut calculated risk curves about four times faster than integer dynamic programming on this sample. See [results, restrictions and commands](research/FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md).
 
 ## 2026-12-12 — Adaptive CBRIA
 

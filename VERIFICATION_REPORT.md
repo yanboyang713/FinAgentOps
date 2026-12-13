@@ -1,5 +1,11 @@
 # Repository restructure verification report
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+Base ca2a9e5, CPU-only Python 3.14.10. Full regression with PYTHONPATH=src MPLCONFIGDIR=/tmp/certplt python -m pytest -q passed 160 tests. Python compilation and diff checks passed. The independent reference recursions in tests/test_overlap.py use seeds 9101 and 9103. Replay and verification commands are in [the theory record](research/FEASIBILITY_GUIDED_THEORY.md). All three methods recovered 41 finite objectives and 23 infeasible cases on the exposed 64 rows. Rational prefix hulls matched the literal erasure oracle. The stronger overlap relaxation is exact for that ideal channel family. Its gaps to actual probes are positive in 29 feasible rows above tolerance. Audit was internal with no external reviewer. No new holdout.
+
+latexmk -pdf -interaction=nonstopmode -halt-on-error extended-paper.tex in manuscripts/extended produced 19 pages without warnings. Rendered and visually checked all pages. Main 1–9, references 10, supplement 11–19. PDF SHA-256 c1d69ee00cefb194ac9ba9a3a808367fddb65931a782f22de272ca413afb0dae. Identify the delivery commit with git log -1 --format=%H -- research/FEASIBILITY_GUIDED_THEORY.md.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 154 tests passed. Python compilation, archived result checks and Git whitespace checks passed. Seed 7101 covers 100 small instances and seven price variants. Locked results agree with the unrestricted frontier (41 feasible optima, 23 infeasible) with cost tolerance 1e-8 and replayed risk tolerance 1e-9. Both all-depth audits agreed within 1e-12. Larger scale time limits and partial results are recorded in research/FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md. All 16 pages inspected. Main 1–8, references 9, supplement 10–16. No TeX errors, warnings or overfull boxes. PDF SHA-256 82f2a36abe762a411841788c9fb866fc2e98ba7f23122f96904c6b95a09dadd5. Solver freeze 88f92b3. Use git log -1 -- manuscripts/extended/extended-paper.pdf for the delivery revision.

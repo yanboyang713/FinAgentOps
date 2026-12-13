@@ -1,5 +1,9 @@
 # Iterative research log
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+Starting from ca2a9e5, tested whether kernel overlap can rule out costly continuations. The price-local threshold closed four additional stop cases but alone cost more CPU in aggregate. Then solved the ideal experiment for all budgets and recovered a mandatory inspection fee floor of 125/114 in draw 55. The risk interval remained [2,4]. Full proofs, counterexamples, budgets and exploratory results are in [the theory record](FEASIBILITY_GUIDED_THEORY.md). No Antigravity retry or independent replication.
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 Started at 41f7836. Replayed CERT-03 and locked FG-01 at 88f92b3. The registered timing comparison favored FG, but fee stratification and FG-03 reversed the claim against an enhanced competitor. FG-04 reduced two-profile risk to weighted binary testing. Integer timing control FG-04B confirmed a specialized computational advantage. A failed four-task guard and the six-task retry are preserved. Full record in FEASIBILITY_GUIDED_CBRIA_RESEARCH_REPORT.md.

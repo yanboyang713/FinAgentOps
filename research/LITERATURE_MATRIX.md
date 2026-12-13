@@ -1,5 +1,14 @@
 # Literature matrix (living; initial verified set)
 
+## 2026-12-13 — Inspection bounds from common output mass
+
+| Primary work | Relevance and limit |
+|---|---|
+| [Blau 1974](https://iiif.library.cmu.edu/file/Cooper_box00014_fld00012_bdl0001_doc0001/Cooper_box00014_fld00012_bdl0001_doc0001.pdf) | Chance constraints complicate information value. We retain an ex-ante budget and optional inspection. |
+| [Makur and Singh, equation 1](https://arxiv.org/pdf/2309.08475) and [Blackwell](https://doi.org/10.1214/aoms/1177729032) | Erasure domination and experiment comparison are established. |
+| [Butterworth 1972](https://doi.org/10.1287/opre.20.2.335) | Classical test ordering. Metadata checked with publisher Crossref record, ordering checked against [review §3.1](https://arxiv.org/abs/2511.15742) and derived directly. |
+| [Walraven and Spaan](https://www.jair.org/index.php/jair/article/view/11216) and [Cassandra et al.](https://arxiv.org/abs/1302.1525) | Existing constrained pricing and exact pruning. The finite prefix construction compresses the ideal observation model. Priority for this composition remains unresolved. |
+
 ## 2026-12-12 — Feasibility-guided CBRIA
 
 [Walraven and Spaan](https://www.erwinwalraven.nl/publications/column-generation-algorithms-for-constrained-pomdps.pdf) establish constrained POMDP policy columns. [RAO*](https://ojs.aaai.org/index.php/AAAI/article/download/10423/10282) considers chance-constrained belief search. [Ho et al.](https://proceedings.mlr.press/v244/ho24a.html) distinguish recursive feasibility. [Blackwell](https://doi.org/10.1214/aoms/1177729032) and [Berend and Kontorovich](https://www.jmlr.org/papers/v16/berend15a.html) ground channel comparison and binary voting. The candidate contribution is recognizing competing failure profiles and bounding tail expenditure, without a priority claim. [MLPerf](https://docs.mlcommons.org/inference/benchmarks/language/llama3_1-8b/) and [GPU pricing](https://cloud.google.com/products/compute/gpus-pricing) provide unmatched performance and billing contexts. No parameters imported.
