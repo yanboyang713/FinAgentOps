@@ -1,5 +1,9 @@
 # Research plan
 
+## 2026-12-12 — Adaptive CBRIA
+
+The next unresolved issue is whether useful pruning can be predicted from the number of distinct reachable histories rather than the number of branch cuts. The 48 locked draws are consumed. Replication needs new draws and external evidence on probe fees, validity and quality before operational recommendations.
+
 ## 2026-12-12 — Certified screening
 
 The locked synthetic interpolation check is complete. Before generalizing, prioritize matched telemetry and a comparison against symmetry on distinct sensor families. A recurrent extension would need a bound on future belief changes. Avoid extending the one-episode certificate by assumption.

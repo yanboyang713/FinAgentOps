@@ -1,5 +1,9 @@
 # Literature matrix (living; initial verified set)
 
+## 2026-12-12 — Adaptive CBRIA
+
+Bilgic and Getoor, [VOILA, AAAI 2007](https://ocs.aaai.org/Library/AAAI/2007/aaai07-194.php), balance feature and misclassification costs. Our test imposes shared ex-ante risk and compares a common minimum-risk action with paid clairvoyance. The value of perfect information and convex separation are established tools. This comparison does not establish priority.
+
 ## 2026-12-12 — Certified screening
 
 [Bayes-ball](https://arxiv.org/abs/1301.7412) identifies graphical irrelevance. The CBRIA block rule instead checks the distribution of surviving profiles. [Semi-myopic sensing](https://arxiv.org/abs/0906.3149) studies restricted sensing plans. The conditional fee bound controls replacement across all trees. [Correlated Pandora](https://arxiv.org/abs/1911.01632) treats correlated search. [Threshold UCT](https://arxiv.org/abs/2412.13962) estimates constrained trade-offs online. Our finite convex search is an exact-arithmetic reference with an offline deletion step. Priority remains unresolved. [Azure traces](https://github.com/Azure/AzurePublicDataset) lack the joined counterfactual costs and measurement kernels for this evaluation. No serving calibration inferred.

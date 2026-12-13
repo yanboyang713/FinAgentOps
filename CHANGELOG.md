@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Adaptive CBRIA
+
+Added optional adaptive and root-only branch tests, an independent minimum-risk recursion and a depth-three control. The single PDF now separates references and supplementary materials. The previous static solver remains the default.
+
 ## 2026-12-12 — Certified screening
 
 Added CBRIA, exact-reference comparisons, locked synthetic replay, timing ablations and a reproducible vector figure. Replaced the active manuscript with a focused paper on screening. The earlier 22-page version remains at a56c3d4.

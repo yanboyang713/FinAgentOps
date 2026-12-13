@@ -97,3 +97,32 @@ def test_exchangeable_witness_and_risk_boundary():
     sym, k, *_ = solve(*data,.1,symmetry=True)
     assert k == 15 < n
     assert replay(sym,*data) == pytest.approx(replay(full,*data))
+
+
+def test_conditional_stopping_and_conflicting_service():
+    p = [.5,.5]
+    c = [[0,1],[1,0]]
+    r = [[0,0]]*2
+    s = [sensor('noisy',(.9,.1),.01),sensor('exact',(1,0),.2)]
+    d = {}
+    mix = solve(p,c,r,s,.1,adaptive=True,diagnostics=d)[0]
+    assert d['root']==0 and d['interior']>0
+    assert replay(mix,p,c,r,s)[0] == pytest.approx(.11)
+    # Tiny cost gap cannot justify stopping when only the probe makes risk feasible.
+    assert solve(p,[[0,0]]*2,c,s[1:],0,adaptive=True)[0]
+    assert not solve(p,[[0,0]]*2,c,[],0,adaptive=True)[0]
+
+
+def test_adaptive_random_replay():
+    rng = random.Random(9471)
+    for _ in range(80):
+        p = [.25]*4
+        c = [[rng.randrange(6) for _ in p] for _ in range(4)]
+        r = [[0]*4]+[[rng.randrange(2) for _ in p] for _ in range(3)]
+        s = [sensor(str(i),tuple(rng.choice([0,.3,.8,1]) for _ in p),
+                    rng.choice([0,.2,1,3])) for i in range(3)]
+        ref = solve(p,c,r,s,.2,mode='raw')[0]
+        mix = solve(p,c,r,s,.2,adaptive=True)[0]
+        cost,risk = replay(mix,p,c,r,s)
+        assert risk <= .2+1e-9
+        assert cost == pytest.approx(replay(ref,p,c,r,s)[0],abs=1e-9)

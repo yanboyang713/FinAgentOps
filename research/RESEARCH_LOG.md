@@ -1,5 +1,9 @@
 # Iterative research log
 
+## 2026-12-12 — Adaptive CBRIA
+
+CERT-03 started at 86afd46. Hypothesis tested using six distinct noisy channels after development and mixed-fee checks. Total CPU fell relative to static search but rose relative to the root-only ablation. Only 18 histories disappeared despite 520 interior cuts. CERT-03A found two cases first feasible at depth three. CERT-03B recovered those cases under a three-probe cap, which matched 30/31 feasible costs. This comparator is exploratory. See CERTIFIED_SCREENING_RESEARCH_REPORT.md.
+
 ## 2026-12-12 — Certified screening
 
 Started at a56c3d4. Corrected a risk-boundary discrepancy before locking f1d9e1c. The 48-draw synthetic test confirmed objective agreement and rejected the three-probe CPU hypothesis. Repeated timing against symmetry isolated a smaller six-probe speed advantage. See CERTIFIED_SCREENING_RESEARCH_REPORT.md for artifacts, compute budgets, failed runs and internal review.

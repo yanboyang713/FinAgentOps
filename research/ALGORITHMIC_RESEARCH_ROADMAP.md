@@ -1,5 +1,9 @@
 # FinAgentOps Algorithmic Research Roadmap
 
+## 2026-12-12 — Adaptive CBRIA
+
+A history-level stopping rule is now available. The stronger all-price test is proved for a clairvoyant relaxation and remains unimplemented. Any further runtime work should include root-only screening and optimized shallow policies. The latter may sacrifice feasibility. Claims of novelty require a broader comparison with acquisition and constrained planning literature.
+
 ## 2026-12-12 — Certified screening
 
 The static CBRIA implementation establishes a restricted reduction. Its most important open question is whether informative, nonexchangeable channels admit useful risk-preserving simulation bounds. Benchmark against action dominance and symmetry including preprocessing. Strong economic superiority remains unestablished.

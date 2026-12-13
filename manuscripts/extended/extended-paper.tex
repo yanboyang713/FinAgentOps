@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-A cloud orchestrator can pay to measure shared resources before scheduling concurrent agent workflows. An observation that never improves a decision on its own may determine how to interpret a second measurement. We derive a sufficient condition for removing a probe from adaptive search under a shared probability bound on deadline misses. The test prices the operating loss of simulating the observation and separately controls the change in service risk. A second test removes blocks of dependent readings after eliminating dominated schedules. In 384 synthetic provisioning scenarios the method removes a network probe in 288 and preserves feasibility and optimal cost to numerical tolerance. Screening takes longer than action pruning alone with three probes. With six probes including repeated link measurements, median solver CPU time for four cases falls from 24.9 to 11.4 ms relative to symmetry reduction. In fresh synthetic draws adaptive sensing improves on a one-probe optimum in only two of 22 feasible cases. These findings distinguish computational savings from the economic return on additional measurements.
+An orchestrator paying to inspect a shared accelerator or link must decide both which observations to buy and when to stop. A probe with zero standalone value can unlock a useful contingent schedule. We derive sufficient conditions for removing probes before search and for rejecting a next purchase after observing a particular history. The latter compares a minimum-risk schedule with paid clairvoyance, preserving a shared ex-ante service constraint. In 384 synthetic provisioning cases the static screen removes a network reading in 288. With repeated link readings, median solver CPU time falls from 24.9 to 11.4 ms relative to symmetry reduction. The adaptive test preserves unrestricted optima to numerical tolerance in a separate 48-case assessment, but checking every history costs more than testing only at the root. The main economic consequence of deeper inspection is feasibility. In two cases a third measurement makes the service target attainable. Among 29 cases feasible with two probes, the only cost improvement occurs at zero fee. These results show why search efficiency, service feasibility and operating savings require separate evaluation.
 \end{abstract}
 
 \section{Introduction}
@@ -33,8 +33,12 @@ Can the orchestrator omit a measurement \emph{before} constructing the many poli
 
 We study one deployment episode. A policy buys probes adaptively, then provisions and schedules all workflows together. Our contribution is a policy replacement argument bounding the loss from suppressing a sensor uniformly over adaptive trees, including components of a lottery. The algorithm exploits the deployment table to screen information before optimizing the residual problem. We ask whether this preserves the optimum, saves computation over simpler reductions and permits economically valuable decisions beyond a single probe. Cost optimality refers throughout to a specified class of schedules and policies.
 
+Consider two simultaneous requests competing for two fast slots. Reserving both slots for one workflow can save its deadline and jeopardize the other. A probe that changes which workflow receives capacity can be worth buying even if its expected reduction in operating cost is smaller than its fee. Conversely, if the same deployment minimizes violation probability in every state, the orchestrator may be able to rule out even a long sequence of measurements by comparing its first fee with the remaining cost uncertainty.
+
+We therefore distinguish \emph{adaptive execution}, in which a policy branches on probe outcomes, from \emph{adaptive screening}, in which the solver avoids constructing certain branches. Both the static and adaptive solvers optimize adaptive execution. Only the latter retests the economic case for buying information at interior histories. Comparing against a root-only version isolates this extra computation. A separate minimum-risk recursion establishes when limiting inspection depth changes feasibility itself.
+
 \section{Related work}
-Weitzman's independent boxes admit reservation prices \cite{weitzman1979}. Correlated search \cite{corr}, Markovian inspection \cite{gupta2019mpoi} and combinatorial selection \cite{chawla2026cics} broaden the dependence, inspection and selection models. Here one measurement describes a shared component of many schedules without revealing their full payoffs. Semi-myopic sensing evaluates restricted continuations \cite{blink}. We ask when a restriction preserves the constrained optimum. Bayes-ball identifies requisite information graphically \cite{ball}. Our block test uses independence on the surviving payoff table, while the fee test permits residual payoff dependence.
+Weitzman's independent boxes admit reservation prices \cite{weitzman1979}. Correlated search \cite{corr}, Markovian inspection \cite{gupta2019mpoi} and combinatorial selection \cite{chawla2026cics} broaden the dependence, inspection and selection models. Here one measurement describes a shared component of many schedules without revealing their full payoffs. VOILA balances acquisition and misclassification costs \cite{voila}. Here a shared service limit constrains the available cost trade-offs. Semi-myopic sensing evaluates restricted continuations \cite{blink}. We ask when a restriction preserves the constrained optimum. Bayes-ball identifies requisite information graphically \cite{ball}. Our block test uses independence on the surviving payoff table, while the fee test permits residual payoff dependence.
 
 RAO* searches chance-constrained belief graphs \cite{santana2016rao}. Threshold UCT estimates constrained trade-offs by online tree search \cite{uct}. Incremental pruning reduces intermediate combinations in partially observable planning \cite{cassandra1997}. We use established convex pruning operations on two-dimensional signatures at a fixed prior. Our question concerns removal of observation channels before those combinations. Component inspections and system scheduling also interact in maintenance planning \cite{memarzadeh2016voi}. LLMSched addresses uncertain compound application scheduling \cite{zhu2025llmsched}, while PagedAttention manages serving memory \cite{kwon2023pagedattention}. We abstract serving capacity as finite slots to study which measurements to purchase.
 
@@ -60,17 +64,24 @@ Let $p$ be a known prior. Each optional one-use probe $s\in S$ has finite output
 \]
 Infeasibility gives $+\infty$. The constraint applies once across the lottery, observations and worlds. Imposing $\epsilon$ at each posterior can exclude admissible trees. Dropping the constraint gives risk-neutral cost. We compare differences only for finite values.
 
-\section{Certified bound-guided resource-aware information acquisition}
-We call the algorithm CBRIA. It retains original action identities for execution. All methods share the cost of constructing the deployment table.
+\section{Adaptive CBRIA for joint inspection and placement}
+Certified bound-guided resource-aware information acquisition (CBRIA) starts with two global reductions. Adaptive CBRIA adds a test at every surviving history. Define the cost floor $c_z=\min_a C_a(z)$, risk floor $r_z=\min_a R_a(z)$ and set $U=\{a:R_a(z)=r_z\ \forall z\text{ with }p(z)>0\}$. For positive mass $M_h=\sum_z w_h(z)$ compute
+\begin{equation}\label{regret}
+ G(h)=\min_{a\in U}\frac{\sum_z w_h(z)(C_a(z)-c_z)}{M_h},
+ \qquad \min\varnothing=+\infty .
+\end{equation}
+This is the smallest expected cost premium for a deployment that attains the service floor state by state. The deployment may change with the observed answers. The floor allows a different cheapest action in each world, even when that action would violate the service target. This makes the benchmark optimistic.
+
+The algorithm uses the same site and slot constraints in the floors as in actual execution. It retains original action identities for execution. All methods share the cost of constructing the deployment table.
 \begin{center}
 \begin{minipage}{.94\linewidth}
 \hrule\smallskip
-\textbf{Algorithm 1. CBRIA for one deployment episode}
+\textbf{Algorithm 1. Adaptive CBRIA for one deployment episode}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
 \item Merge identical profiles. Remove an action if another has weakly lower $C$ and $R$ in every world and improves at least one entry.
 \item Test a proposed probe block with Proposition~\ref{block}. Delete it on success. In the experiments the block contains all link readings.
 \item Visit remaining probes in reverse index order. Recompute the groups of Proposition~\ref{fee} on the current set. Delete $s$ only if its risk test passes and its loss bound is at most $k_s$.
-\item At each reachable history insert every terminal signature. For each unused probe combine the child chains one outcome at a time, pruning after each sum. Add the weighted fee and merge with the stop choices. Cache the lower convex chain with tree witnesses.
+\item At each reachable history insert every terminal signature. Omit each unused first purchase $s$ with $k_s\ge G(h)$ at this history only. For each surviving probe combine the child chains one outcome at a time, pruning after each sum. Add the weighted fee and merge with the stop choices. Cache the lower convex chain with tree witnesses.
 \item At the root return the cheapest feasible vertex or interpolation along an adjacent edge, or report infeasibility. Draw once, follow the tree and execute its schedule.
 \end{enumerate}
 \smallskip\hrule
@@ -111,14 +122,24 @@ Fix a tree, a group and all potential outcomes except $Y_s$. Within the group th
 
 For two equiprobable states, actions with costs $(0,1)$ and $(1,0)$, zero risk and a perfect probe, $B_C=1/2$. The deletion threshold is tight. A bound on total savings from perfect information alone need not control conditional value at a rare branch. The group maximum protects such branches at the expense of missed deletions. For example, suppose a known signal flags a rare group of probability $0.01$ in which a perfect probe saves 1, and elsewhere saves zero. A fee of $0.1$ exceeds the unconditional gross saving of $0.01$ but probing only on the flagged branch saves $0.009$ in expectation.
 
+\begin{proposition}[History-dependent stopping]\label{local}
+At a positive-mass history $h$, omitting every next probe with $k_s\ge G(h)$ preserves the randomized optimum and feasibility at every root risk budget.
+\end{proposition}
+\begin{proof}
+Condition on reaching $h$ in a fixed tree. The action attaining \eqref{regret} incurs conditional expected cost $\E[c_Z\mid h]+G(h)$ and risk $\E[r_Z\mid h]$. Any continuation starting with $s$ pays at least $\E[c_Z\mid h]+k_s$, even with all subsequent information given for free. Its risk is at least $\E[r_Z\mid h]$. Thus the single stop weakly improves both coordinates. Sunk fees and the probability of reaching $h$ are unchanged. Replace subtrees from the leaves upward, then average over the original root draw. No conditional service allowance needs to be inferred from the ex-ante budget.
+\end{proof}
+
+For example, with two equal-prior states, zero risk and unit misclassification cost, a perfect probe costing 0.2 survives at the root. After a 90\% accurate reading, the posterior error of the best stop is 0.1. Buying the perfect answer can then be excluded. When $U$ is empty the test abstains. The cost floor alone could otherwise discard the only way to satisfy a service constraint.
+
 \paragraph{Exact search and complexity.}
-Induct on the remaining probe count. A deterministic tree either stops or picks one subtree per outcome, so unnormalized signatures add as in Algorithm~1. Convexification commutes with finite sums of sets by expanding products of mixture weights. Dominated points cannot improve a constrained minimum because both coordinates add. Thus the lower chain suffices at each sum. In two dimensions a constrained minimum needs at most two adjacent vertices. With $m$ binary probes, $n$ worlds and $A_0$ profiles, pairwise dominance takes $O(nA_0^2)$ comparisons. The singleton pass uses $O(nm(m+A_0))$ arithmetic and expected hash operations excluding rational bit growth. There are at most $3^m$ partial assignments. If intermediate chains have at most $F$ vertices, the direct search spends $O(n(m+A_0)+N\log(2N))$ per history for $N=A_0+mF^2$ candidates, apart from history bookkeeping. Worst-case search remains exponential.
+Induct on the remaining probe count. A deterministic tree either stops or picks one subtree per outcome, so unnormalized signatures add as in Algorithm~1. Convexification commutes with finite sums of sets by expanding products of mixture weights. Dominated points cannot improve a constrained minimum because both coordinates add. Thus the lower chain suffices at each sum. In two dimensions a constrained minimum needs at most two adjacent vertices. With $m$ binary probes, $n$ worlds and $A_0$ profiles, pairwise dominance takes $O(nA_0^2)$ comparisons. The singleton pass uses $O(nm(m+A_0))$ arithmetic and expected hash operations excluding rational bit growth. There are at most $3^m$ partial assignments. If intermediate chains have at most $F$ vertices, the direct search spends $O(n(m+A_0)+N\log(2N))$ per history for $N=A_0+mF^2$ candidates, apart from history bookkeeping. Testing \eqref{regret} adds $O(n|U|+m)$ arithmetic operations per history once weights are available. The implementation evaluates fee-specific integer margins for at most $d$ distinct fees, costing $O(n|U|d+m+d\log(2d))$ plus weight reconstruction. Worst-case search remains exponential. Multiple probe orders can reach one cached history. Deleting one incoming choice need not save the child computation.
 
 \paragraph{Where screening fails.}
 With independent fair bits and unit loss for predicting parity incorrectly, each bit alone has zero gross value. Buying both at 0.1 each lowers cost from 0.5 to 0.2. With correlated bits, a sensor of the first can predict a payoff depending only on the second. Deterministic policies pose another problem. Let safe and risky actions have $(R,C)=(0,2),(1,0)$ and $\epsilon=1/2$. A fair coin costing 0.1 permits a deterministic contingent tree of cost 1.1 versus 2 without it. Private randomization achieves 1 without buying the coin. Finally, if a probe reveals the bit controlling the next deployment but current payoffs are constant, a one-episode screen could discard a valuable persistent signal. Expiration and action-dependent feedback require a continuation model.
 
 \section{Performance evaluation}
 \subsection{Design and checks}
+We first evaluate the static reductions in steps 1--3 with unrestricted continuation search. We then add the history test and compare it to a root-only certificate on a separate telemetry design. Solver timing excludes generation of the common execution table. Every service probability below is an expectation over finite worlds and policy randomization.
 Two concurrent workflows each contain two unit tasks, either connected in sequence or independent. Both have deadline 1.25 or 2.5 seconds. We enumerate site assignments, one or two slots per used site and all topological orders. Private and public sites have speeds $(1,2)$ units/s, activation $(0.05,0.30)$, busy prices $(0.2,0.7)$ per second and slot rent 0.2. Each late workflow costs 2. A remote edge carries 0.2 units at price 0.1 per unit and takes $0.1+0.2/b$ seconds with bandwidth $b=0.5$ normally and $0.125$ under degradation. Site degradation halves speed. All costs are synthetic normalized units.
 
 Three binary factors define eight worlds. Both sites have marginal degradation probability $p_c$ and joint degradation probability $p_c^2+\rho p_c(1-p_c)$. Link degradation is independent with probability $p_n$. Each probe reports one bit correctly with probability $\alpha$ in either state. We cross both DAG and deadline choices with $p_c,p_n\in\{0.1,0.3\}$, $\rho\in\{0,0.5\}$, $\alpha\in\{0.60,0.85,1\}$ and fees $0,0.05,0.2,1$ at $\epsilon=0.10$. These 384 development cases reuse an examined design. A locked check draws 48 fresh synthetic cases with uniform structure and deadline and independent uniform hundredths across each parameter range (Python seed 730921). These draws test interpolation within the same model.
@@ -182,16 +203,60 @@ CBRIA with symmetry &5.88&11.42&9.92--12.91&162\\
 
 Relative to symmetry alone, the six-probe ratio of medians is $2.18\times$. Screening without symmetry is slower than symmetry alone. Separate single-pass tracing gives mean peak Python allocations of 48.8 versus 113.9 KiB for CBRIA and symmetry respectively. These are solver allocations, excluding schedule tables and process overhead. Repetitions measure timing variability on the same cases and provide no additional independent workflows.
 
+\subsection{Does checking every posterior pay?}
+We replace identical link repetitions by distinct measurement qualities. Each of the two compute factors and the link has a 60\% accurate probe, followed in larger designs by additional 75\% and 90\% accurate versions. All are one-use and conditionally independent. A four-case mixed-fee validation with six probes reduces the number of histories from 972 under static screening to 579 under adaptive screening. All four optima can also be attained with a cap of two purchases per path.
+
+We locked a separate 48-draw test with six probes, equal per-instance fees sampled in hundredths from 0 to 1 and risk budgets drawn from $\{0.05,0.10,0.20\}$. Workload, deadline and degradation parameters follow the earlier synthetic sampling ranges. The source and sampling rule were frozen before evaluation. We hypothesized that testing at every posterior would preserve the unrestricted optimum, use less total CPU than static CBRIA and visit fewer histories than the same test at the root alone.
+
+\begin{table}[ht]
+\centering
+\caption{Locked six-probe comparison. Totals include infeasible draws. The depth cap restricts execution. The other four methods solve the same adaptive problem.}\label{lock}
+\begin{tabular}{lrrr}
+\toprule
+Search & Feasible / 48 & Histories & CPU (ms)\\
+\midrule
+Action dominance only &31&34,992&1,590.9\\
+Static CBRIA &31&11,016&537.6\\
+Static plus root test &31&7,384&398.1\\
+Adaptive CBRIA &31&7,366&465.9\\
+At most two probes &29&2,024&112.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unrestricted methods agreed on feasibility and cost within tolerance. The aggregate CPU reduction against static CBRIA was 13.3\%, but the paired mean saving of 1.50 ms had a 95\% bootstrap interval of $[-1.34,4.94]$ ms. Checking inside the tree removed 520 further probe choices yet saved only 18 histories. It added 1.41 ms per draw relative to the root test (interval $[0.48,2.50]$). Several orders lead to the same partial assignment, and evaluating the bound itself takes time. The root test is the more attractive exact option on this workload.
+
+\subsection{Depth changes the feasible set}
+On the 29 mutually feasible draws, unrestricted and depth-two policies averaged 2.141435 and 2.141456 units respectively. They tied in 28 cases. The only strict saving occurred with free measurements. The two extra feasible cases tell a different story. To separate feasibility from optimization of expenditure, we independently minimized violation probability for each allowed depth. The two cases involve independent tasks with tight deadlines and competing slots.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum probability of any miss by maximum probe depth. Both cases need three probes on some paths. The last two columns describe the unrestricted minimum-cost feasible policy, which can stop early.}\label{riskdepth}
+\begin{tabular}{rrrrrrr}
+\toprule
+Budget & Depth 0 & Depth 1 & Depth 2 & Depth 3--6 & Fee per probe & Mean count\\
+\midrule
+0.10&0.15&0.100275&0.100275&0.092816&0.09&1.0323\\
+0.20&0.29&0.205581&0.205581&0.192918&0.75&1.4939\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A second reading alone does not lower minimum risk in either case. A third permitted reading crosses the service threshold even though optimal feasible policies use fewer than two measurements on average. This distinction between worst-path depth and expected purchases matters when setting an inspection budget. It also illustrates why an improvement measured only on common feasible cases can miss the operational consequence of deeper search.
+
+A post-hoc depth-three comparator, suggested by the risk audit, restores all 31 feasible cases and matches the unrestricted cost in 30. Thus a modest depth cap is a serious practical competitor. Its selection after examining the risk floors prevents a confirmatory interpretation.
+
 \section{Discussion and limitations}
 The strongest operational lesson is to examine the deployment table before paying to optimize a sensing policy. Capacity and deadlines determine whether a link can affect competitive schedules. Repeated telemetry can expand a policy search even when it offers no actionable information. An operator with few probes may prefer simple action dominance. A larger group of conditionally related probes can justify testing independence once for the group.
 
-The gain here comes from structural independence. The fee test applies in a narrow subset of cases and contributes no additional deletions on fresh draws. Exact kernel equality is restrictive, and a correlated proxy for compute degradation can defeat the link certificate. Independent tasks favor link deletion. Repeated measurements stress search complexity without representing new infrastructure dimensions. Numerous infeasible draws and the restricted list scheduler limit generalization.
+The repeated-link gain comes from structural independence. The fee test applies in a narrow subset of cases and contributes no additional deletions on the fresh three-probe draws. Exact kernel equality is restrictive, and a correlated proxy for compute degradation can defeat the link certificate. Independent tasks favor link deletion. Repeated measurements stress search complexity without representing new infrastructure dimensions. Numerous infeasible draws and the restricted list scheduler limit generalization.
 
 Public Azure inference traces provide arrival and token information \cite{azure}. They do not identify the joint counterfactual schedule costs, probe likelihoods and deadline outcomes required here. We therefore make no inference about measured cloud savings, model quality equivalence or GPU throughput. Shared slots capture contention without continuous batching, link queues, cold starts or evolving arrivals. Recurring deployments would require a bound on future belief changes.
 
 \section{Conclusion}
-A paid observation can be removed safely when private simulation preserves service feasibility and its worst conditional operating loss fits within the fee. Testing groups also removes correlated readings that resist individual screening. On the synthetic benchmark the solver preserves the randomized optimum within tolerance and accelerates repeated-probe search, but loses time on small instances. Strong single-probe policies leave little economic headroom. The evidence supports selective computational reduction under explicit assumptions and leaves practical economic superiority open.
+A paid observation can be removed safely when private simulation preserves service feasibility and its worst conditional operating loss fits within the fee. Testing groups also removes correlated readings that resist individual screening. On the synthetic benchmark the solver preserves the randomized optimum within tolerance and accelerates repeated-probe search, but loses time on small instances. On distinct channels, a root-only test beats repeated checking in aggregate CPU time. The clearest benefit of deeper execution in the locked sample is the ability to meet two otherwise unattainable service budgets. The evidence supports selective computational reduction under explicit assumptions and leaves practical economic superiority open.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{weitzman1979} M.~L. Weitzman. Optimal search for the best alternative. \emph{Econometrica}, 47(3):641--654, 1979.
 \bibitem{gupta2019mpoi} A. Gupta, H. Jiang, Z. Scully, and S. Singla. The Markovian price of information. In \emph{Integer Programming and Combinatorial Optimization (IPCO)}, LNCS 11480, pp. 233--246. Springer, 2019. \href{https://doi.org/10.1007/978-3-030-17953-3_18}{doi:10.1007/978-3-030-17953-3\_18}.
@@ -206,5 +271,147 @@ A paid observation can be removed safely when private simulation preserves servi
 \bibitem{ball} R. D. Shachter. Bayes-ball: The rational pastime (for determining irrelevance and requisite information in belief networks and influence diagrams). arXiv:1301.7412.
 \bibitem{uct} M. Kure\v{c}ka et al. Threshold UCT: Cost-constrained Monte Carlo tree search with Pareto curves. arXiv:2412.13962.
 \bibitem{azure} Microsoft Azure. Azure Public Dataset. Azure LLM inference traces. \url{https://github.com/Azure/AzurePublicDataset}.
+\bibitem{voila} M. Bilgic and L. Getoor. VOILA: Efficient feature-value acquisition for classification. In \emph{AAAI}, 2007.
 \end{thebibliography}
+\clearpage
+\appendix
+\section*{Supplementary materials}
+\section{Policy geometry and proofs}
+\paragraph{Scope.}
+The three reductions in the main paper concern a randomized controller with a single deployment decision. All test quantities are functions of its inputs and previous answers. No rule observes a realization of a future measurement before buying it. The proofs below give additional details on the geometry of replacement, the strength of the history test and the independent service audit.
+
+\subsection{Why convex pruning at an interior history is valid}
+For a finite set $P$ of unnormalized $(r,c)$ pairs write $D(P)=\operatorname{conv}(P)+\mathbb R_+^2$. A point in $D(P)$ is weakly dominated by a lottery over $P$. At a terminal history, the attainable deterministic set is precisely the set of action signatures. At an interior history write $P_y$ for the corresponding sets after paying for a probe. A tree can choose its continuation separately for each answer. Its attainable pairs for this first probe are therefore the Cartesian choices summed across the $P_y$, translated by the fee vector. The normalization is already present in $w_{h+(s,y)}$. A second multiplication by the probability of $y$ would bias rare answers.
+
+For finite nonempty sets $P,Q$, one has $D(P+Q)=D(P)+D(Q)$. To see the nontrivial inclusion, write a sum of convex combinations as $\sum_{ij}\alpha_i\beta_j(p_i+q_j)$ and combine the two nonnegative slack vectors. The other inclusion follows by taking marginals of joint weights. Taking $D$ after union or after translating all points by a fixed vector also preserves the result of first replacing each component by its upward convex closure. Induction through the recurrence now justifies each intermediate pruning step. For any lottery over contingent subtrees one can draw all private randomness before the first action. The resulting lottery over deterministic trees implements the desired outcome distribution. The remaining lower chain is polygonal. Intersecting it with the vertical budget line yields either an existing vertex or an interpolation with weight $(\epsilon-r_1)/(r_2-r_1)$ on the second endpoint when $r_1<\epsilon<r_2$. If the unconstrained cheapest vertex is feasible, it suffices alone.
+
+\subsection{An exact criterion for dominating a paid clairvoyant relaxation}
+Fix a positive-mass history and write $b$ for its posterior. Consider the relaxation in which a controller pays $k$ and then sees the state. For any nonnegative price $\lambda$ of a unit of violation probability, define
+\[
+ S_b(\lambda)=\min_a\sum_z b_z(C_a(z)+\lambda R_a(z)),\qquad
+ P_b(\lambda)=\sum_z b_z\min_a(C_a(z)+\lambda R_a(z)).
+\]
+\begin{proposition}[All-price test]
+Every paid clairvoyant continuation is weakly dominated in both coordinates by some immediate lottery if and only if
+\[
+ \sup_{\lambda\ge0}\{S_b(\lambda)-P_b(\lambda)\}\le k .
+\]
+With finite tables, check zero, the finite breakpoints of $S_b$ and the limiting difference at infinity. This criterion concerns domination of the relaxation. Failure does not show that a real probe is profitable.
+\end{proposition}
+\begin{proof}
+Let $P$ contain the stop pairs and $Q$ the pairs of deterministic state-contingent actions with the fee added. The claim is $Q\subseteq D(P)$. Inclusion implies the corresponding inequality between minima of each linear functional with weights $(\lambda,1)$. Conversely, if any point of $Q$ lies outside the closed convex set $D(P)$, strict separation gives a linear functional smaller there than its infimum on $D(P)$. Both weights must be nonnegative, since $D(P)$ contains every positive coordinate ray from each of its points. A positive cost weight permits normalization to $(\lambda,1)$. A risk-only separator persists for a sufficiently small positive cost weight by finiteness. Both possibilities contradict the inequality. On each interval where $S_b$ is affine, subtracting the concave function $P_b$ gives a convex difference bounded above by the larger endpoint value on a compact subinterval. The final interval follows by taking a limit, possibly infinite, since both functions are eventually affine.
+\end{proof}
+
+\clearpage
+\section{Bounds, counterexamples and implementation details}
+\paragraph{Relation to the implemented test.}
+For every $a\in U$, $P_b(\lambda)\ge\sum_z b_z(c_z+\lambda r_z)$ while $S_b(\lambda)\le\sum_z b_z(C_a(z)+\lambda r_z)$. Subtraction and minimization give the uniform upper bound $G(h)$ in the main paper. The implementation uses this less expensive sufficient test. The all-price criterion is a theoretical comparison. For instance, with a single state and two actions $(R,C)=(0,2),(1,0)$ the difference $S_b-P_b$ vanishes identically, yet $G(h)=2$. The implemented test can miss safe eliminations. Further, if no stop minimizes risk simultaneously over posterior support, the minimum expected stop risk strictly exceeds the expectation of the statewise minima. That positive slope difference makes the all-price supremum infinite. A finite price chosen from one posterior would not protect all possible risk allocations.
+
+\paragraph{Why an individual score cannot replace the proof.}
+In the parity example, conditioning on either fair bit leaves the other uniformly distributed. After conditioning on both, the parity is known. Thus the second reading has gross value $1/2$ conditional on the first, versus zero initially. Another failure occurs with proxy readings. For joint bit probabilities $(0.4,0.1,0.1,0.4)$ in lexicographic order, predicting the second bit incurs expected error $0.5$ without data and $0.2$ after seeing the first. Testing only the direct dependence of costs on the first bit misses that gain. Finally, suppose both current actions have constant zero cost, and the next decision incurs unit loss for guessing a persistent fair bit incorrectly. A perfect reading costing $0.1$ pays off by $0.4$ if valid at that next decision and loses $0.1$ if an independent redraw intervenes. These are analytical examples. The solver never assumes its one-episode certificate applies to that second decision.
+
+\subsection{Independent audit of minimum service risk}
+For a maximum of $d$ additional purchases, define $J_d(h)$ as the minimum unconditional mass of violations contributed by the history. Write $L(h)=\min_a\sum_z w_h(z)R_a(z)$. Then
+\[
+ J_0(h)=L(h),\qquad
+ J_d(h)=\min\left\{L(h),\ \min_{s\text{ unused}}\sum_y J_{d-1}(h+(s,y))\right\}.
+\]
+An empty set of probes contributes $+\infty$ to the inner minimum.
+\begin{proposition}
+The depth-$d$ problem is feasible exactly when $J_d(\varnothing)\le\epsilon$.
+\end{proposition}
+\begin{proof}
+At zero depth a lottery cannot beat its least risky component. At positive depth, fixing the first probe partitions the mass into disjoint answer branches. Each can attain its own minimum by induction. Summing gives the exact minimum for that probe, and minimizing over first actions and stopping completes the induction. Root mixtures average risks and therefore cannot reduce the minimum. All fees are finite and the model has no separate monetary constraint, so a policy attaining the minimum witnesses feasibility.
+\end{proof}
+The audit computes this scalar recurrence for all depths with rational mass products and sets of violating states. It does not use the economic hull, branch certificates or a policy recovered by the expenditure solver. Of 48 draws, 28 first achieve feasibility at depth zero, one at depth one, two at depth three and 17 at no depth. Shared execution tables remain a common source of modeling error.
+
+\paragraph{Numerics and caching.}
+The adaptive implementation scales each prior, answer row and vector $C_a-c-k_s$ by its own positive common denominator. Each dot product has the same sign after scaling. This keeps the decisions exact for the supplied rational or binary floating-point inputs. The convex policy solver remains floating point. The history cache sorts probe identities and answers into partial assignments. On identical channels the next unused index is fixed and observed answers are sorted within the used prefix. The output tree still names actual unused probes. With $j$ identical binary probes the number of count pairs is $\sum_{i=0}^j(i+1)=(j+1)(j+2)/2$. A cache hit saves a continuation calculation, but the parent may still need to combine that continuation with its siblings.
+
+\clearpage
+\section{Experiments, controls and sensitivity}
+\paragraph{Execution and parameter provenance.}
+The two-workflow design is a generated stress test. Both graphs use either edges joining their two tasks or no edges. Four labeled tasks yield $2^4$ routes before slot and order enumeration. Topological enumeration gives six interleavings of two chains or 24 permutations without edges. The scheduler charges activation once per used site, rent once per reserved slot, busy time for each task and transfer only for edges crossing sites. All workloads and both sites are hypothetical. No production trace supplies their service or billing coefficients. The Azure source in the references describes potential arrival and token data only. No provider price, GPU measurement or equivalence between different models is inferred.
+
+\begin{table}[h]
+\centering\small
+\caption{Distinct experiments. The prior uses $(p_c,\rho,p_n)$ as defined in the main paper. Every paired comparison reuses identical tables and probe access subject to the indicated policy restriction.}
+\begin{tabularx}{\linewidth}{lrlX}
+\toprule
+Design & Cases & Prior & Probe and budget settings\\
+\midrule
+Static development &384&Factorial&Three probes at one common quality. Four fees and risk 0.10.\\
+Static fresh &48&Sampled&One quality drawn in hundredths from 0.60 to 1.00. Risk 0.10.\\
+Link scaling &16&$(.1,0,.1)$&Three to six probes at 0.85 accuracy, fee 0.05, risk 0.10.\\
+Adaptive development &48&$(.1,0,.1)$&Three, six or nine probes, four common fees, risk 0.10.\\
+Mixed-fee validation &4&$(.1,0,.1)$&Six probes, private, public and link fees 0.05, 0.20 and 1 respectively, risk 0.10.\\
+Adaptive locked &48&Sampled&Six probes, common uniform hundredth fee from 0 to 1, risk drawn uniformly from 0.05, 0.10 and 0.20.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+For each adaptive quality tier the three reports correspond to private throughput, public throughput and link degradation in that order. Tiers enter cumulatively at accuracies 0.60, 0.75 and 0.90. Equal fees and different accuracies stress potentially redundant channels. Adding a tier simultaneously changes count and best accuracy, precluding a causal estimate of either effect in isolation. Only the earlier repeated-link design holds accuracy fixed.
+
+\begin{table}[h]
+\centering
+\caption{Adaptive development totals over 16 cases per row. Each entry gives histories and process CPU milliseconds. All 48 cases are feasible. The two-probe cap uses the static preprocessing.}
+\begin{tabular}{rrrrrr}
+\toprule
+Probes& Dominance & Static & Root test & Adaptive & Two-probe cap\\
+\midrule
+3 &432 / 19&198 / 22&162 / 25&162 / 23&166 / 20\\
+6 &11,664 / 599&3,888 / 214&3,000 / 189&2,991 / 215&688 / 37\\
+9 &314,928 / 37,263&87,480 / 12,662&66,342 / 11,645&66,190 / 12,136&1,528 / 70\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[h]
+\centering
+\includegraphics[width=.85\linewidth]{figures/cert03.pdf}
+\caption{Root-only minus adaptive totals on four nine-probe cases per fee. Negative CPU savings mean a slowdown. At fee 0.05, 306 interior choices were removed but just five histories disappeared. At fee 1 both searches visit 732 histories, so the small timing difference there does not indicate extra pruning.}
+\end{figure}
+
+\clearpage
+\section{Robustness, resource accounting and reproducibility}
+\begin{table}[h]
+\centering
+\caption{Locked six-probe sensitivity by service budget. The grouped draws differ in other inputs as well. Each timing is a total in CPU milliseconds.}
+\begin{tabular}{rrrrrrr}
+\toprule
+Budget & Draws & Feasible & Feasible at depth two & Static & Root test & Adaptive\\
+\midrule
+0.05&11&4&4&72.0&75.2&89.9\\
+0.10&23&14&13&323.4&202.2&236.3\\
+0.20&14&13&12&142.2&120.6&139.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+The depth-three cases in Table~\ref{riskdepth} have $(p_c,\rho,p_n)$ equal to $(0.15,0.22,0.30)$ and $(0.29,0.18,0.11)$. Both have deadline 1.25. The first minimum risk at depth two exceeds its budget by only 0.000275. Modest calibration errors could change this conclusion. The post-hoc three-probe cap visits 4,968 histories in 220.5 ms and loses 0.0000196 units on average over 31 feasible draws. Its single loss and its speed are exploratory observations.
+
+\paragraph{Statistical unit and timing controls.}
+The static sampling seed is 730921 and the locked adaptive seed is 9473. The adaptive runner shuffles solver order with seed 9472. All methods see the same synthetic instance. Economic comparisons use paired feasible draws and list feasibility separately. CPU comparisons include every draw. The adaptive bootstrap samples 48 paired differences with replacement 10,000 times per contrast using seed 9474, static first and root-only second. The intervals use the 250th and 9,750th ordered values, without multiplicity correction. Adaptive search was faster in 21 of 48 single-pass calls against static and also 21 against the root test. The aggregate saving versus static is sensitive to a few expensive instances. Grid variations and timing repeats are never treated as independent workload observations.
+
+A separate five-round check with seed 9475 shuffled solver order and collected garbage before each timed call. Median locked batch times were 515.4, 383.8 and 437.5 ms for static, root-only and adaptive search. On the four mixed-fee cases the corresponding medians were 46.8, 52.1 and 32.8 ms. A separate tracing pass there found mean peak Python allocations of 258.3, 262.1 and 174.6 KiB, including policy replay. These observations cannot isolate the effect of fee heterogeneity because the workload mix differs. Single-pass results exclude replay and use CPU time, not deployment latency. Deadlines apply to workflow execution alone.
+
+\paragraph{Reproduction.}
+Use Python 3.14 on Linux with the repository dependencies, Matplotlib, pytest and a TeX distribution with latexmk. From the project root the following commands write new runs to a temporary directory. The timing controls and scalar audit read the archived input cases. The two summary commands regenerate the figures from the archived results, keeping new machine timings separate. The solver and sampling scripts are versioned with the paper. Each design is deterministic given the stated seeds. File creation is exclusive for raw outputs.
+\begingroup\small
+\begin{verbatim}
+export PYTHONPATH=src
+out=$(mktemp -d)
+export MPLCONFIGDIR="$out/mpl"
+python -m pytest -q
+for s in dev scale fresh; do
+  python scripts/run_cert01.py "$s" "$out/static-$s.jsonl"
+done
+python scripts/time_cert02.py "$out/repeat.jsonl"
+for s in dev validation locked; do
+  python scripts/run_cert03.py "$s" "$out/adaptive-$s.jsonl"
+done
+python scripts/audit_cert03.py "$out/risk.jsonl"
+python scripts/control_cert03.py "$out/control.jsonl"
+python scripts/summarize_cert01.py
+python scripts/summarize_cert03.py
+(cd manuscripts/extended && latexmk -pdf -halt-on-error extended-paper.tex)
+\end{verbatim}
+\endgroup
 \end{document}

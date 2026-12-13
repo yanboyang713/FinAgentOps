@@ -1,7 +1,7 @@
 """One deployment, paid conditionally independent probes, randomized root policy."""
 from fractions import Fraction
 from functools import lru_cache
-from math import fsum
+from math import fsum, lcm
 
 from .pandora_frontier import _validate
 
@@ -100,8 +100,42 @@ def independent_block(prior, costs, risks, sensors, block, actions):
         v*mass == left[x]*right[y] for (x,y),v in joint.items())
 
 
+def _regret_filter(prior, costs, risks, sensors, actions):
+    """Compare a common minimum-risk stop with a paid clairvoyant branch.
+
+    Scale rational rows separately. The factors cancel from the homogeneous
+    inequality, so neither posterior division nor a numerical tolerance is used.
+    """
+    def integers(values):
+        values = tuple(map(Fraction, values))
+        unit = lcm(*(v.denominator for v in values))
+        return [v.numerator * (unit // v.denominator) for v in values]
+
+    best_risk = [min(risks[a][z] for a in actions) for z in range(len(prior))]
+    safe = [a for a in actions if all(
+        not p or risks[a][z] == best_risk[z] for z, p in enumerate(prior))]
+    if not safe:
+        return None
+    floors = [min(Fraction(costs[a][z]) for a in actions) for z in range(len(prior))]
+    margins = {fee: [integers(Fraction(c)-v-Fraction(fee)
+                              for c, v in zip(costs[a], floors)) for a in safe]
+               for fee in {s.cost for s in sensors}}
+    base = integers(prior)
+    kernels = [[integers(row) for row in s.likelihood] for s in sensors]
+
+    def filter_choices(history, choices):
+        weights = base
+        for i, y in history:
+            weights = [x*w for x, w in zip(kernels[i][y], weights)]
+        for fee in sorted({sensors[i].cost for i in choices}):
+            if any(sum(x*w for x, w in zip(row, weights)) <= 0 for row in margins[fee]):
+                return [i for i in choices if sensors[i].cost < fee]
+        return choices
+    return filter_choices
+
+
 def solve(prior, costs, risks, sensors, epsilon, *, mode="screen", limit=None, fixed=None,
-          block=(), symmetry=False):
+          block=(), symmetry=False, adaptive=False, diagnostics=None):
     """Return root mixture, expanded histories, kept actions and deleted probes.
 
     A fixed tuple forces its sensors in order. Otherwise probes are optional.
@@ -145,6 +179,11 @@ def solve(prior, costs, risks, sensors, epsilon, *, mode="screen", limit=None, f
             seen.update(zip(used, sorted(seen[i] for i in used)))
         return tuple(sorted(seen.items()))
 
+    check = (_regret_filter(prior, costs, risks, sensors, actions)
+             if adaptive and fixed is None else None)
+    if diagnostics is not None:
+        diagnostics.update(root=0, interior=0)
+
     @lru_cache(None)
     def visit(history):
         weights = list(map(float, prior))
@@ -167,6 +206,11 @@ def solve(prior, costs, risks, sensors, epsilon, *, mode="screen", limit=None, f
             for group in groups:
                 later = [i for i in group if i in choices][1:]
                 choices = [i for i in choices if i not in later]
+            if choices and check and (adaptive != "root" or not history):
+                before = len(choices)
+                choices = check(history, choices)
+                if diagnostics is not None:
+                    diagnostics["interior" if history else "root"] += before - len(choices)
         for i in choices:
             partial = [(0., mass*sensors[i].cost, ())]
             for y in range(len(sensors[i].likelihood)):

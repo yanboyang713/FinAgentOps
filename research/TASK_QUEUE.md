@@ -1,5 +1,9 @@
 # FinAgentOps collaborative research task queue
 
+## 2026-12-12 — Adaptive CBRIA
+
+CERT-03, 03A and 03B complete. Codex only. Locked evaluation, independent risk recursion, timing controls and consolidated paper delivered. Solver and runner hashes below match the evaluated files. No external review or new production evidence.
+
 ## 2026-12-12 — Certified screening
 
 Completed CERT-01 and CERT-02. Codex validated the randomized static solver and timing comparison and rebuilt the primary paper. External replication and matching workload telemetry remain open. Antigravity quota exhausted, no retries.
@@ -219,3 +223,15 @@ CERT-01 scaling validation uses the first cell per pattern/deadline at .85 accur
 CERT-01 lock after development. Codex owns runner, solver, tests, new cert01 outputs, paper and records. Scale3 adds exchangeable-probe caching as a strong control and after block fallback for k>3. Fresh synthetic validation of the locked block rule on 48 iid generator draws (Python seed 730921, runner fresh split), 300 CPU seconds per split. Primary hypotheses are equal feasibility and cost within 1e-8 versus raw and reduced aggregate CPU versus dominance. Report paired mean single minus block on mutually feasible draws with percentile bootstrap (10000 resamples seed 731), wins/ties/losses at 1e-8. No tuning. This checks interpolation only.
 
 CERT-02 exploratory timing audit. Lock 12 shuffled complete repeats (seed 730922) of scale3 at three and six sensors for dominance, symmetry, CBRIA, and block without symmetry. Test whether the single-pass improvement survives process clock noise, separate the fallback from the deletion itself. Collect garbage before each timed call, 180 CPU seconds, no fresh workload reuse or parameter selection. Codex owns timing script and cert02 output.
+
+### CERT-03 — Adaptive stopping, 2026-12-12
+
+Codex owns cbria.py, focused tests, scripts and results named cert03, records, active manuscript and figures. Test whether a shared minimum-risk deployment can dominate even a clairvoyant continuation at the next fee. Compare after root screening against identical static search, no screening and a restricted depth benchmark. Development on exposed grids only, 300 CPU seconds per split, two sites, four tasks, eight states and at most nine probes. Separate locked replay to follow. No Antigravity retry.
+
+CERT-03 lock after small-instance checks and mixed-price validation. Freeze solver and run script by SHA-256 below. Test 48 synthetic draws from run_cert03 locked seed 9473. Hypotheses are identical feasibility and costs to 1e-8 versus unrestricted dominance, reduced summed solver CPU versus static CBRIA and reduced histories versus the root-only test. Bootstrap paired CPU differences by draw, 10000 replicates seed 9474, and report two-probe savings and W/T/L on mutually feasible cases at 1e-8. Use all draws including infeasible for compute. No tuning, no field claims. Shuffled order seed 9472. CPU 300s per split, wall timeout 360s locked.
+44db7328178403396bd68867c122d12556bd19ae62e9e8afcaadacbb75f1a486  src/finagentops/simulation/cbria.py
+83159c5935d50f56b5ec6c8a8905b3b60e90d3061ab30dec89ccf125a142ef90  scripts/run_cert03.py
+
+CERT-03A post-lock explanatory audit, Codex owns scripts/audit_cert03.py and results/cert03_risk.jsonl. Compute minimum risk without costs on all 48 locked cases for each depth 0–6 via independent scalar recursion, 120 CPU seconds. Verify whether the two extra feasible cases require deeper observation. No policy tuning.
+
+CERT-03B post-hoc control. The depth audit motivates comparing a three-probe cap against unlimited on every locked case. Report cost ties and latency without treating the selected depth as a predeclared winner. Repeat static, root and adaptive timing on all four mixed-fee validation and 48 locked cases in five shuffled rounds (seed 9475). Use separate tracing pass on validation only. Codex owns scripts/control_cert03.py and results/cert03_control.jsonl, 180 CPU seconds. No method changes.

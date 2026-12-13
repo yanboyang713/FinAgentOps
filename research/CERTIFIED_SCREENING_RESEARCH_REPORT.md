@@ -1,5 +1,22 @@
 # Certified screening research session, 2026-12-12
 
+## 2026-12-12 — Adaptive CBRIA
+
+The current paper supersedes the static paper archived at 86afd46. One PDF contains eight main pages, one reference page and four supplementary pages. The historical record below applies to the previous version.
+
+### Adaptive CBRIA and depth audit
+
+Starting revision 86afd46, CPU only on Intel N100, Python 3.14.10. Solver and runner content hashes were recorded in TASK_QUEUE.md before the locked run. The lock was a local file record, without an external timestamp. Scripts and exact commands are listed in Appendix D. No GPU, paid service, independent reviewer or Antigravity retry. The lock and subsequent audits use new JSONL files with exclusive creation. No timed-out runs. The earlier evidence and all earlier implementation paths are preserved.
+
+- Development crossed four pattern/deadline pairs, four fee levels and three nested quality tiers. A separate four-case validation charged 0.05, 0.20 and 1 by factor. The synthetic six-probe lock used 48 generator draws, seed 9473, method ordering 9472, paired resampling 9474. This is interpolation only. Execution coefficients are unchanged synthetic assumptions. Parameter order in cert03 outputs is pattern, deadline, compute marginal, correlation, network marginal, risk limit, fee and count. A null validation fee selects the explicit per-factor schedule.
+- For the locked draws, full, static, root and adaptive search found 31 feasible and 17 infeasible cases. A two-probe policy found 29 feasible. On these 29, unrestricted search won once, tied 28 times and lost zero times. Mean total savings were 0.00002095 in normalized units. The only win used free probes. Neither economic superiority at positive fees nor measured cloud savings were demonstrated.
+- Aggregate adaptive CPU of 465.859 ms improved on static at 537.619 but lost to the root-only 398.063. The 95% paired bootstrap interval for static minus adaptive crossed zero. Five additional shuffled rounds confirmed the root-only advantage. Timing includes preprocessing after table construction. The registered small timing study and subsequent controls had budgets of 300, 120 and 180 CPU seconds for each main split, risk audit and control respectively.
+- A rational minimum-risk dynamic program checked feasibility at every depth on shared execution tables. Two cases with independent tasks and a tight deadline required depth three. Their optimum expected purchase counts were 1.0323 and 1.4939. This insight motivated a post-hoc depth-three comparison on all locked cases. It cannot be relabeled confirmatory.
+- Adversarial review found that branch counts exaggerate savings under memoization. The common-risk requirement safely abstains when actions trade off service across worlds. The all-price proposition explains conservatism and does not imply a positive value when its sufficient condition fails. The smallest failure margin at depth two among the two newly feasible cases is 0.000275. Parameter misspecification could remove the effect. Neither theorem priority nor broad algorithmic superiority is established.
+- Full validation and the archived hash are in VERIFICATION_REPORT.md. The final checkpoint is the commit containing this report and the PDF.
+
+## Historical CERT-01 and CERT-02 record
+
 The primary deliverable is the [paper](../manuscripts/extended/extended-paper.pdf). Start at a56c3d4. The locked solver, validation protocol and pre-validation development record are in f1d9e1c. The final commit adds the paper, results, analysis and timing control. Recover that revision with the Git command below. All prior studies remain historical evidence.
 
 ## Decision and result

@@ -1,5 +1,9 @@
 # FinAgentOps research and collaboration decisions
 
+## 2026-12-12 — Adaptive CBRIA
+
+Keep adaptive screening optional. Use the same common-risk-minimizer test at the root as the strong exact control. Distinguish maximum path length from expected acquisitions and feasibility from cost conditional on feasibility. Maintain a single manuscript under ten main pages with separate reference and supplement page boundaries.
+
 ## 2026-12-12 — Certified screening
 
 Restrict CBRIA to static randomized inspection. Keep the original recurrent solver intact. Report the symmetry-aware control and include certificate overhead. Treat identical conditional kernels as exchangeable only with equal fees and conditional independence. Do not screen from observed standalone value.

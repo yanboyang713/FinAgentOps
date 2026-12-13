@@ -1,5 +1,9 @@
 # Claim–evidence matrix
 
+## 2026-12-12 — Adaptive CBRIA
+
+Main Proposition 3 supplies the implemented conditional test. Appendix A gives a stronger unimplemented all-price relaxation. Table 3 uses results/cert03_locked.jsonl. Table 4 uses that file and results/cert03_risk.jsonl. Tables 5–7 and Figure 2 draw on cert03_dev, cert03_validation and cert03_locked. Post-hoc repeat timing, validation memory and depth-three results use cert03_control. All are JSONL in results. The independent risk recursion checks maximum depth, without optimizing cost. The two extra feasible cases do not show economic superiority.
+
 ## 2026-12-12 — Certified screening
 
 Paper Propositions 1–2 give sufficient conditions for randomized one-episode deletion. See src/finagentops/simulation/cbria.py and tests/test_cbria.py. Table 1 uses results/cert01_dev2.jsonl. The 2/20/0 paired fresh result uses results/cert01_fresh.jsonl. Figure 1 and peak allocations use results/cert01_scale3.jsonl. Table 2 uses results/cert02.jsonl. scripts/summarize_cert01.py checks objective agreement and reproduces summaries. These synthetic results establish neither field performance nor novelty priority.

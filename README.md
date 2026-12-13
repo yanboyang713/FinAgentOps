@@ -1,8 +1,12 @@
 # FinAgentOps: Costly Information Acquisition for Cost-Optimal AI Agent Orchestration in Heterogeneous Hybrid Clouds
 
+## 2026-12-12 — Adaptive CBRIA
+
+The [single manuscript](manuscripts/extended/extended-paper.pdf) contains eight main pages, one reference page and four supplementary pages. Adaptive CBRIA tests whether even paid clairvoyance can justify a next probe without sacrificing service feasibility. Root-only screening was faster in the locked synthetic evaluation. Two cases required three probes on some paths. See [CERT-03](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md) and Appendix D for reproduction.
+
 ## 2026-12-12 — Certified screening
 
-The [current paper](manuscripts/extended/extended-paper.pdf) studies CBRIA, a screening algorithm for randomized, shared-chance placement of concurrent workflows. The new benchmark uses small synthetic DAGs. Screening preserved the tested optima but added CPU overhead on three probes. Six probes with repeated readings showed a 2.18× solver speedup over symmetry reduction. See the [research record and reproduction commands](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md).
+The previous paper at 86afd46 studied CBRIA, a screening algorithm for randomized, shared-chance placement of concurrent workflows. The new benchmark uses small synthetic DAGs. Screening preserved the tested optima but added CPU overhead on three probes. Six probes with repeated readings showed a 2.18× solver speedup over symmetry reduction. See the [research record and reproduction commands](research/CERTIFIED_SCREENING_RESEARCH_REPORT.md).
 
 FinAgentOps is a research framework for cost-efficient AI agent orchestration under infrastructure uncertainty and costly information acquisition. Its objective is to minimize end-to-end expenditure over agent placement, inference placement/architecture, communication, and information actions subject to quality, resource, availability, and service constraints. “Cost-optimal” describes this objective; it does not imply that the current heuristics or the general problem have a global-optimality guarantee.
 

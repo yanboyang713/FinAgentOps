@@ -1,5 +1,9 @@
 # Repository restructure verification report
 
+## 2026-12-12 — Adaptive CBRIA
+
+CERT-03 started at 86afd46. All 148 tests passed. Python compilation and diff checks passed. Four unrestricted solvers matched on feasibility and cost within 1e-8 across 48 development, four validation and 48 locked cases. Replayed service risk was checked against each draw’s own budget with 1e-9 tolerance. Independent exact rational depth checks agreed on all 48 locked feasibility labels at depths two and six. The post-hoc depth-three comparator recovered all 31 feasible cases. The compiled PDF has main pages 1–8, references 9 and supplements 10–13. All pages were rendered and visually inspected. The log has no unresolved references or box warnings. SHA-256 55e37d4d6026af7968f5a89494fdb4096e5ea1e7316986dd8ce29ed094ed4597. Retrieve the checkpoint with git log -1 -- manuscripts/extended/extended-paper.pdf.
+
 ## 2026-12-12 — Certified screening
 
 146 tests passed, including independent small-tree enumeration, 100 random tables, threshold, symmetry and counterexample checks. Compilation and diff checks passed. Raw and screened feasibility and costs agreed across 448 paired cases at 1e-8. Replayed risk was within 1e-9 of the budget or below. Both references agreed on development and fresh draws. All seven PDF pages were inspected after compilation. No TeX warnings remained. PDF SHA-256 77bedf7e5a7b1ad90440d19d519ab7f88342e89f4252b97faf88fc50d511fa8b. See research/CERTIFIED_SCREENING_RESEARCH_REPORT.md for commands, negative results and validation limits.
